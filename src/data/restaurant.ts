@@ -25,7 +25,7 @@ export const restaurant: Restaurant = {
   happyHourCocktailPrice: 8,
   deliveryRange: { freeMiles: 1, maxMiles: 1.5 },
   closedDates: [{ month: 1, day: 1 }],
-  pricing: { salesTaxPer100k: 8875, cardSurchargePercent: 4, toGoFeeCents: 50 },
+  pricing: { salesTaxPer100k: 8875, cardSurchargePer100k: 4000, toGoFeeCents: 50 },
   cateringLeadDays: 4,
   instagram: {
     handle: "@lanuevadeliciarestaurante",

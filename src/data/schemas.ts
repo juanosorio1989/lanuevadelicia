@@ -66,7 +66,7 @@ const restaurantSchema = z.object({
   deliveryRange: z.object({ freeMiles: z.number().positive(), maxMiles: z.number().positive() }),
   closedDates: z.array(z.object({ month: z.number().int().min(1).max(12), day: z.number().int().min(1).max(31) })),
   pricing: z.object({
-    salesTaxPer100k: z.number().int().min(0), cardSurchargePercent: z.number().int().min(0),
+    salesTaxPer100k: z.number().int().min(0), cardSurchargePer100k: z.number().int().min(0),
     toGoFeeCents: z.number().int().min(0),
   }),
   cateringLeadDays: z.number().int().min(1),

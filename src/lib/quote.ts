@@ -71,8 +71,13 @@ export function resolveLine(l: QuoteLine, items: MenuItem[] = menuItems): Priced
     flavorLabel = flavor.label;
   } else if (l.flavor !== undefined) return null;
 
+  // Built field by field so unknown properties from request JSON never flow through.
+  const { itemId, variant: variantKey, flavor, qty } = l;
   return {
-    ...l,
+    itemId,
+    ...(variantKey !== undefined && { variant: variantKey }),
+    ...(flavor !== undefined && { flavor }),
+    qty,
     key: lineKey(l),
     item,
     variantLabel: variant.label,
@@ -85,11 +90,11 @@ export function resolveLine(l: QuoteLine, items: MenuItem[] = menuItems): Priced
 /** Prices every valid line (bad lines are dropped, nothing is merged) and computes the totals. */
 export function computeQuote(lines: QuoteLine[], items: MenuItem[] = menuItems): Quote {
   const priced = lines.map((l) => resolveLine(l, items)).filter((l): l is PricedLine => l !== null);
-  const { salesTaxPer100k, cardSurchargePercent } = restaurant.pricing;
+  const { salesTaxPer100k, cardSurchargePer100k } = restaurant.pricing;
   const subtotalCents = priced.reduce((sum, l) => sum + l.totalCents, 0);
   const taxCents = ceilDiv(subtotalCents * salesTaxPer100k, 100000);
   const cashTotalCents = subtotalCents + taxCents;
-  const cardSurchargeCents = ceilDiv(cashTotalCents * cardSurchargePercent, 100);
+  const cardSurchargeCents = ceilDiv(cashTotalCents * cardSurchargePer100k, 100000);
   return {
     lines: priced,
     units: priced.reduce((sum, l) => sum + l.qty, 0),
@@ -101,9 +106,10 @@ export function computeQuote(lines: QuoteLine[], items: MenuItem[] = menuItems):
   };
 }
 
-/** 1750 -> "$17.50". Exact for integer cents. */
+/** 1750 -> "$17.50", 123456 -> "$1,234.56". Input must be non-negative integer cents. */
 export function formatCents(c: number): string {
-  return `$${Math.floor(c / 100)}.${String(c % 100).padStart(2, "0")}`;
+  const dollars = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `$${dollars}.${String(c % 100).padStart(2, "0")}`;
 }
 
 /** A rate in thousandths of a percent: 8875 -> "8.875%", 4000 -> "4%". */

@@ -10,6 +10,7 @@ import {
   lineKey,
   resolveLine,
   toCents,
+  type QuoteLine,
 } from "@/lib/quote";
 
 const fake = (id: string, price: number): MenuItem => ({
@@ -27,7 +28,7 @@ const ceilDiv = (a: number, b: number) => Math.floor((a + b - 1) / b);
 
 describe("restaurant pricing facts", () => {
   it("has the owner's rates and lead time", () => {
-    expect(restaurant.pricing).toEqual({ salesTaxPer100k: 8875, cardSurchargePercent: 4, toGoFeeCents: 50 });
+    expect(restaurant.pricing).toEqual({ salesTaxPer100k: 8875, cardSurchargePer100k: 4000, toGoFeeCents: 50 });
     expect(restaurant.cateringLeadDays).toBe(4);
   });
 });
@@ -152,6 +153,14 @@ describe("resolveLine", () => {
     });
   });
 
+  it("does not pass unknown input fields through", () => {
+    const input = { itemId: "mini-bandeja-paisa", qty: 1, price: 1 } as QuoteLine;
+    const line = resolveLine(input);
+    expect(line).not.toBeNull();
+    expect(line).not.toHaveProperty("price");
+    expect(line!.unitCents).toBe(1700);
+  });
+
   it.each([
     ["unknown id", { itemId: "nope", qty: 1 }],
     ["qty 0", { itemId: "mini-bandeja-paisa", qty: 0 }],
@@ -209,10 +218,14 @@ describe("helpers", () => {
     expect(formatCents(1750)).toBe("$17.50");
     expect(formatCents(600)).toBe("$6.00");
     expect(formatCents(0)).toBe("$0.00");
+    expect(formatCents(123456)).toBe("$1,234.56");
+    expect(formatCents(100000000)).toBe("$1,000,000.00");
   });
 
   it("formatPercent", () => {
     expect(formatPercent(8875)).toBe("8.875%");
     expect(formatPercent(4000)).toBe("4%");
+    expect(formatPercent(restaurant.pricing.salesTaxPer100k)).toBe("8.875%");
+    expect(formatPercent(restaurant.pricing.cardSurchargePer100k)).toBe("4%");
   });
 });
