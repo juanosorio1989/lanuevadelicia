@@ -134,8 +134,12 @@ info is left out until verified.
 (pickup at the restaurant only, no setup or service at the event), the lead time from
 `restaurant.cateringLeadDays` (4 days) and a contact block (phone `tel:` link with `click_call`, email `mailto:`).
 The contact block is always shown. The request form is added later and only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is
-set at build time. The events line on the Visit page links here. Privacy page: two paragraphs (quote cart stays in the
-browser; catering form fields go by email through Resend, Turnstile checks for bots, no copy kept).
+set at build time. The events line on the Visit page stays plain text, followed by a separate link "Catering y pedidos grandes" /
+"Catering and large orders" (`visit.cateringLink`) to this page. Privacy page: two paragraphs. The quote cart is saved
+only in the browser and is sent to the restaurant only if attached to a catering inquiry. The catering form collects
+name, phone, optional email, pickup date and time, approximate number of people, message and the attached quote; it
+goes by email through Resend, Turnstile checks for bots, the site keeps no copy, and deletion requests go to
+`restaurant.email` (rendered from data).
 
 ## Click-to-load map
 

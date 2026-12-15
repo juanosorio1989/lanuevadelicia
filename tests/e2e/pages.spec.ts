@@ -167,7 +167,7 @@ test("catering: nav link at 1280px, header does not overflow at 1024px", async (
 
 test("visit: events line links to the catering page", async ({ page }) => {
   await page.goto("/es/visit/");
-  await expect(page.locator("main").getByRole("link", { name: /Evento o grupo grande/ })).toHaveAttribute("href", "/es/catering/");
+  await expect(page.locator("main").getByRole("link", { name: "Catering y pedidos grandes" })).toHaveAttribute("href", "/es/catering/");
 });
 
 test("sitemap lists the catering pages", async ({ request }) => {

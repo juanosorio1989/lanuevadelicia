@@ -22,8 +22,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     ["whyTitle", "why"],
     ["adsTitle", "ads"],
     ["cartTitle", "cart"],
-    ["formTitle", "form"],
   ] as const;
+
+  const emailLink = {
+    email: () => (
+      <a href={`mailto:${restaurant.email}`} className="font-bold text-green-900 underline underline-offset-4">
+        {restaurant.email}
+      </a>
+    ),
+  };
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 pb-10 md:px-8 md:pt-8">
@@ -35,6 +42,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <p className="mt-1">{t(body)}</p>
         </section>
       ))}
+      <section className="mt-6">
+        <h2 className="text-xl">{t("formTitle")}</h2>
+        <p className="mt-1">{t.rich("form", emailLink)}</p>
+      </section>
       <section className="mt-6">
         <h2 className="text-xl">{t("contactTitle")}</h2>
         <p className="mt-1">

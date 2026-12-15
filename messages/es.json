@@ -149,7 +149,8 @@
   "visit": {
     "title": "Visítanos",
     "hoursTitle": "Horario",
-    "instagram": "Síguenos en Instagram"
+    "instagram": "Síguenos en Instagram",
+    "cateringLink": "Catering y pedidos grandes"
   },
   "privacy": {
     "title": "Privacidad",
@@ -163,9 +164,9 @@
     "contactTitle": "Contacto",
     "contact": "Si tienes preguntas, escríbenos a <email></email>.",
     "cartTitle": "Cotización de pedido",
-    "cart": "La cotización que armas en el sitio se guarda solo en tu navegador. No la recibimos ni la enviamos a ningún servidor.",
+    "cart": "La cotización que armas en el sitio se guarda solo en tu navegador. Se envía al restaurante únicamente si la adjuntas a una consulta de catering.",
     "formTitle": "Formulario de catering",
-    "form": "Si usas el formulario de catering, recogemos el nombre, el teléfono, el correo y los detalles que escribas. Se envían por correo al restaurante mediante Resend, y Cloudflare Turnstile revisa que no seas un robot. El sitio no guarda ninguna copia. Para pedir que borremos tus datos, escríbenos al correo de contacto."
+    "form": "Si usas el formulario de catering, recogemos tu nombre, teléfono, correo (opcional), fecha y hora de recogida, número aproximado de personas, tu mensaje y la cotización si decides adjuntarla. Se envían por correo al restaurante mediante Resend, y Cloudflare Turnstile revisa que no seas un robot. El sitio no guarda ninguna copia. Para pedir que borremos tus datos, escríbenos a <email></email>."
   },
   "meta": {
     "home": {

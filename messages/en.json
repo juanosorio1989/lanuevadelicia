@@ -149,7 +149,8 @@
   "visit": {
     "title": "Visit us",
     "hoursTitle": "Hours",
-    "instagram": "Follow us on Instagram"
+    "instagram": "Follow us on Instagram",
+    "cateringLink": "Catering and large orders"
   },
   "privacy": {
     "title": "Privacy",
@@ -163,9 +164,9 @@
     "contactTitle": "Contact",
     "contact": "If you have questions, write to us at <email></email>.",
     "cartTitle": "Order quote",
-    "cart": "The quote you build on the site is saved only in your browser. We do not receive it and it is not sent to any server.",
+    "cart": "The quote you build on the site is saved only in your browser. It is sent to the restaurant only if you attach it to a catering inquiry.",
     "formTitle": "Catering form",
-    "form": "If you use the catering form, we collect your name, phone, email and the details you write. They are sent by email to the restaurant through Resend, and Cloudflare Turnstile checks that you are not a bot. The site keeps no copy. To ask us to delete your data, write to the contact email."
+    "form": "If you use the catering form, we collect your name, phone, email (optional), pickup date and time, approximate number of people, your message and the quote if you choose to attach it. They are sent by email to the restaurant through Resend, and Cloudflare Turnstile checks that you are not a bot. The site keeps no copy. To ask us to delete your data, write to <email></email>."
   },
   "meta": {
     "home": {
