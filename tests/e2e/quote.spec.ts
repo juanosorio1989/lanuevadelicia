@@ -53,3 +53,33 @@ test("add from dish dialog", async ({ page }) => {
   if (await picker.count()) await picker.getByRole("button", { name: "Agregar", exact: true }).click();
   await expect.poll(async () => (await stored(page)).length).toBe(1);
 });
+
+const dishDialog = (page: Page) => page.locator("dialog:not([data-quote-picker])[open]");
+
+async function openDish(page: Page, id: string) {
+  await page.goto("/es/menu/");
+  await expect(page.locator("dialog[data-ready]")).toBeAttached();
+  await expect(page.locator("[data-quote-host][data-ready]")).toBeAttached();
+  await page.locator(`a[data-dish='${id}']`).click();
+  await expect(dishDialog(page)).toBeVisible();
+}
+
+test("dish dialog: plain add is announced inside the dialog", async ({ page }) => {
+  await openDish(page, "chorizo-con-arepita");
+  await dishDialog(page).locator("[data-quote-add]").click();
+  await expect(dishDialog(page).locator("[role='status']")).toHaveText("Agregado: Chorizo con arepita");
+  expect(await stored(page)).toMatchObject([{ itemId: "chorizo-con-arepita", qty: 1 }]);
+});
+
+test("dish dialog: picker opens over the dish dialog and the add is announced there", async ({ page }) => {
+  await openDish(page, "mazamorra-con-panela");
+  await dishDialog(page).locator("[data-quote-add]").click();
+  const picker = page.locator("dialog[data-quote-picker][open]");
+  await expect(picker).toBeVisible();
+  await expect(dishDialog(page)).toHaveCount(1);
+  await picker.getByLabel(/Con bocadillo/).check();
+  await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+  await expect(picker).toHaveCount(0);
+  expect(await stored(page)).toEqual([{ itemId: "mazamorra-con-panela", variant: "Con bocadillo", qty: 1 }]);
+  await expect(dishDialog(page).locator("[role='status']")).toHaveText("Agregado: Mazamorra con panela");
+});

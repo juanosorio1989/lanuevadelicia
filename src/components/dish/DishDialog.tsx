@@ -60,6 +60,7 @@ export function DishDialog({ dishes, closeLabel, actions, addLabel, addAria }: {
       aria-labelledby="dish-dialog-title"
       className="m-auto max-h-[92vh] w-[min(92vw,40rem)] overflow-hidden rounded-card bg-cream-50 p-0 backdrop:bg-black/70"
     >
+      {addLabel && <div role="status" data-quote-status="" className="sr-only" />}
       <div className="relative max-h-[inherit] overflow-y-auto">
         <div className="sticky top-0 z-10 h-0">
           <button

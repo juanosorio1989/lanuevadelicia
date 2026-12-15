@@ -29,15 +29,18 @@ export function QuoteAddHost({ items, strings }: { items: AddableItem[]; strings
   const [picking, setPicking] = useState<{ item: AddableItem; location: Location } | null>(null);
   const [variant, setVariant] = useState(0);
   const [flavor, setFlavor] = useState(0);
-  const [status, setStatus] = useState("");
 
   const commit = useCallback(
-    (item: AddableItem, location: Location, v?: string, f?: string) => {
+    (item: AddableItem, location: Location, from: HTMLElement | null, v?: string, f?: string) => {
       addLine({ itemId: item.id, ...(v !== undefined && { variant: v }), ...(f !== undefined && { flavor: f }) });
       track("add_to_quote", { item_id: item.id, location });
-      setStatus("");
-      // Cleared first so adding the same item again is announced again.
-      requestAnimationFrame(() => setStatus(strings.added.replace("{name}", item.name)));
+      // The host root is inert while a modal dish dialog is open, so announce in the open dialog's own region.
+      const region = (from?.closest("dialog[open]") ?? root.current)?.querySelector<HTMLElement>("[data-quote-status]");
+      if (!region) return;
+      region.textContent = ""; // cleared first so adding the same item again is announced again
+      requestAnimationFrame(() => {
+        region.textContent = strings.added.replace("{name}", item.name);
+      });
     },
     [strings.added],
   );
@@ -53,7 +56,7 @@ export function QuoteAddHost({ items, strings }: { items: AddableItem[]; strings
       const location = (btn.dataset.quoteLocation ?? "menu") as Location;
       e.preventDefault();
       if (item.variants.length === 1 && item.flavors.length === 0) {
-        commit(item, location, item.variants[0].key);
+        commit(item, location, btn, item.variants[0].key);
         return;
       }
       opener.current = btn;
@@ -80,16 +83,14 @@ export function QuoteAddHost({ items, strings }: { items: AddableItem[]; strings
   const confirm = () => {
     if (!picking) return;
     const { item, location } = picking;
-    commit(item, location, item.variants[variant]?.key, item.flavors[flavor]?.key);
+    commit(item, location, opener.current, item.variants[variant]?.key, item.flavors[flavor]?.key);
     setPicking(null);
   };
 
   const item = picking?.item;
   return (
     <div ref={root} data-quote-host="">
-      <div role="status" data-quote-status="" className="sr-only">
-        {status}
-      </div>
+      <div role="status" data-quote-status="" className="sr-only" />
       <dialog
         ref={dialogRef}
         data-quote-picker=""
