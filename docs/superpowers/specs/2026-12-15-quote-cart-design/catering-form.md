@@ -17,7 +17,7 @@ Part of [Quote cart and catering inquiries](README.md).
 | Name | yes | max 100 |
 | Phone | yes | free text, max 30 |
 | Email | no | becomes Reply-To |
-| Pickup date | yes | `<input type="date">`; earliest date = today + lead time (America/New_York; lead time: Open); closed dates (`restaurant.closedDates`) rejected in form and Function (Claude's call) |
+| Pickup date | yes | `<input type="date">`; earliest date = today + 4 days (America/New_York; owner, 2026-12-15; fact `cateringLeadDays` in `restaurant.ts`); closed dates (`restaurant.closedDates`) rejected in form and Function (Claude's call) |
 | Pickup time | no | free text, max 30 |
 | Approx. people | no | integer 1 to 1000 |
 | Message | yes | max 2000 |

@@ -1,5 +1,7 @@
 # Quote cart and catering inquiries (2026-12-15)
 
+Status: approved by the owner 2026-12-15.
+
 Owner request: visitors build a cart from the menu and see a real quote at the moment, with the same numbers the
 register prints. No online payment now. Visitors planning catering or a large order send an inquiry from a real form.
 Online payment and WhatsApp come later and must not need a rewrite.
@@ -53,7 +55,6 @@ processor (Stripe or Square; the restaurant uses neither today) for a checkout l
 - Card networks generally restrict surcharges on debit cards, and New York requires showing the card price when a
   surcharge applies. The site shows what the restaurant charges; the owner should confirm with their card processor.
   Not legal advice.
-- Catering lead time: how many days ahead a pickup must be booked.
 - The `info@` mailbox is a Hostinger "Starter Business Email Trial" ($7.08, auto-renews 2027-11-12): confirm it keeps
   running after the trial, since every inquiry goes only there.
 - Account setup in [catering-form.md](catering-form.md#setup-needs-the-repo-owner): Resend, Turnstile, secrets.
