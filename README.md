@@ -17,12 +17,12 @@ Node 22 is the target (`.nvmrc`); Node >= 20.9 works.
 | `npm run serve:out` | Serves `out/` on http://localhost:4173 (plain `serve`) |
 | `npm run serve:headers` | Serves `out/` on :4173 like Cloudflare Pages: applies `out/_headers` (so the CSP is live), gzip, a 308 to the slash form for directories (like Pages), `404.html` with status 404; `_redirects` and `:placeholder` header patterns are not emulated. Playwright and Lighthouse use this one |
 | `npm test` | Unit tests (Vitest), plus a second `TZ=Europe/London` run of the hours tests (open status must follow New York time) |
-| `npm run e2e` | End-to-end tests (Playwright; serves `out/` itself, run `build` first). `site.spec.ts` runs axe (WCAG 2.2 AA, no serious or critical), console and CSP errors, one `h1`, image alt text and no horizontal scroll at 320px on all 14 URLs |
-| `npm run ci` | `typecheck`, `lint`, `test`, `build`, `check:out`, `check:links`, `e2e` |
-| `npm run lhci` | Lighthouse (mobile, devtools throttling) on `/es/`, `/es/menu/`, `/en/` against `out/`; needs Chrome (`CHROME_PATH` if it is not on the default path). Budgets in `lighthouserc.json` |
+| `npm run e2e` | End-to-end tests (Playwright; serves `out/` itself, run `build` first). `site.spec.ts` runs axe (WCAG 2.2 AA, no serious or critical), console and CSP errors, one `h1`, image alt text and no horizontal scroll at 320px on all 16 URLs |
+| `npm run ci` | `typecheck`, `lint`, `test`, `build` (with the Turnstile test site key, so the catering form renders), `check:out`, `check:links`, `e2e` |
+| `npm run lhci` | Lighthouse (mobile, devtools throttling) on `/es/`, `/es/menu/`, `/en/`, `/es/catering/` against `out/`; needs Chrome (`CHROME_PATH` if it is not on the default path). Budgets in `lighthouserc.json` |
 | `npm run lhci:simulate` | Same for `/es/` only with Lighthouse's default simulated throttling (what PageSpeed Insights shows); LCP <= 2.5 s at warn level, so it never fails. CI runs it with `continue-on-error`. Config: `lighthouserc.simulate.json` |
 | `npm run photos` | Re-imports the approved photos from `assets-inbox/` (not committed) into `public/images/` (long side 2400px, JPEG q82, EXIF-oriented, no metadata), regenerates `src/data/photos.ts` and the favicon and app icons. The approved list is `scripts/photo-manifest.ts` |
-| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript (also checks `functions/`) |
 
 First time: `npm install && npx playwright install chromium`.
 
@@ -33,6 +33,19 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 - `serve.json`: `serve` only resolves `/es/` to `es/index.html` with `cleanUrls` at its default, so it is not set to `false`.
 - `public/_redirects` and `public/_headers` are Cloudflare Pages files, copied to `out/`.
 - `public/la-nueva-delicia-menu.pdf` is the owner's menu PDF (linked from `/es/menu/` and `/en/menu/`; `/menu` and `/menu/` 302 to the PDF for the printed QR code).
+
+## Quote cart
+
+- State: `src/lib/quote-store.ts` (localStorage, key `lnd-quote-v1`); pricing: `src/lib/quote.ts`.
+- UI: `src/components/quote/` (`QuoteButton`, `AddToQuoteButton`, `QuotePanel` lazy-loaded by `QuotePanelHost`). Specs:
+  `docs/superpowers/specs/2026-12-15-quote-cart-design/`.
+
+## Catering form
+
+- Page `src/app/[locale]/catering/page.tsx`, form `src/components/catering/CateringForm.tsx`; the form renders only when
+  `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set at build time.
+- Function `functions/api/catering.ts` (logic in `src/lib/catering-handler.ts`) verifies Turnstile and sends the email
+  through Resend. Build it locally with `npx wrangler pages functions build --outdir /tmp/lnd-fn`.
 
 ## Site chrome
 

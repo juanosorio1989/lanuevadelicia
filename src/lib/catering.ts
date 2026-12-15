@@ -48,7 +48,7 @@ export const cateringRequestSchema: z.ZodType<CateringRequest> = z.strictObject(
   turnstileToken: z.string().min(1).max(2048),
 });
 
-export { earliestPickupDate, pickupDateError, type PickupDateError } from "./pickup-date";
+export { earliestPickupDate, latestPickupDate, pickupDateError, type PickupDateError } from "./pickup-date";
 
 const LANGUAGE = { es: "Español", en: "Inglés" } as const;
 

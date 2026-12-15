@@ -29,7 +29,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const tq = await getTranslations("quote");
   const raw = (k: string) => tq.raw(k) as string;
-  const panelKeys = ["title", "countOne", "countOther", "close", "increase", "decrease", "removeAll", "toGo", "subtotal", "tax", "cash", "card", "cocktails", "notOrder", "appPrices", "call", "catering", "empty", "seeMenu"] as const;
+  const panelKeys = ["title", "countOne", "countOther", "close", "increase", "decrease", "remove", "removeLine", "removeAll", "toGo", "subtotal", "tax", "cash", "card", "cocktails", "notOrder", "appPrices", "call", "catering", "empty", "seeMenu"] as const;
   const panelStrings = Object.fromEntries(panelKeys.map((k) => [k, raw(k)])) as Record<(typeof panelKeys)[number], string>;
 
   return (

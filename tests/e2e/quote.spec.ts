@@ -119,6 +119,18 @@ test.describe("quote panel desktop", () => {
     await expect(panel(page).getByRole("link", { name: "Ver el menú" })).toBeVisible();
   });
 
+  test("remove one line, then remove all", async ({ page }) => {
+    await seed(page, [PLAIN, { itemId: "chorizo-con-arepita", qty: 1 }]);
+    await gotoReady(page, "/es/");
+    await page.getByRole("banner").locator("[data-quote-button]").click();
+    await expect(panel(page).locator("[data-quote-line]")).toHaveCount(2);
+    await panel(page).getByRole("button", { name: "Quitar Chorizo con arepita" }).click();
+    await expect(panel(page).locator("[data-quote-line]")).toHaveCount(1);
+    await panel(page).getByRole("button", { name: "Quitar todo" }).click();
+    await expect(panel(page)).toContainText("Tu cotización está vacía.");
+    expect(await stored(page)).toEqual([]);
+  });
+
   test("persists", async ({ page }) => {
     await gotoReady(page, "/es/menu/");
     await page.locator("[data-item]", { hasText: "Mini Bandeja Paisa" }).first().locator("[data-quote-add]").click();

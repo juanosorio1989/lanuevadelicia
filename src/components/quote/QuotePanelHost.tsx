@@ -22,7 +22,10 @@ export function QuotePanelHost({ strings, locale }: { strings: QuotePanelStrings
     const onOpen = () => {
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
-      import("./QuotePanel").then((m) => setPanel(() => m.QuotePanel));
+      import("./QuotePanel")
+        .then((m) => setPanel(() => m.QuotePanel))
+        // A stale chunk after a deploy: a reload fetches the new build.
+        .catch(() => window.location.reload());
     };
     window.addEventListener(QUOTE_OPEN_EVENT, onOpen);
     el?.setAttribute("data-ready", "");

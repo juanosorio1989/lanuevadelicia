@@ -8,14 +8,14 @@ const MAX_DAYS_AHEAD = 365;
 
 /** Today's calendar date in the restaurant's time zone, as UTC midnight of that date. */
 function restaurantToday(now: Date): Date {
-  // en-CA formats as YYYY-MM-DD.
-  const ymd = new Intl.DateTimeFormat("en-CA", {
+  const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: restaurant.timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(now);
-  return new Date(`${ymd}T00:00:00Z`);
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return new Date(`${part("year")}-${part("month")}-${part("day")}T00:00:00Z`);
 }
 
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
@@ -26,6 +26,11 @@ export function earliestPickupDate(now: Date, leadDays: number = restaurant.cate
   return isoDate(addDays(restaurantToday(now), leadDays));
 }
 
+/** The last date a catering order can be picked up: today in New York plus a year, "YYYY-MM-DD". */
+export function latestPickupDate(now: Date): string {
+  return isoDate(addDays(restaurantToday(now), MAX_DAYS_AHEAD));
+}
+
 /** Null when the date is a valid pickup date; otherwise why not. */
 export function pickupDateError(date: string, now: Date): PickupDateError | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return "format";
@@ -33,7 +38,7 @@ export function pickupDateError(date: string, now: Date): PickupDateError | null
   // Rejects impossible dates such as 2026-02-30, which Date would roll over.
   if (Number.isNaN(d.getTime()) || isoDate(d) !== date) return "format";
   if (date < earliestPickupDate(now)) return "tooSoon";
-  if (date > isoDate(addDays(restaurantToday(now), MAX_DAYS_AHEAD))) return "tooFar";
+  if (date > latestPickupDate(now)) return "tooFar";
   const month = d.getUTCMonth() + 1;
   const day = d.getUTCDate();
   if (restaurant.closedDates.some((c) => c.month === month && c.day === day)) return "closed";

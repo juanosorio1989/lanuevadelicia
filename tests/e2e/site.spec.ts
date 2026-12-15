@@ -1,12 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import path from "node:path";
-import { test, expect, type Page } from "@playwright/test";
-
-// The catering page loads Turnstile from Cloudflare; e2e never touches the network.
-const stubTurnstile = (page: Page) =>
-  page.route("https://challenges.cloudflare.com/**", (route) =>
-    route.fulfill({ path: path.join(__dirname, "fixtures", "turnstile-stub.js"), contentType: "application/javascript" }),
-  );
+import { test, expect } from "@playwright/test";
+import { stubTurnstile } from "./helpers";
 
 const PAGES = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy", "catering"];
 const URLS = ["es", "en"].flatMap((l) => PAGES.map((p) => `/${l}/${p ? `${p}/` : ""}`));
@@ -18,6 +12,7 @@ test("the site has 16 URLs", () => {
 for (const url of URLS) {
   test.describe(url, () => {
     test("axe: no serious or critical violations", async ({ page }) => {
+      await stubTurnstile(page);
       await page.goto(url);
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -51,6 +46,7 @@ for (const url of URLS) {
     });
 
     test("one h1 and every image has alt text", async ({ page }) => {
+      await stubTurnstile(page);
       await page.goto(url);
       await expect(page.locator("h1")).toHaveCount(1);
       const missing = await page.locator("img").evaluateAll((imgs) =>

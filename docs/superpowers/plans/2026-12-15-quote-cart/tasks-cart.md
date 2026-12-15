@@ -165,7 +165,7 @@ Messages, namespace `quote` (es / en): `add` "Agregar" / "Add"; `addAria` "Agreg
 // src/lib/quote-ui.ts
 export function openQuotePanel(): void;               // dispatches window event "lnd:quote-open"
 export const QUOTE_OPEN_EVENT = "lnd:quote-open";
-// QuoteButton props: { label: string; countLabel: string /* "{count} productos" */; variant: "header" | "bar" }
+// QuoteButton props: { label: string; countOne: string; countOther: string /* "{count} producto(s)" */; variant: "header" | "bar" }
 // QuotePanelHost props: { strings: QuotePanelStrings; locale: Locale } (mounted once in the locale layout)
 ```
 

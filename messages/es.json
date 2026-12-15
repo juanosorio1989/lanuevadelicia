@@ -223,6 +223,8 @@
     "close": "Cerrar",
     "increase": "Uno más de {name}",
     "decrease": "Uno menos de {name}",
+    "remove": "Quitar",
+    "removeLine": "Quitar {name}",
     "removeAll": "Quitar todo",
     "toGo": "Los pedidos para llevar tienen un adicional de {fee} por producto.",
     "subtotal": "Subtotal",
@@ -254,6 +256,7 @@
     "sending": "Enviando…",
     "success": "Recibimos tu consulta. Te contactamos pronto.",
     "error": "No se pudo enviar. Llámanos al {phone}.",
-    "dateError": "Elige una fecha con al menos {days} días de anticipación, en un día que abrimos."
+    "dateError": "Elige una fecha con al menos {days} días de anticipación, en un día que abrimos.",
+    "attachTooMany": "Tu cotización tiene más de 50 productos distintos; descríbela en el mensaje."
   }
 }

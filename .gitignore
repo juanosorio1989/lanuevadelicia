@@ -15,6 +15,8 @@ next-env.d.ts
 # env files (only .env.example is committed)
 .env*
 !.env.example
+.dev.vars*
+.wrangler/
 
 # next-image-export-optimizer generated cache
 /public/nextImageExportOptimizer/

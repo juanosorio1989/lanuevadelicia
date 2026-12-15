@@ -102,6 +102,25 @@ export function computeQuote(lines: QuoteLine[], items: MenuItem[] = menuItems):
   };
 }
 
+/** Resolves every line, merges lines that share a key (summed, clamped to 99) and drops invalid ones. */
+export function normalizeLines(lines: QuoteLine[], items: MenuItem[] = menuItems): QuoteLine[] {
+  const map = new Map<string, QuoteLine>();
+  for (const l of lines) {
+    const r = resolveLine(l, items);
+    if (!r) continue;
+    const prev = map.get(r.key);
+    if (prev) prev.qty = Math.min(MAX_QTY, prev.qty + r.qty);
+    else
+      map.set(r.key, {
+        itemId: r.itemId,
+        ...(r.variant !== undefined && { variant: r.variant }),
+        ...(r.flavor !== undefined && { flavor: r.flavor }),
+        qty: r.qty,
+      });
+  }
+  return [...map.values()];
+}
+
 /** 1750 -> "$17.50", 123456 -> "$1,234.56". Input must be non-negative integer cents. */
 export function formatCents(c: number): string {
   const dollars = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

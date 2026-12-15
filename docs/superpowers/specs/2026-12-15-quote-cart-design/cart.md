@@ -19,7 +19,7 @@ From the owner's receipt (check 124166: one Minibandeja, to go):
   tienen un adicional de $0.50 por producto." The totals are for the menu prices only.
 - **Card surcharge: 4%**, credit and debit (owner). **Zelle pays the cash price** (owner).
 - **No tips** anywhere in the quote (owner: "no queremos que la gente se asuste").
-- New facts in `src/data/restaurant.ts`: `salesTaxRate` (8.875%), `cardSurchargeRate` (4%), `toGoFeePerItem` ($0.50, used only in the note).
+- New facts in `src/data/restaurant.ts`: `pricing.salesTaxPer100k` (8875), `pricing.cardSurchargePer100k` (4000), `pricing.toGoFeeCents` (50, used only in the note).
   Store them so integer-cent math is exact (for example basis points or cents); the builder picks the representation.
 - Rounding is inferred from one receipt: each step rounds up to the cent. Open: confirm with a second receipt.
 
@@ -64,8 +64,8 @@ Native `<dialog>`: side drawer on lg, full-screen sheet below lg; Escape, close 
 ```
 Tu cotización (3)                                  [X]
 Bandeja paisa                 2 × $18.99   [−] [+]
-Jugos naturales · Mora · En agua  1 × $6.00 [−] [+]
-                                    Quitar todo
+Jugos naturales · Mora · En agua  1 × $6.00 [−] [+] Quitar
+[Quitar todo]
 Subtotal                                    $43.98
 Impuesto NY 8.875%                           $3.91
 Total en efectivo o Zelle                   $47.89
@@ -78,9 +78,10 @@ Precios del restaurante; en las apps de domicilio son otros.
 ```
 (Item prices in the sketch are examples.)
 
-- Quantity 1 to 99; "−" at 1 removes the line.
-- With a cocktail in the cart: a note that cocktails cost `restaurant.happyHourCocktailPrice` during happy hour, with the
-  existing happy hour windows. The quote uses the regular price.
+- Quantity 1 to 99; "−" at 1 removes the line. Each line also has a "Quitar" button (aria-label "Quitar {name}"), and
+  one "Quitar todo" button below the lines empties the cart.
+- With a cocktail in the cart: a note that cocktails cost `restaurant.happyHourCocktailPrice` during happy hour (price only;
+  the windows are on the hours table). The quote uses the regular price.
 - "Llamar" is a `tel:` `TrackedLink` (`click_call`, location `quote`). "Consulta de catering" goes to `/catering/`,
   where the cart is attached to the form.
 - Empty state: a line and a link to `/menu/`.

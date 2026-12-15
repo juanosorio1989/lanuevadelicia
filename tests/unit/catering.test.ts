@@ -3,6 +3,7 @@ import {
   buildCateringEmail,
   cateringRequestSchema,
   earliestPickupDate,
+  latestPickupDate,
   pickupDateError,
   type CateringRequest,
 } from "@/lib/catering";
@@ -28,6 +29,15 @@ describe("earliestPickupDate", () => {
   });
   it("accepts a custom lead time", () => {
     expect(earliestPickupDate(NOW, 0)).toBe("2026-12-15");
+  });
+});
+
+describe("latestPickupDate", () => {
+  it("is the New York date plus 365 days", () => {
+    expect(latestPickupDate(NOW)).toBe("2027-12-15");
+  });
+  it("uses the New York calendar date, not UTC", () => {
+    expect(latestPickupDate(new Date("2026-12-16T03:00:00Z"))).toBe("2027-12-15");
   });
 });
 

@@ -6,9 +6,8 @@ import { TrackedLink } from "@/components/layout/TrackedLink";
 import { restaurant } from "@/data/restaurant";
 import type { Locale } from "@/i18n/routing";
 import { telHref } from "@/lib/links";
-import { computeQuote, formatCents, formatPercent, type PricedLine } from "@/lib/quote";
-import { replaceLines, setQty, useQuoteLines } from "@/lib/quote-store";
-import type { QuoteLine } from "@/lib/quote-line";
+import { computeQuote, formatCents, formatPercent, normalizeLines, toCents, type PricedLine } from "@/lib/quote";
+import { clearLines, replaceLines, setQty, useQuoteLines } from "@/lib/quote-store";
 
 export type QuotePanelStrings = {
   title: string;
@@ -19,6 +18,9 @@ export type QuotePanelStrings = {
   /** Templates with {name}. */
   increase: string;
   decrease: string;
+  remove: string;
+  /** Template with {name}. */
+  removeLine: string;
   removeAll: string;
   toGo: string;
   subtotal: string;
@@ -37,23 +39,6 @@ export type QuotePanelProps = { open: boolean; strings: QuotePanelStrings; local
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900";
 const stepBtn = `inline-flex size-11 items-center justify-center rounded-full border-2 border-green-900 text-green-900 hover:bg-green-900 hover:text-cream-50 ${focusRing}`;
-
-/** Drops the priced fields and merges lines that share a key (older saved carts could hold duplicates). */
-function normalize(priced: PricedLine[]): QuoteLine[] {
-  const map = new Map<string, QuoteLine>();
-  for (const l of priced) {
-    const prev = map.get(l.key);
-    if (prev) prev.qty = Math.min(99, prev.qty + l.qty);
-    else
-      map.set(l.key, {
-        itemId: l.itemId,
-        ...(l.variant !== undefined && { variant: l.variant }),
-        ...(l.flavor !== undefined && { flavor: l.flavor }),
-        qty: l.qty,
-      });
-  }
-  return [...map.values()];
-}
 
 export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -75,9 +60,9 @@ export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelPro
   // Prune lines the menu no longer knows (and merge duplicates) once the panel is open.
   useEffect(() => {
     if (!open) return;
-    const clean = normalize(quote.lines);
+    const clean = normalizeLines(lines);
     if (clean.length !== lines.length) replaceLines(clean);
-  }, [open, quote, lines.length]);
+  }, [open, lines]);
 
   const name = (l: PricedLine) => l.item.name[locale];
   const detail = (l: PricedLine) => [l.variantLabel?.[locale], l.flavorLabel?.[locale]].filter(Boolean).join(" · ");
@@ -139,13 +124,21 @@ export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelPro
                       <button type="button" aria-label={t.increase.replace("{name}", name(l))} onClick={() => setQty(l.key, l.qty + 1)} className={stepBtn}>
                         <Plus aria-hidden="true" size={16} />
                       </button>
-                      <button type="button" onClick={() => setQty(l.key, 0)} className={`ml-auto min-h-11 px-2 font-bold text-terra-700 underline ${focusRing}`}>
-                        {t.removeAll}
+                      <button
+                        type="button"
+                        aria-label={t.removeLine.replace("{name}", name(l))}
+                        onClick={() => setQty(l.key, 0)}
+                        className={`ml-auto min-h-11 px-2 font-bold text-terra-700 underline ${focusRing}`}
+                      >
+                        {t.remove}
                       </button>
                     </div>
                   </li>
                 ))}
               </ul>
+              <button type="button" onClick={clearLines} className={`mt-1 min-h-11 px-2 font-bold text-terra-700 underline ${focusRing}`}>
+                {t.removeAll}
+              </button>
               <dl className="mt-3 space-y-1 border-t border-sand-100 pt-3">
                 <div className={row}>
                   <dt>{t.subtotal}</dt>
@@ -166,7 +159,7 @@ export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelPro
               </dl>
               <div className="mt-3 space-y-1 text-muted-600">
                 <p>{t.toGo.replace("{fee}", formatCents(pricing.toGoFeeCents))}</p>
-                {hasCocktail && <p>{t.cocktails.replace("{price}", formatCents(restaurant.happyHourCocktailPrice * 100))}</p>}
+                {hasCocktail && <p>{t.cocktails.replace("{price}", formatCents(toCents(restaurant.happyHourCocktailPrice)))}</p>}
                 <p>{t.notOrder}</p>
                 <p>{t.appPrices}</p>
               </div>

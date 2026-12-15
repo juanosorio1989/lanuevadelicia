@@ -5,9 +5,9 @@ import { restaurant } from "@/data/restaurant";
 import type { Locale } from "@/i18n/routing";
 import { track } from "@/lib/analytics";
 import type { CateringRequest } from "@/lib/catering";
-import { earliestPickupDate } from "@/lib/pickup-date";
+import { earliestPickupDate, latestPickupDate } from "@/lib/pickup-date";
 import { telHref } from "@/lib/links";
-import { computeQuote, formatCents, formatPercent } from "@/lib/quote";
+import { computeQuote, formatCents, formatPercent, normalizeLines } from "@/lib/quote";
 import { useQuoteLines } from "@/lib/quote-store";
 
 export type CateringFormStrings = {
@@ -35,6 +35,7 @@ export type CateringFormStrings = {
   card: string;
   /** Template with {fee}. */
   toGo: string;
+  attachTooMany: string;
 };
 
 type Turnstile = {
@@ -48,7 +49,8 @@ declare global {
 }
 
 const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-const DATE_ERRORS = new Set(["tooSoon", "closed", "tooFar", "format"]);
+const MAX_QUOTE_LINES = 50;
+const DATE_ERRORS = new Set(["tooSoon", "closed"]);
 
 let scriptPromise: Promise<Turnstile> | null = null;
 function loadTurnstile(): Promise<Turnstile> {
@@ -86,11 +88,14 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
   const widgetId = useRef<string | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const lines = useQuoteLines();
-  const quote = useMemo(() => computeQuote(lines), [lines]);
+  const merged = useMemo(() => normalizeLines(lines), [lines]);
+  const quote = useMemo(() => computeQuote(merged), [merged]);
+  const tooMany = merged.length > MAX_QUOTE_LINES;
   const pricing = restaurant.pricing;
   const hasQuote = quote.lines.length > 0;
   // Computed on the client only: the form renders after mount, so server and client never disagree.
   const minDate = useMemo(() => (mounted ? earliestPickupDate(new Date()) : ""), [mounted]);
+  const maxDate = useMemo(() => (mounted ? latestPickupDate(new Date()) : ""), [mounted]);
 
   // The Turnstile container exists only after mount, so the widget is rendered once that flag flips.
   useEffect(() => {
@@ -104,10 +109,15 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
           language: locale,
           callback: (value: string) => setToken(value),
           "expired-callback": () => setToken(null),
+          "error-callback": () => {
+            setToken(null);
+            setFailed(true);
+          },
         });
       })
       .catch(() => {
-        // Without the widget the button stays disabled; the phone and email above remain available.
+        // Without the widget the button stays disabled; show the phone so the visitor can still reach us.
+        if (!cancelled) setFailed(true);
       });
     return () => {
       cancelled = true;
@@ -128,7 +138,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
     setDateFailed(false);
     const data = new FormData(e.currentTarget);
     const str = (k: string) => String(data.get(k) ?? "").trim();
-    const withQuote = attach && hasQuote;
+    const withQuote = attach && hasQuote && !tooMany;
     const body: CateringRequest = {
       name: str("name"),
       phone: str("phone"),
@@ -141,7 +151,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
     if (str("email")) body.email = str("email");
     if (str("pickupTime")) body.pickupTime = str("pickupTime");
     if (str("people")) body.people = Number(str("people"));
-    if (withQuote) body.lines = lines;
+    if (withQuote) body.lines = merged;
     let ok = false;
     let code = "";
     try {
@@ -199,6 +209,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
             type="date"
             required
             min={minDate}
+            max={maxDate}
             aria-invalid={dateFailed || undefined}
             aria-describedby={dateFailed ? "catering-date-error" : undefined}
             className={field}
@@ -226,9 +237,16 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
       {hasQuote && (
         <div className="rounded-lg border-2 border-sand-100 p-4">
           <label className="flex min-h-11 items-center gap-3 font-bold">
-            <input type="checkbox" checked={attach} onChange={(e) => setAttach(e.target.checked)} className="size-5 accent-green-900" />
+            <input
+              type="checkbox"
+              checked={attach && !tooMany}
+              disabled={tooMany}
+              onChange={(e) => setAttach(e.target.checked)}
+              className="size-5 accent-green-900"
+            />
             {t.attach}
           </label>
+          {tooMany && <p className="text-sm text-muted-600">{t.attachTooMany}</p>}
           <div className="mt-2 text-sm">
             <ul className="divide-y divide-sand-100">
               {quote.lines.map((l, i) => {

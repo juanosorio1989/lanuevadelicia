@@ -223,6 +223,8 @@
     "close": "Close",
     "increase": "One more {name}",
     "decrease": "One less {name}",
+    "remove": "Remove",
+    "removeLine": "Remove {name}",
     "removeAll": "Remove all",
     "toGo": "To-go orders have an extra {fee} per item.",
     "subtotal": "Subtotal",
@@ -254,6 +256,7 @@
     "sending": "Sending…",
     "success": "We got your inquiry. We will contact you soon.",
     "error": "It could not be sent. Call us at {phone}.",
-    "dateError": "Pick a date at least {days} days ahead, on a day we are open."
+    "dateError": "Pick a date at least {days} days ahead, on a day we are open.",
+    "attachTooMany": "Your quote has more than 50 different items; describe it in the message."
   }
 }

@@ -8,6 +8,7 @@ import {
   formatPercent,
   itemChoices,
   lineKey,
+  normalizeLines,
   resolveLine,
   toCents,
   type QuoteLine,
@@ -227,5 +228,21 @@ describe("helpers", () => {
     expect(formatPercent(4000)).toBe("4%");
     expect(formatPercent(restaurant.pricing.salesTaxPer100k)).toBe("8.875%");
     expect(formatPercent(restaurant.pricing.cardSurchargePer100k)).toBe("4%");
+  });
+});
+
+describe("normalizeLines", () => {
+  it("merges lines with the same key, clamps to 99 and drops invalid lines", () => {
+    const out = normalizeLines([
+      { itemId: "mini-bandeja-paisa", qty: 60 },
+      { itemId: "no-such", qty: 1 },
+      { itemId: "mini-bandeja-paisa", qty: 60 },
+    ]);
+    expect(out).toEqual([{ itemId: "mini-bandeja-paisa", qty: 99 }]);
+  });
+  it("keeps variant and flavor and omits undefined keys", () => {
+    const out = normalizeLines([{ itemId: "jugos-naturales", variant: "En agua", flavor: "Mango-guayaba", qty: 2 }]);
+    expect(out).toEqual([{ itemId: "jugos-naturales", variant: "En agua", flavor: "Mango-guayaba", qty: 2 }]);
+    expect(Object.keys(normalizeLines([{ itemId: "mini-bandeja-paisa", qty: 1 }])[0])).toEqual(["itemId", "qty"]);
   });
 });

@@ -19,8 +19,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale: raw, namespace: "catering" });
   // The form renders only in builds that have the public Turnstile site key; without it the page keeps the contact block.
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  // Cloudflare's always-pass test key must never reach a real deployment.
+  if (process.env.CF_PAGES === "1" && siteKey?.startsWith("1x0000000000000000000")) {
+    throw new Error("Turnstile test key in a Cloudflare Pages build");
+  }
   const tq = await getTranslations({ locale: raw, namespace: "quote" });
-  const formKeys = ["name", "phone", "email", "date", "time", "people", "message", "attach", "send", "sending", "success", "error", "dateError"] as const;
+  const formKeys = ["name", "phone", "email", "date", "time", "people", "message", "attach", "send", "sending", "success", "error", "dateError", "attachTooMany"] as const;
   const quoteKeys = ["subtotal", "tax", "cash", "card", "toGo"] as const;
   const strings = {
     ...Object.fromEntries(formKeys.map((k) => [k, t.raw(k) as string])),

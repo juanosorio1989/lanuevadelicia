@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import es from "../../messages/es.json";
 import { telHref } from "../../src/lib/links";
+import { stubTurnstile } from "./helpers";
 
 const STORY_ES =
   "La Nueva Delicia lleva más de tres décadas sirviendo comida colombiana en el corazón de Queens. Nuestras raíces están en Caldas, en el Eje Cafetero, y se sienten en cada plato: recetas caseras, ingredientes frescos y todo preparado en su punto. Nuestro equipo atiende con cariño, porque lo que más nos importa es que cada persona que entra se sienta como en casa.";
@@ -137,11 +138,12 @@ test("hours table has a caption naming it on the home page", async ({ page }) =>
   }
 });
 
-for (const [locale, title, pickup, days, linkName] of [
-  ["es", "Catering y pedidos grandes", "Solo para recoger", "4 días", "Catering"],
-  ["en", "Catering and large orders", "Pickup at the restaurant only", "4 days", "Catering"],
+for (const [locale, title, pickup, days] of [
+  ["es", "Catering y pedidos grandes", "Solo para recoger", "4 días"],
+  ["en", "Catering and large orders", "Pickup at the restaurant only", "4 days"],
 ] as const) {
   test(`catering (${locale}): intro, lead time, phone and email`, async ({ page }) => {
+    await stubTurnstile(page);
     await page.goto(`/${locale}/catering/`);
     await expect(page.locator("h1")).toHaveText(title);
     const main = page.locator("main");
@@ -149,7 +151,6 @@ for (const [locale, title, pickup, days, linkName] of [
     await expect(main).toContainText(days);
     await expect(main.locator("a[href^='tel:']").first()).toHaveAttribute("href", telHref());
     await expect(main.locator("a[href='mailto:info@lanuevadelicia.com']")).toBeVisible();
-    expect(linkName).toBe("Catering");
   });
 }
 

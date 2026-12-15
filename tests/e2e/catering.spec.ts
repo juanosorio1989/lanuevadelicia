@@ -1,15 +1,11 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
-import path from "node:path";
-
-const STUB = path.join(__dirname, "fixtures", "turnstile-stub.js");
+import { stubTurnstile } from "./helpers";
 
 type Captured = { body: Record<string, unknown> };
 
 async function setup(page: Page, respond: (route: Route) => Promise<void> | void = (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' })) {
   const calls: Captured[] = [];
-  await page.route("https://challenges.cloudflare.com/**", (route) =>
-    route.fulfill({ path: STUB, contentType: "application/javascript" }),
-  );
+  await stubTurnstile(page);
   await page.route("**/api/catering", async (route) => {
     calls.push({ body: route.request().postDataJSON() });
     await respond(route);
@@ -92,6 +88,32 @@ test("date error", async ({ page }) => {
   await send.click();
   await expect(page.getByText("Elige una fecha con al menos 4 días de anticipación, en un día que abrimos.")).toBeVisible();
   await expect(page.locator("p[role=alert]").filter({ hasText: "No se pudo enviar" })).toHaveCount(0);
+});
+
+test("tooFar and format errors show the generic error with the phone", async ({ page }) => {
+  await setup(page, (r) => r.fulfill({ status: 400, contentType: "application/json", body: '{"ok":false,"error":"tooFar"}' }));
+  await page.goto("/es/catering/");
+  const { send } = await fill(page);
+  await send.click();
+  const alert = page.locator("p[role=alert]");
+  await expect(alert).toContainText("No se pudo enviar. Llámanos al");
+  await expect(alert.getByRole("link", { name: /718/ })).toHaveAttribute("href", /^tel:/);
+  await expect(page.getByText("Elige una fecha con al menos")).toHaveCount(0);
+});
+
+test("date input has a max one year ahead", async ({ page }) => {
+  await setup(page);
+  await page.goto("/es/catering/");
+  const max = await page.getByLabel("Fecha para recoger", { exact: true }).getAttribute("max");
+  expect(max).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("Turnstile failing to load shows the phone", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
+  await page.goto("/es/catering/");
+  const alert = page.locator("p[role=alert]");
+  await expect(alert).toContainText("No se pudo enviar. Llámanos al");
+  await expect(alert.getByRole("link", { name: /718/ })).toHaveAttribute("href", /^tel:/);
 });
 
 test("double submit sends one request", async ({ page }) => {

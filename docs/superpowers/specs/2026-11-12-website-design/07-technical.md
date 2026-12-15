@@ -91,8 +91,9 @@ Zod schemas at build (a failed validation fails the build), so a bad price or a 
 
 ## Environment
 
-`NEXT_PUBLIC_GA_ID` (GA4 measurement id; if unset, analytics is not loaded) and `NEXT_PUBLIC_SITE_URL`
-(`https://lanuevadelicia.com`). Commit `.env.example`; real values go in Cloudflare Pages settings. No secrets exist
+`NEXT_PUBLIC_GA_ID` (GA4 measurement id; if unset, analytics is not loaded), `NEXT_PUBLIC_SITE_URL`
+(`https://lanuevadelicia.com`) and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (public Turnstile site key; if unset, the catering
+form is not rendered). Commit `.env.example`; real values go in Cloudflare Pages settings. No secrets exist
 in this project, except the catering Pages Function secrets below (2026-12-15).
 
 ## Hosting and deploy
