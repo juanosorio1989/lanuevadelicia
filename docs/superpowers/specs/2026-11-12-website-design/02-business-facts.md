@@ -15,6 +15,10 @@ Only these facts may appear on the site. Anything else needs owner confirmation 
 | Delivery range | Up to 1 mile free; 1–1.5 miles extra charge (amount not shown); beyond 1.5 miles only via the apps | Owner, 2026-11-15 ([menu-search design](../2026-11-15-menu-search-design/README.md)) |
 | Reservations | By phone, no minimum party size | Owner, 2026-11-15 ([menu-search design](../2026-11-15-menu-search-design/README.md)) |
 | Holidays | Regular hours; closed every January 1 (no holiday-hours line on the site) | Owner, 2026-11-15 ([menu-search design](../2026-11-15-menu-search-design/README.md)) |
+| Sales tax | 8.875% of the items subtotal, rounded up to the cent (`pricing.salesTaxPer100k` 8875) | Owner + receipt 2026-12-13 ([quote cart](../2026-12-15-quote-cart-design/cart.md)) |
+| Card surcharge | 4% of the cash total, credit and debit, rounded up to the cent; Zelle pays the cash price; no tips (`pricing.cardSurchargePercent`) | Owner + receipt 2026-12-13 ([quote cart](../2026-12-15-quote-cart-design/cart.md)) |
+| To-go fee | $0.50 per unit of every item (`pricing.toGoFeeCents` 50). Shown as a note only; never added to quote totals | Owner + receipt 2026-12-13; note-only decision 2026-12-15 |
+| Catering lead time | Pickup at least 4 days after the inquiry (`cateringLeadDays`) | Owner, 2026-12-15 ([quote cart](../2026-12-15-quote-cart-design/README.md)) |
 | Instagram | @lanuevadeliciarestaurante → https://www.instagram.com/lanuevadeliciarestaurante/ | Owner. (The printed menu shows an old handle with a trailing underscore; do not use it.) |
 | Google Maps | https://maps.app.goo.gl/4CmW2ZLtRpvPJKb56 | Owner |
 | Google rating | 4.4 ★, 452 reviews (as of 2026-11-12) | Owner |

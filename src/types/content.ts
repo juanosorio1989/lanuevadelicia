@@ -84,6 +84,13 @@ export interface Restaurant {
   deliveryRange: { freeMiles: number; maxMiles: number };
   /** Days the restaurant is closed every year (1-based month). */
   closedDates: ClosedDate[];
+  /**
+   * Quote pricing in integer units so cent math is exact. `salesTaxPer100k` 8875 = 8.875%.
+   * `toGoFeeCents` feeds only the quote's to-go note; it is never added to totals.
+   */
+  pricing: { salesTaxPer100k: number; cardSurchargePercent: number; toGoFeeCents: number };
+  /** Minimum days between a catering inquiry and its pickup date. */
+  cateringLeadDays: number;
   instagram: { handle: string; url: string };
   googleMapsUrl: string;
   googlePlaceId?: string;
