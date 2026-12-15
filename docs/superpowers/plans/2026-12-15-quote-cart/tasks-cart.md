@@ -13,7 +13,7 @@ Part of [the plan](README.md). Spec: [cart.md](../../specs/2026-12-15-quote-cart
 **Interfaces (produces):**
 ```ts
 // Restaurant gains (exact values):
-pricing: { salesTaxPer100k: 8875; cardSurchargePercent: 4; toGoFeeCents: 50 }; // typed as number; toGoFeeCents only feeds the note
+pricing: { salesTaxPer100k: 8875; cardSurchargePer100k: 4000; toGoFeeCents: 50 }; // typed as number; toGoFeeCents only feeds the note
 cateringLeadDays: number; // 4
 // restaurant.siteUrl must not throw where `process` is undefined (Pages Function):
 // siteUrl: (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL) || "https://lanuevadelicia.com"
@@ -45,7 +45,7 @@ Rounding (integer math, up to the cent):
 ```ts
 const ceilDiv = (a: number, b: number) => Math.floor((a + b - 1) / b);
 tax = ceilDiv(subtotal * pricing.salesTaxPer100k, 100000);
-surcharge = ceilDiv(cash * pricing.cardSurchargePercent, 100);
+surcharge = ceilDiv(cash * pricing.cardSurchargePer100k, 100000);
 ```
 
 - [ ] **Step 1: failing tests** in `tests/unit/quote.test.ts`:
