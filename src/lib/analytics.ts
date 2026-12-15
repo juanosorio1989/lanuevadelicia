@@ -14,6 +14,7 @@ export type EventParams = {
   search: { search_term: string };
   view_menu_pdf: { location: TrackLocation };
   add_to_quote: { item_id: string; location: "menu" | "home" | "dish" };
+  submit_catering: { result: "ok" | "error"; with_quote: "yes" | "no" };
 };
 
 export type AnalyticsEvent = keyof EventParams;

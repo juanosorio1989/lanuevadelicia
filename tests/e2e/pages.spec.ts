@@ -149,7 +149,6 @@ for (const [locale, title, pickup, days, linkName] of [
     await expect(main).toContainText(days);
     await expect(main.locator("a[href^='tel:']").first()).toHaveAttribute("href", telHref());
     await expect(main.locator("a[href='mailto:info@lanuevadelicia.com']")).toBeVisible();
-    await expect(main.locator("form")).toHaveCount(0);
     expect(linkName).toBe("Catering");
   });
 }

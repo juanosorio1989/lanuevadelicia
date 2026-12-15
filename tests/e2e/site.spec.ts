@@ -1,5 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect } from "@playwright/test";
+import path from "node:path";
+import { test, expect, type Page } from "@playwright/test";
+
+// The catering page loads Turnstile from Cloudflare; e2e never touches the network.
+const stubTurnstile = (page: Page) =>
+  page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({ path: path.join(__dirname, "fixtures", "turnstile-stub.js"), contentType: "application/javascript" }),
+  );
 
 const PAGES = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy", "catering"];
 const URLS = ["es", "en"].flatMap((l) => PAGES.map((p) => `/${l}/${p ? `${p}/` : ""}`));
@@ -20,6 +27,7 @@ for (const url of URLS) {
     });
 
     test("no console errors, no CSP violations, no analytics request", async ({ page }) => {
+      await stubTurnstile(page);
       const problems: string[] = [];
       const gaRequests: string[] = [];
       page.on("console", (m) => {
@@ -52,6 +60,7 @@ for (const url of URLS) {
     });
 
     test("Review Focus 2: no horizontal scroll at 320x640", async ({ page }) => {
+      await stubTurnstile(page);
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(url);
       await page.waitForLoadState("networkidle");

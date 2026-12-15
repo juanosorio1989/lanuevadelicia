@@ -241,6 +241,19 @@
     "title": "Catering y pedidos grandes",
     "intro": "Preparamos tu pedido para eventos, reuniones y celebraciones. Solo para recoger en el restaurante: no hacemos montaje ni servicio en el lugar del evento.",
     "lead": "Pide con al menos {days} días de anticipación.",
-    "contact": "Llámanos o escríbenos:"
+    "contact": "Llámanos o escríbenos:",
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "email": "Correo (opcional)",
+    "date": "Fecha para recoger",
+    "time": "Hora (opcional)",
+    "people": "Personas (aprox.)",
+    "message": "¿Qué necesitas?",
+    "attach": "Adjuntar mi cotización",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "success": "Recibimos tu consulta. Te contactamos pronto.",
+    "error": "No se pudo enviar. Llámanos al {phone}.",
+    "dateError": "Elige una fecha con al menos {days} días de anticipación, en un día que abrimos."
   }
 }

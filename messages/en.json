@@ -241,6 +241,19 @@
     "title": "Catering and large orders",
     "intro": "We cook your order for events, gatherings and celebrations. Pickup at the restaurant only: we do not set up or serve at the event.",
     "lead": "Order at least {days} days ahead.",
-    "contact": "Call or write to us:"
+    "contact": "Call or write to us:",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email (optional)",
+    "date": "Pickup date",
+    "time": "Time (optional)",
+    "people": "People (approx.)",
+    "message": "What do you need?",
+    "attach": "Attach my quote",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "We got your inquiry. We will contact you soon.",
+    "error": "It could not be sent. Call us at {phone}.",
+    "dateError": "Pick a date at least {days} days ahead, on a day we are open."
   }
 }

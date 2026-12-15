@@ -15,7 +15,7 @@
     "check:ga": "node scripts/check-ga.mjs",
     "lhci": "lhci autorun",
     "lhci:simulate": "lhci autorun --config=lighthouserc.simulate.json",
-    "ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:out && npm run check:links && npm run e2e",
+    "ci": "npm run typecheck && npm run lint && npm test && NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build && npm run check:out && npm run check:links && npm run e2e",
     "lint": "eslint",
     "photos": "tsx scripts/import-photos.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p functions"
