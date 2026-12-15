@@ -93,7 +93,7 @@ Zod schemas at build (a failed validation fails the build), so a bad price or a 
 
 `NEXT_PUBLIC_GA_ID` (GA4 measurement id; if unset, analytics is not loaded) and `NEXT_PUBLIC_SITE_URL`
 (`https://lanuevadelicia.com`). Commit `.env.example`; real values go in Cloudflare Pages settings. No secrets exist
-in this project.
+in this project, except the catering Pages Function secrets below (2026-12-15).
 
 ## Hosting and deploy
 
@@ -109,6 +109,13 @@ in this project.
   **Done 2026-11-17** (owner-approved): apex is the Pages custom domain; www is not added to Pages, the Redirect Rule
   catches it first (`http*://www.lanuevadelicia.com/*`, so plain-http www also redirects). Mail records must stay
   DNS only (see `docs/handoff.md`).
+- Pages Function (2026-12-15): `functions/api/catering.ts` (`POST /api/catering`, other methods 405) ships with the
+  site through the Git integration. It sends catering inquiries by email (spec
+  `2026-12-15-quote-cart-design/catering-form.md`). Secrets, set only in the Pages settings (production and
+  preview), never in the repo: `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`. The logic lives in
+  `src/lib/catering-handler.ts` (tested with Vitest); `functions/` has its own tsconfig with Workers types and is
+  excluded from the root one. Local bundle check: `npx wrangler pages functions build --outdir /tmp/lnd-fn`. The
+  AWS path below would need this endpoint moved to a Lambda or similar.
 - AWS later: S3 (private) + CloudFront with OAC, the same `out/`, a CloudFront Function for `/` → `/es/` and for
   `index.html` resolution. Out of scope now; the static export keeps it possible.
 

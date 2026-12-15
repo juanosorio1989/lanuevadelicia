@@ -43,6 +43,13 @@ Part of [Quote cart and catering inquiries](README.md).
   quote lines and totals as the panel shows them.
 - No storage: the email is the record. No auto-reply to the visitor (avoids the form being used to send mail to
   strangers). (Claude's call.)
+- Limits (Claude's call, Task 6): body over 32 KB is 400; the JSON object is strict (unknown keys, price fields
+  included, are 400); name, phone, pickup time and cart choices may not contain line breaks (no header injection);
+  the pickup date must be a real `YYYY-MM-DD`, at least `cateringLeadDays` after today in New York, not a closed date
+  and at most 365 days ahead. Error codes: `invalid`, `format`, `tooSoon`, `closed`, `tooFar` (400), `turnstile`
+  (403), `send` (502), `method` (405). Optional fields that are empty are omitted by the form (an empty `email` is
+  400).
+- After the totals the email repeats the panel's note: to-go orders add `toGoFeeCents` per item (not in the totals).
 - The handler is written as a pure function taking `env` and a `fetch`, so Vitest can test it with mocked Turnstile and
   Resend responses.
 
