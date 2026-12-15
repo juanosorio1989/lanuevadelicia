@@ -4,10 +4,10 @@
 import { menuItems } from "@/data/menu";
 import { restaurant } from "@/data/restaurant";
 import type { L10n, MenuItem } from "@/types/content";
+import { lineKey, type QuoteLine } from "./quote-line";
 
-/** A stored cart line. `variant` = label.es of a priced option (absent = the item's own price);
- *  `flavor` = label.es of an unpriced option. */
-export type QuoteLine = { itemId: string; variant?: string; flavor?: string; qty: number };
+export type { QuoteLine };
+export { lineKey };
 /** A price choice. The item's own price has no key and no label. */
 export type Variant = { key?: string; label?: L10n; cents: number };
 export type ItemChoices = { variants: Variant[]; flavors: { key: string; label: L10n }[] };
@@ -47,10 +47,6 @@ export function itemChoices(item: MenuItem): ItemChoices {
     else variants.push({ key: o.label.es, label: o.label, cents: toCents(o.price) });
   }
   return { variants, flavors };
-}
-
-export function lineKey(l: Pick<QuoteLine, "itemId" | "variant" | "flavor">): string {
-  return `${l.itemId}|${l.variant ?? ""}|${l.flavor ?? ""}`;
 }
 
 /** Prices one line, or returns null when the item, its choices or the quantity are not valid. */
