@@ -82,26 +82,32 @@ export function subscribe(cb: () => void): () => void {
   };
 }
 
+function clampQty(n: number): number {
+  return Number.isFinite(n) ? Math.min(MAX_QTY, Math.trunc(n)) : 0;
+}
+
 export function addLine(l: Omit<QuoteLine, "qty">, qty = 1): void {
+  const add = clampQty(qty);
+  if (add <= 0) return;
   const key = lineKey(l);
   const lines = getLines();
   const i = lines.findIndex((x) => lineKey(x) === key);
   if (i >= 0) {
     const next = lines.slice();
-    next[i] = { ...next[i], qty: Math.min(MAX_QTY, next[i].qty + qty) };
+    next[i] = { ...next[i], qty: Math.min(MAX_QTY, next[i].qty + add) };
     commit(next);
   } else {
-    commit([...lines, { ...l, qty: Math.min(MAX_QTY, qty) }]);
+    commit([...lines, { ...l, qty: add }]);
   }
 }
 
 export function setQty(key: string, qty: number): void {
   const lines = getLines();
-  if (qty <= 0) {
+  const q = clampQty(qty);
+  if (q <= 0) {
     commit(lines.filter((x) => lineKey(x) !== key));
     return;
   }
-  const q = Math.min(MAX_QTY, qty);
   commit(lines.map((x) => (lineKey(x) === key ? { ...x, qty: q } : x)));
 }
 

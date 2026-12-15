@@ -79,6 +79,25 @@ describe("store", () => {
     s.setQty(key, 0);
     expect(s.getLines()).toEqual([]);
   });
+  it("setQty normalizes NaN and fractions", async () => {
+    const s = await load();
+    s.addLine({ itemId: "a" });
+    s.setQty("a||", 2.5);
+    expect(s.getLines()[0].qty).toBe(2);
+    s.setQty("a||", NaN);
+    expect(s.getLines()).toEqual([]);
+  });
+  it("addLine ignores non-positive or NaN increments", async () => {
+    const s = await load();
+    s.addLine({ itemId: "a" }, 0);
+    s.addLine({ itemId: "a" }, NaN);
+    s.addLine({ itemId: "a" }, -3);
+    expect(s.getLines()).toEqual([]);
+    s.addLine({ itemId: "a" }, 2);
+    s.addLine({ itemId: "a" }, 0);
+    s.addLine({ itemId: "a" }, -3);
+    expect(s.getLines()).toEqual([{ itemId: "a", qty: 2 }]);
+  });
   it("replaceLines and clearLines", async () => {
     const s = await load();
     s.replaceLines([{ itemId: "a", qty: 1 }]);
