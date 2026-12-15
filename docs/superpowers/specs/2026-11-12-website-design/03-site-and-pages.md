@@ -14,13 +14,13 @@ simple in a static export). `trailingSlash: true`.
 | Gallery | `/es/gallery/` | `/en/gallery/` | yes (page kept; hidden from navigation and sitemap since 2026-11-15, see [menu-search design](../2026-11-15-menu-search-design/README.md)) |
 | Visit us | `/es/visit/` | `/en/visit/` | yes |
 | Privacy (GA4 disclosure) | `/es/privacy/` | `/en/privacy/` | yes (short page; Claude's call) |
-| Catering | — | — | phase 2 |
+| Catering and large orders | `/es/catering/` | `/en/catering/` | yes (added 2026-12-15; in the sitemap, see [catering form](../2026-12-15-quote-cart-design/catering-form.md)) |
 
 `/` serves the Spanish home through a rewrite (200, via hosting rules; see [07-technical.md](07-technical.md) and [root-rewrite design](../2026-11-17-root-rewrite-design/README.md)): no redirect hop; the canonical URL of the home stays `/es/`. A single bilingual
 404 page (real 404 status) links to Menu and Visit in both languages.
 
 Nav labels (ES / EN): Inicio / Home (added 2026-11-17) · Menú / Menu · Especiales / Specials · Nuestra historia / Our story ·
-Visítanos / Visit us. (Galería / Gallery is hidden from navigation and sitemap since 2026-11-15, page kept; see
+Visítanos / Visit us · Catering / Catering (added 2026-12-15; in the desktop header only from 1280px, because 1024px has no room; the mobile nav and the footer always list it). (Galería / Gallery is hidden from navigation and sitemap since 2026-11-15, page kept; see
 [menu-search design](../2026-11-15-menu-search-design/README.md).)
 
 ## Global elements
@@ -127,6 +127,15 @@ The address, hours table (with the open-now badge), Cómo llegar, Llamar, a clic
 ("Pide por teléfono"; its first line is the reservations-by-phone copy "**Reservas:** llámanos al (718) 672-3456." / "**Reservations:** call (718) 672-3456.", then the delivery range line; see [menu-search design](../2026-11-15-menu-search-design/README.md) §5) with the 3 delivery app
 buttons (secondary style, open in a new tab), the events line, and Instagram. Transit
 info is left out until verified.
+
+## Catering
+
+`/es/catering/` and `/en/catering/`: title "Catering y pedidos grandes" / "Catering and large orders", an intro
+(pickup at the restaurant only, no setup or service at the event), the lead time from
+`restaurant.cateringLeadDays` (4 days) and a contact block (phone `tel:` link with `click_call`, email `mailto:`).
+The contact block is always shown. The request form is added later and only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is
+set at build time. The events line on the Visit page links here. Privacy page: two paragraphs (quote cart stays in the
+browser; catering form fields go by email through Resend, Turnstile checks for bots, no copy kept).
 
 ## Click-to-load map
 

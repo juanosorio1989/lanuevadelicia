@@ -11,7 +11,8 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "home": "Go to home page",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "catering": "Catering"
   },
   "cta": {
     "directions": "Get Directions",
@@ -160,7 +161,11 @@
     "adsTitle": "Advertising",
     "ads": "This site shows no ads and does no remarketing.",
     "contactTitle": "Contact",
-    "contact": "If you have questions, write to us at <email></email>."
+    "contact": "If you have questions, write to us at <email></email>.",
+    "cartTitle": "Order quote",
+    "cart": "The quote you build on the site is saved only in your browser. We do not receive it and it is not sent to any server.",
+    "formTitle": "Catering form",
+    "form": "If you use the catering form, we collect your name, phone, email and the details you write. They are sent by email to the restaurant through Resend, and Cloudflare Turnstile checks that you are not a bot. The site keeps no copy. To ask us to delete your data, write to the contact email."
   },
   "meta": {
     "home": {
@@ -190,6 +195,10 @@
     "privacy": {
       "title": "Privacy | La Nueva Delicia",
       "description": "What data this site collects and why: anonymous usage statistics, no ads and no remarketing."
+    },
+    "catering": {
+      "title": "Catering and large orders | La Nueva Delicia",
+      "description": "Large orders for events and gatherings at La Nueva Delicia, Jackson Heights. Pickup at the restaurant only."
     }
   },
   "dish": {
@@ -226,5 +235,11 @@
     "catering": "Catering or large order inquiry",
     "empty": "Your quote is empty.",
     "seeMenu": "See the menu"
+  },
+  "catering": {
+    "title": "Catering and large orders",
+    "intro": "We cook your order for events, gatherings and celebrations. Pickup at the restaurant only: we do not set up or serve at the event.",
+    "lead": "Order at least {days} days ahead.",
+    "contact": "Call or write to us:"
   }
 }

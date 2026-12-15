@@ -6,6 +6,7 @@
       "url": [
         "http://localhost:4173/es/",
         "http://localhost:4173/es/menu/",
+        "http://localhost:4173/es/catering/",
         "http://localhost:4173/en/"
       ],
       "numberOfRuns": 3,
@@ -17,7 +18,7 @@
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "http://localhost:[0-9]+/(es/(menu/)?|en/)$",
+          "matchingUrlPattern": "http://localhost:[0-9]+/(es/(menu/|catering/)?|en/)$",
           "assertions": {
             "categories:performance": [
               "error",

@@ -11,7 +11,8 @@
     "closeMenu": "Cerrar menú",
     "language": "Idioma",
     "home": "Ir al inicio",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "catering": "Catering"
   },
   "cta": {
     "directions": "Cómo llegar",
@@ -160,7 +161,11 @@
     "adsTitle": "Publicidad",
     "ads": "Este sitio no muestra anuncios ni hace remarketing.",
     "contactTitle": "Contacto",
-    "contact": "Si tienes preguntas, escríbenos a <email></email>."
+    "contact": "Si tienes preguntas, escríbenos a <email></email>.",
+    "cartTitle": "Cotización de pedido",
+    "cart": "La cotización que armas en el sitio se guarda solo en tu navegador. No la recibimos ni la enviamos a ningún servidor.",
+    "formTitle": "Formulario de catering",
+    "form": "Si usas el formulario de catering, recogemos el nombre, el teléfono, el correo y los detalles que escribas. Se envían por correo al restaurante mediante Resend, y Cloudflare Turnstile revisa que no seas un robot. El sitio no guarda ninguna copia. Para pedir que borremos tus datos, escríbenos al correo de contacto."
   },
   "meta": {
     "home": {
@@ -190,6 +195,10 @@
     "privacy": {
       "title": "Privacidad | La Nueva Delicia",
       "description": "Qué datos recoge este sitio y por qué: estadísticas de uso anónimas, sin anuncios ni remarketing."
+    },
+    "catering": {
+      "title": "Catering y pedidos grandes | La Nueva Delicia",
+      "description": "Pedidos grandes para eventos y reuniones en La Nueva Delicia, Jackson Heights. Solo para recoger en el restaurante."
     }
   },
   "dish": {
@@ -226,5 +235,11 @@
     "catering": "Consulta de catering o pedido grande",
     "empty": "Tu cotización está vacía.",
     "seeMenu": "Ver el menú"
+  },
+  "catering": {
+    "title": "Catering y pedidos grandes",
+    "intro": "Preparamos tu pedido para eventos, reuniones y celebraciones. Solo para recoger en el restaurante: no hacemos montaje ni servicio en el lugar del evento.",
+    "lead": "Pide con al menos {days} días de anticipación.",
+    "contact": "Llámanos o escríbenos:"
   }
 }

@@ -136,3 +136,51 @@ test("hours table has a caption naming it on the home page", async ({ page }) =>
     await expect(page.locator("table").first().locator("caption")).toHaveText(title);
   }
 });
+
+for (const [locale, title, pickup, days, linkName] of [
+  ["es", "Catering y pedidos grandes", "Solo para recoger", "4 días", "Catering"],
+  ["en", "Catering and large orders", "Pickup at the restaurant only", "4 days", "Catering"],
+] as const) {
+  test(`catering (${locale}): intro, lead time, phone and email`, async ({ page }) => {
+    await page.goto(`/${locale}/catering/`);
+    await expect(page.locator("h1")).toHaveText(title);
+    const main = page.locator("main");
+    await expect(main).toContainText(pickup);
+    await expect(main).toContainText(days);
+    await expect(main.locator("a[href^='tel:']").first()).toHaveAttribute("href", telHref());
+    await expect(main.locator("a[href='mailto:info@lanuevadelicia.com']")).toBeVisible();
+    await expect(main.locator("form")).toHaveCount(0);
+    expect(linkName).toBe("Catering");
+  });
+}
+
+test("catering: nav link at 1280px, header does not overflow at 1024px", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/es/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "Catering" })).toHaveAttribute("href", "/es/catering/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto("/es/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(page.getByRole("banner").getByRole("link", { name: "Catering" })).toBeHidden();
+});
+
+test("visit: events line links to the catering page", async ({ page }) => {
+  await page.goto("/es/visit/");
+  await expect(page.locator("main").getByRole("link", { name: /Evento o grupo grande/ })).toHaveAttribute("href", "/es/catering/");
+});
+
+test("sitemap lists the catering pages", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain("/es/catering/");
+  expect(xml).toContain("/en/catering/");
+});
+
+for (const locale of ["es", "en"] as const) {
+  test(`privacy (${locale}) explains the quote cart and the catering form`, async ({ page }) => {
+    await page.goto(`/${locale}/privacy/`);
+    const text = await page.locator("main").innerText();
+    expect(text).toContain("Resend");
+    expect(text).toContain("Turnstile");
+  });
+}

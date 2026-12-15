@@ -12,13 +12,14 @@ export function NavLinks({ locale, labels }: { locale: string; labels: NavLabels
     <nav aria-label={labels.main} className="hidden flex-1 items-center gap-1 lg:flex">
       {NAV_ITEMS.map((item) => {
         const href = `/${locale}${item.href}/`;
+        const xlOnly = "xlOnly" in item;
         const active = pathname === href || pathname === `/${locale}${item.href}`;
         return (
           <Link
             key={item.key}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center rounded-full px-2 text-sm whitespace-nowrap xl:px-3 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 ${
+            className={`${xlOnly ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center rounded-full px-2 text-sm whitespace-nowrap xl:px-3 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 ${
               active ? "font-bold" : ""
             }`}
           >

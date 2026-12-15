@@ -1,11 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 
-const PAGES = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy"];
+const PAGES = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy", "catering"];
 const URLS = ["es", "en"].flatMap((l) => PAGES.map((p) => `/${l}/${p ? `${p}/` : ""}`));
 
-test("the site has 14 URLs", () => {
-  expect(URLS).toHaveLength(14);
+test("the site has 16 URLs", () => {
+  expect(URLS).toHaveLength(16);
 });
 
 for (const url of URLS) {

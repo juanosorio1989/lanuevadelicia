@@ -21,6 +21,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     ["analyticsTitle", "analytics"],
     ["whyTitle", "why"],
     ["adsTitle", "ads"],
+    ["cartTitle", "cart"],
+    ["formTitle", "form"],
   ] as const;
 
   return (

@@ -5,9 +5,9 @@ import { nextClosedDates } from "@/lib/hours";
 import { routing } from "@/i18n/routing";
 import type { IsoWeekday, Locale } from "@/types/content";
 
-export type PagePath = "" | "menu" | "specials" | "our-story" | "gallery" | "visit" | "privacy";
+export type PagePath = "" | "menu" | "specials" | "our-story" | "gallery" | "visit" | "privacy" | "catering";
 
-export const pagePaths: PagePath[] = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy"];
+export const pagePaths: PagePath[] = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy", "catering"];
 
 /** Pages listed in the sitemap: the gallery page is still built but hidden since 2026-11-15. */
 export const sitemapPaths: PagePath[] = pagePaths.filter((p) => p !== "gallery");
