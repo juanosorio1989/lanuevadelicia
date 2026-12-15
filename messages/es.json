@@ -205,6 +205,25 @@
     "choose": "Elige una opción",
     "size": "Tamaño",
     "flavor": "Sabor",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "title": "Tu cotización",
+    "bar": "Cotización",
+    "count": "{count} productos",
+    "close": "Cerrar",
+    "increase": "Uno más de {name}",
+    "decrease": "Uno menos de {name}",
+    "removeAll": "Quitar todo",
+    "toGo": "Los pedidos para llevar tienen un adicional de {fee} por producto.",
+    "subtotal": "Subtotal",
+    "tax": "Impuesto NY {rate}",
+    "cash": "Total en efectivo o Zelle",
+    "card": "Total con tarjeta (crédito o débito, +{rate})",
+    "cocktails": "En happy hour los cócteles cuestan {price}.",
+    "notOrder": "Es una cotización, no un pedido.",
+    "appPrices": "Precios del restaurante; en las apps de domicilio son otros.",
+    "call": "Llamar para pedir ahora",
+    "catering": "Consulta de catering o pedido grande",
+    "empty": "Tu cotización está vacía.",
+    "seeMenu": "Ver el menú"
   }
 }

@@ -205,6 +205,25 @@
     "choose": "Choose an option",
     "size": "Size",
     "flavor": "Flavor",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "title": "Your quote",
+    "bar": "Quote",
+    "count": "{count} items",
+    "close": "Close",
+    "increase": "One more {name}",
+    "decrease": "One less {name}",
+    "removeAll": "Remove all",
+    "toGo": "To-go orders have an extra {fee} per item.",
+    "subtotal": "Subtotal",
+    "tax": "NY sales tax {rate}",
+    "cash": "Total, cash or Zelle",
+    "card": "Total by card (credit or debit, +{rate})",
+    "cocktails": "Cocktails are {price} during happy hour.",
+    "notOrder": "This is a quote, not an order.",
+    "appPrices": "Restaurant prices; delivery apps differ.",
+    "call": "Call to order now",
+    "catering": "Catering or large order inquiry",
+    "empty": "Your quote is empty.",
+    "seeMenu": "See the menu"
   }
 }

@@ -25,13 +25,16 @@ Visítanos / Visit us. (Galería / Gallery is hidden from navigation and sitemap
 
 ## Global elements
 
-- **Header (desktop, 1024px and up):** dark green bar. Logo (left) → nav → language switch `ES | EN` (current locale bold) → phone
+- **Header (desktop, 1024px and up):** dark green bar. Logo (left) → nav → language switch `ES | EN` (current locale bold) → quote button (bag icon, count badge) → phone
   number as a `tel:` link → primary button "Cómo llegar". It sticks to the top on scroll and shrinks a little.
 - **Header (mobile and tablet, below 1024px):** logo, language switch, and a menu button that opens a full-screen nav panel. No phone or
   directions in the header, because the bottom bar has them.
-- **Mobile bottom bar (below 1024px, every page):** fixed, 3 equal cells: Menú (link to menu) · **Cómo llegar**
-  (terracotta, slightly wider, the primary action) · Llamar (`tel:`). Icon above the label. Leave bottom padding so it
+- **Mobile bottom bar (below 1024px, every page):** fixed, 4 cells: Menú (link to menu) · **Cómo llegar**
+  (terracotta, slightly wider, the primary action) · Llamar (`tel:`) · Cotización (opens the quote panel). Icon above the label. Leave bottom padding so it
   never covers content; respect `env(safe-area-inset-bottom)`.
+- **Quote panel:** a native modal `<dialog>` mounted once in the locale layout (right drawer at lg+, full screen below),
+  opened from the header/bottom-bar quote button; its code loads on first open. See the
+  [quote cart spec](../2026-12-15-quote-cart-design/cart.md).
 - **Language switch:** links to the same page in the other locale (not to home).
 - **Footer:** name, address, phone, hours, Instagram, the 3 delivery apps, privacy link, © year.
 

@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { QuotePanelHost } from "@/components/quote/QuotePanelHost";
 import { SkipLink } from "@/components/layout/SkipLink";
 
 export const dynamicParams = false;
@@ -26,6 +27,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const tq = await getTranslations("quote");
+  const raw = (k: string) => tq.raw(k) as string;
+  const panelKeys = ["title", "count", "close", "increase", "decrease", "removeAll", "toGo", "subtotal", "tax", "cash", "card", "cocktails", "notOrder", "appPrices", "call", "catering", "empty", "seeMenu"] as const;
+  const panelStrings = Object.fromEntries(panelKeys.map((k) => [k, raw(k)])) as Record<(typeof panelKeys)[number], string>;
 
   return (
     <html lang={locale} className={fontVariables}>
@@ -37,6 +42,7 @@ export default async function LocaleLayout({
         </main>
         <Footer />
         <MobileActionBar />
+        <QuotePanelHost strings={panelStrings} locale={locale} />
         <GoogleAnalytics />
       </body>
     </html>

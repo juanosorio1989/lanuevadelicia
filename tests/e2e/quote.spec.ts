@@ -83,3 +83,89 @@ test("dish dialog: picker opens over the dish dialog and the add is announced th
   expect(await stored(page)).toEqual([{ itemId: "mazamorra-con-panela", variant: "Con bocadillo", qty: 1 }]);
   await expect(dishDialog(page).locator("[role='status']")).toHaveText("Agregado: Mazamorra con panela");
 });
+
+// Quote button and panel (Task 4)
+const PLAIN = { itemId: "mini-bandeja-paisa", qty: 1 };
+const seed = (page: Page, lines: unknown[]) =>
+  page.addInitScript(([k, l]) => localStorage.setItem(k as string, JSON.stringify({ version: 1, lines: l })), [KEY, lines] as const);
+const panel = (page: Page) => page.locator("dialog[data-quote-panel][open]");
+
+test.describe("quote panel desktop", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test("panel totals", async ({ page }) => {
+    await gotoReady(page, "/es/menu/");
+    await page.locator("[data-item]", { hasText: "Mini Bandeja Paisa" }).first().locator("[data-quote-add]").click();
+    const btn = page.getByRole("banner").locator("[data-quote-button]");
+    await expect(btn).toContainText("1");
+    await btn.click();
+    await expect(panel(page)).toBeVisible();
+    await expect(panel(page)).toContainText("$17.00");
+    await expect(panel(page)).toContainText("$1.51");
+    await expect(panel(page)).toContainText("$18.51");
+    await expect(panel(page)).toContainText("$19.26");
+    await expect(panel(page)).toContainText("$0.50");
+  });
+
+  test("quantity", async ({ page }) => {
+    await seed(page, [PLAIN]);
+    await gotoReady(page, "/es/");
+    await page.getByRole("banner").locator("[data-quote-button]").click();
+    await panel(page).getByRole("button", { name: /Uno más de/ }).click();
+    await expect(panel(page)).toContainText("$34.00");
+    await panel(page).getByRole("button", { name: /Uno menos de/ }).click();
+    await panel(page).getByRole("button", { name: /Uno menos de/ }).click();
+    await expect(panel(page)).toContainText("Tu cotización está vacía.");
+    await expect(panel(page).getByRole("link", { name: "Ver el menú" })).toBeVisible();
+  });
+
+  test("persists", async ({ page }) => {
+    await seed(page, [PLAIN]);
+    await page.goto("/es/");
+    await expect(page.getByRole("banner").locator("[data-quote-button]")).toContainText("1");
+    await page.reload();
+    await expect(page.getByRole("banner").locator("[data-quote-button]")).toContainText("1");
+  });
+
+  test("stale line is pruned", async ({ page }) => {
+    await seed(page, [PLAIN, { itemId: "no-such", qty: 1 }]);
+    await gotoReady(page, "/es/");
+    await page.getByRole("banner").locator("[data-quote-button]").click();
+    await expect(panel(page).locator("[data-quote-line]")).toHaveCount(1);
+    await expect.poll(async () => (await stored(page)).length).toBe(1);
+  });
+
+  test("keyboard", async ({ page }) => {
+    await seed(page, [PLAIN]);
+    await gotoReady(page, "/es/");
+    const btn = page.getByRole("banner").locator("[data-quote-button]");
+    await btn.focus();
+    await page.keyboard.press("Enter");
+    await expect(panel(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(btn).toBeFocused();
+  });
+
+  test("en labels", async ({ page }) => {
+    await seed(page, [PLAIN]);
+    await gotoReady(page, "/en/");
+    const btn = page.getByRole("banner").locator("[data-quote-button]");
+    await expect(btn).toContainText("Your quote");
+    await btn.click();
+    await expect(panel(page)).toContainText("To-go orders have an extra $0.50 per item.");
+    await expect(panel(page).getByRole("link", { name: "Call to order now" })).toBeVisible();
+  });
+});
+
+test.describe("quote panel mobile", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("bottom bar has 4 cells and opens the panel", async ({ page }) => {
+    await gotoReady(page, "/es/");
+    const bar = page.getByTestId("bottom-bar");
+    await expect(bar.locator("> *")).toHaveCount(4);
+    await bar.locator("[data-quote-button]").click();
+    await expect(panel(page)).toBeVisible();
+    await expect(panel(page)).toContainText("Tu cotización está vacía.");
+  });
+});

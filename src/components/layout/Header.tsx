@@ -10,6 +10,7 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { MobileNav } from "./MobileNav";
 import { NAV_ITEMS, type NavLabels } from "./nav-items";
 import { NavLinks } from "./NavLinks";
+import { QuoteButton } from "@/components/quote/QuoteButton";
 import { TrackedLink } from "./TrackedLink";
 
 const logo = photos.find((p) => p.id === "brand/logo")!;
@@ -17,6 +18,7 @@ const logo = photos.find((p) => p.id === "brand/logo")!;
 export async function Header() {
   const t = await getTranslations("nav");
   const cta = await getTranslations("cta");
+  const tq = await getTranslations("quote");
   const locale = (await getLocale()) as Locale;
   const navKeys = [...NAV_ITEMS.map((i) => i.key), "main", "openMenu", "closeMenu"] as const;
   const navLabels = Object.fromEntries(navKeys.map((k) => [k, t(k)])) as NavLabels;
@@ -42,6 +44,7 @@ export async function Header() {
           <LanguageSwitch current={locale} label={t("language")} />
           <MobileNav locale={locale} labels={navLabels} />
         </div>
+        <QuoteButton variant="header" label={tq("title")} countLabel={tq.raw("count") as string} />
         <TrackedLink
           href={telHref()}
           event="click_call"
