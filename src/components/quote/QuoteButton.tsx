@@ -4,12 +4,12 @@ import { ShoppingBag } from "lucide-react";
 import { openQuotePanel } from "@/lib/quote-ui";
 import { useQuoteCount } from "@/lib/quote-store";
 
-type Props = { label: string; /** Template with {count}. */ countLabel: string; variant: "header" | "bar"; className?: string };
+type Props = { label: string; /** Templates with {count}. */ countOne: string; countOther: string; variant: "header" | "bar"; className?: string };
 
 /** Opens the quote panel. Renders before hydration (count hidden at 0); a click before hydration does nothing. */
-export function QuoteButton({ label, countLabel, variant, className = "" }: Props) {
+export function QuoteButton({ label, countOne, countOther, variant, className = "" }: Props) {
   const count = useQuoteCount();
-  const aria = count > 0 ? `${label}, ${countLabel.replace("{count}", String(count))}` : label;
+  const aria = count > 0 ? `${label}, ${(count === 1 ? countOne : countOther).replace("{count}", String(count))}` : label;
   const badge =
     count > 0 ? (
       <span
@@ -26,13 +26,15 @@ export function QuoteButton({ label, countLabel, variant, className = "" }: Prop
         data-quote-button=""
         aria-label={aria}
         onClick={openQuotePanel}
-        className={`hidden min-h-11 items-center gap-2 text-sm font-bold whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:inline-flex ${className}`}
+        className={`hidden min-h-11 items-center gap-2 text-sm font-bold whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:inline-flex lg:min-w-11 lg:justify-center ${className}`}
       >
         <span className="relative inline-flex">
           <ShoppingBag aria-hidden="true" size={18} />
           {badge}
         </span>
-        <span aria-hidden="true">{label}</span>
+        <span aria-hidden="true" className="hidden xl:inline">
+          {label}
+        </span>
       </button>
     );
   }

@@ -120,11 +120,13 @@ test.describe("quote panel desktop", () => {
   });
 
   test("persists", async ({ page }) => {
-    await seed(page, [PLAIN]);
-    await page.goto("/es/");
-    await expect(page.getByRole("banner").locator("[data-quote-button]")).toContainText("1");
+    await gotoReady(page, "/es/menu/");
+    await page.locator("[data-item]", { hasText: "Mini Bandeja Paisa" }).first().locator("[data-quote-add]").click();
+    const btn = page.getByRole("banner").locator("[data-quote-button]");
+    await expect(btn).toContainText("1");
+    await expect(btn).toHaveAccessibleName("Tu cotización, 1 producto");
     await page.reload();
-    await expect(page.getByRole("banner").locator("[data-quote-button]")).toContainText("1");
+    await expect(btn).toContainText("1");
   });
 
   test("stale line is pruned", async ({ page }) => {
@@ -169,3 +171,29 @@ test.describe("quote panel mobile", () => {
     await expect(panel(page)).toContainText("Tu cotización está vacía.");
   });
 });
+
+for (const path of ["/es/", "/en/"]) {
+  test.describe(`header at 1024px ${path}`, () => {
+    test.use({ viewport: { width: 1024, height: 800 } });
+    test("no overflow, controls visible and not overlapping the nav", async ({ page }) => {
+      await seed(page, [PLAIN]);
+      await gotoReady(page, path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      const header = page.getByRole("banner");
+      const nav = header.getByRole("navigation").first();
+      const controls = [header.locator("[data-quote-button]"), header.locator("a[href^='tel:']"), header.locator("a[href*='google.com/maps'], a[href*='maps']").first()];
+      const boxes = [];
+      for (const c of controls) {
+        await expect(c).toBeVisible();
+        boxes.push((await c.boundingBox())!);
+      }
+      boxes.push((await nav.boundingBox())!);
+      for (let i = 0; i < boxes.length; i++)
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i], b = boxes[j];
+          const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+          expect(overlap, `boxes ${i} and ${j} overlap`).toBe(false);
+        }
+    });
+  });
+}

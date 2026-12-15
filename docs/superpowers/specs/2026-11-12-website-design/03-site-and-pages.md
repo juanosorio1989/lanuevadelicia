@@ -25,7 +25,7 @@ Visítanos / Visit us. (Galería / Gallery is hidden from navigation and sitemap
 
 ## Global elements
 
-- **Header (desktop, 1024px and up):** dark green bar. Logo (left) → nav → language switch `ES | EN` (current locale bold) → quote button (bag icon, count badge) → phone
+- **Header (desktop, 1024px and up):** dark green bar. Logo (left) → nav → language switch `ES | EN` (current locale bold) → quote button (bag icon, count badge; the text label shows from 1280px, below that the label is only the accessible name) → phone
   number as a `tel:` link → primary button "Cómo llegar". It sticks to the top on scroll and shrinks a little.
 - **Header (mobile and tablet, below 1024px):** logo, language switch, and a menu button that opens a full-screen nav panel. No phone or
   directions in the header, because the bottom bar has them.

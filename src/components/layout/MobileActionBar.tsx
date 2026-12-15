@@ -43,7 +43,7 @@ export async function MobileActionBar() {
         <Phone aria-hidden="true" size={20} />
         <span className="max-w-full truncate">{t("call")}</span>
       </TrackedLink>
-      <QuoteButton variant="bar" label={tq("bar")} countLabel={tq.raw("count") as string} className={`${cell} text-green-900`} />
+      <QuoteButton variant="bar" label={tq("bar")} countOne={tq.raw("countOne") as string} countOther={tq.raw("countOther") as string} className={`${cell} text-green-900`} />
     </nav>
   );
 }

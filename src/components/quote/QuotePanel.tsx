@@ -12,8 +12,9 @@ import type { QuoteLine } from "@/lib/quote-line";
 
 export type QuotePanelStrings = {
   title: string;
-  /** Template with {count}. */
-  count: string;
+  /** Templates with {count}. */
+  countOne: string;
+  countOther: string;
   close: string;
   /** Templates with {name}. */
   increase: string;
@@ -98,7 +99,7 @@ export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelPro
         <div className="flex items-center justify-between gap-3 border-b border-sand-100 p-4">
           <h2 id="quote-panel-title" className="font-display text-xl font-bold">
             {t.title}
-            {quote.units > 0 && <span className="ml-2 text-sm font-normal text-muted-600">{t.count.replace("{count}", String(quote.units))}</span>}
+            {quote.units > 0 && <span className="ml-2 text-sm font-normal text-muted-600">{(quote.units === 1 ? t.countOne : t.countOther).replace("{count}", String(quote.units))}</span>}
           </h2>
           <button
             ref={closeBtn}

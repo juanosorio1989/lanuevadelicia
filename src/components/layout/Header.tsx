@@ -25,7 +25,7 @@ export async function Header() {
 
   return (
     <HeaderShell>
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 lg:gap-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 lg:gap-4 lg:px-8 xl:gap-6">
         <a
           href={`/${locale}/`}
           aria-label={t("home")}
@@ -44,7 +44,7 @@ export async function Header() {
           <LanguageSwitch current={locale} label={t("language")} />
           <MobileNav locale={locale} labels={navLabels} />
         </div>
-        <QuoteButton variant="header" label={tq("title")} countLabel={tq.raw("count") as string} />
+        <QuoteButton variant="header" label={tq("title")} countOne={tq.raw("countOne") as string} countOther={tq.raw("countOther") as string} />
         <TrackedLink
           href={telHref()}
           event="click_call"
