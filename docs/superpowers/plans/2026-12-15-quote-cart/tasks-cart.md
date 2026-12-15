@@ -7,13 +7,13 @@ Part of [the plan](README.md). Spec: [cart.md](../../specs/2026-12-15-quote-cart
 **Files:**
 - Modify: `src/types/content.ts` (`Restaurant`), `src/data/restaurant.ts`
 - Create: `src/lib/quote.ts`, `tests/unit/quote.test.ts`
-- Docs: spec `2026-11-12-website-design/02-business-facts.md` (new rows: tax, card surcharge, to-go fee, catering
+- Docs: spec `2026-11-12-website-design/02-business-facts.md` (new rows: tax, card surcharge, to-go fee (note only), catering
   lead days, source "owner + receipt 2026-12-13")
 
 **Interfaces (produces):**
 ```ts
 // Restaurant gains (exact values):
-pricing: { salesTaxPer100k: 8875; cardSurchargePercent: 4; toGoFeeCents: 50 }; // typed as number
+pricing: { salesTaxPer100k: 8875; cardSurchargePercent: 4; toGoFeeCents: 50 }; // typed as number; toGoFeeCents only feeds the note
 cateringLeadDays: number; // 4
 // restaurant.siteUrl must not throw where `process` is undefined (Pages Function):
 // siteUrl: (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL) || "https://lanuevadelicia.com"
@@ -25,7 +25,7 @@ export type Variant = { key?: string; label?: L10n; cents: number };
 export type ItemChoices = { variants: Variant[]; flavors: { key: string; label: L10n }[] };
 export type PricedLine = QuoteLine & { key: string; item: MenuItem; variantLabel?: L10n; flavorLabel?: L10n;
   unitCents: number; totalCents: number };
-export type Quote = { lines: PricedLine[]; units: number; itemsCents: number; toGoFeeCents: number;
+export type Quote = { lines: PricedLine[]; units: number;
   subtotalCents: number; taxCents: number; cashTotalCents: number; cardSurchargeCents: number; cardTotalCents: number };
 export function toCents(price: number): number;            // Math.round(price * 100)
 export function itemChoices(item: MenuItem): ItemChoices;  // base price first (if any), then priced options in order
@@ -49,14 +49,14 @@ surcharge = ceilDiv(cash * pricing.cardSurchargePercent, 100);
 ```
 
 - [ ] **Step 1: failing tests** in `tests/unit/quote.test.ts`:
-  - `golden receipt`: `computeQuote([{ itemId: "mini-bandeja-paisa", qty: 1 }])` → `itemsCents 1700`,
-    `toGoFeeCents 50`, `subtotalCents 1750`, `taxCents 156`, `cashTotalCents 1906`, `cardSurchargeCents 77`,
-    `cardTotalCents 1983`.
+  - `receipt rounding`: fake item at $17.50 ×1 (pass `items`) → `subtotalCents 1750`, `taxCents 156`,
+    `cashTotalCents 1906`, `cardSurchargeCents 77`, `cardTotalCents 1983` (the register receipt of 2026-12-13).
+  - `mini bandeja`: `computeQuote([{ itemId: "mini-bandeja-paisa", qty: 1 }])` → subtotal 1700, tax 151 (150.875
+    up), cash 1851, surcharge 75 (74.04 up), card 1926. No to-go fee is added.
   - `multi line`: mini-bandeja ×1 + `{ itemId: "jugos-naturales", variant: "En agua", flavor: "Mango-guayaba", qty: 3 }`
-    → items 3500, fee 200, subtotal 3700, tax 329, cash 4029, surcharge 162, card 4191, `units` 4.
-  - `rounding`: fake items (pass `items`): one $8 item ×1 → subtotal 850, tax 76 (75.4375 rounds up); one $7.50
-    item ×1 → subtotal 800, tax 71 (exact, not bumped), cash 871, surcharge 35 (34.84 up).
-  - `large cart`: 60 lines of distinct fake items at $12.99 ×99 → `subtotalCents` = 60 × 99 × (1299 + 50) and the
+    → subtotal 3500, tax 311 (310.625 up), cash 3811, surcharge 153 (152.44 up), card 3964, `units` 4.
+  - `exact not bumped`: fake $8 item ×1 → subtotal 800, tax 71 (exact), cash 871, surcharge 35 (34.84 up), card 906.
+  - `large cart`: 60 lines of distinct fake items at $12.99 ×99 → `subtotalCents` = 60 × 99 × 1299 and the
     tax/surcharge rules hold (compare with the formula).
   - `every menu item resolves`: for every `menuItems` item, with its first variant and first flavor, `resolveLine`
     is not null and `unitCents > 0`.
@@ -179,16 +179,15 @@ Behavior:
   backdrop click; focus returns to the opener.
 - On open, `computeQuote(lines)`; if it dropped lines, `replaceLines(quote.lines without priced fields)`.
 - Content, top to bottom (strings below): title with count; each line: name, variant and flavor labels joined by
-  " · ", `qty × unit`, line total, − / + buttons (aria labels), `removeAll` button; `toGo` line with `formatCents(
-  pricing.toGoFeeCents)` and the fee total; subtotal; tax with `formatPercent`; cash total; card total with the percent;
+  " · ", `qty × unit`, line total, − / + buttons (aria labels), `removeAll` button; subtotal; tax with `formatPercent`; cash total; card total with the percent; the `toGo` note with `formatCents(pricing.toGoFeeCents)`;
   cocktail note when any line's item has category `cocteles` (price from `restaurant.happyHourCocktailPrice`); the
   two disclaimers; `TrackedLink` `tel:` "Llamar para pedir ahora" (`click_call`, location `quote`); link
   `/${locale}/catering/` "Consulta de catering o pedido grande". Empty state: `empty` and a link to the menu.
 
 Messages, namespace `quote` (add to Task 3's): `title` "Tu cotización" / "Your quote"; `bar` "Cotización" / "Quote";
 `count` "{count} productos" / "{count} items"; `close` "Cerrar" / "Close"; `increase` "Uno más de {name}" / "One more
-{name}"; `decrease` "Uno menos de {name}" / "One less {name}"; `removeAll` "Quitar todo" / "Remove all"; `toGo` "Para
-llevar ({fee} c/u)" / "To go ({fee} each)"; `subtotal` "Subtotal"; `tax` "Impuesto NY {rate}" / "NY sales tax {rate}";
+{name}"; `decrease` "Uno menos de {name}" / "One less {name}"; `removeAll` "Quitar todo" / "Remove all"; `toGo` "Los
+pedidos para llevar tienen un adicional de {fee} por producto." / "To-go orders have an extra {fee} per item."; `subtotal` "Subtotal"; `tax` "Impuesto NY {rate}" / "NY sales tax {rate}";
 `cash` "Total en efectivo o Zelle" / "Total, cash or Zelle"; `card` "Total con tarjeta (crédito o débito, +{rate})" /
 "Total by card (credit or debit, +{rate})"; `cocktails` "En happy hour los cócteles cuestan {price}." / "Cocktails
 are {price} during happy hour."; `notOrder` "Es una cotización, no un pedido." / "This is a quote, not an order.";
@@ -198,7 +197,7 @@ differ."; `call` "Llamar para pedir ahora" / "Call to order now"; `catering` "Co
 menú" / "See the menu".
 
 - [ ] **Step 1: failing e2e** in `tests/e2e/quote.spec.ts`: `panel totals` (add mini-bandeja, open panel from the
-  header at 1280px → "$17.50", "$1.56", "$19.06", "$19.83" visible); `quantity` (+ → qty 2, totals update; − twice →
+  header at 1280px → "$17.00", "$1.51", "$18.51", "$19.26" and the to-go note with "$0.50" visible); `quantity` (+ → qty 2, totals update; − twice →
   line gone, empty state); `persists` (reload → count badge 1); `stale line` (set localStorage to a valid line plus
   `{itemId:"no-such",qty:1}` before load → panel shows 1 line, storage pruned); `keyboard` (open with Enter, Escape
   closes, focus back on the button); `bottom bar` at 390px has 4 cells and opens the panel; `en` labels on `/en/`.

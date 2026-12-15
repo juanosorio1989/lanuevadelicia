@@ -15,17 +15,18 @@ From the owner's receipt (check 124166: one Minibandeja, to go):
 | Credit card total | $19.83 | cash total + 4% of cash total (0.7624, rounded **up**) |
 
 - **To go: $0.50 extra per unit of every item**, drinks, desserts and extras included (owner: "en todo"). The fee is
-  taxed (it is in the subtotal). The cart is a to-go quote, so every unit carries it: 3 juices add $1.50.
+  taxed at the register. **The quote does not add it** (owner, 2026-12-15): it shows a note "Los pedidos para llevar
+  tienen un adicional de $0.50 por producto." The totals are for the menu prices only.
 - **Card surcharge: 4%**, credit and debit (owner). **Zelle pays the cash price** (owner).
 - **No tips** anywhere in the quote (owner: "no queremos que la gente se asuste").
-- New facts in `src/data/restaurant.ts`: `salesTaxRate` (8.875%), `cardSurchargeRate` (4%), `toGoFeePerItem` ($0.50).
+- New facts in `src/data/restaurant.ts`: `salesTaxRate` (8.875%), `cardSurchargeRate` (4%), `toGoFeePerItem` ($0.50, used only in the note).
   Store them so integer-cent math is exact (for example basis points or cents); the builder picks the representation.
 - Rounding is inferred from one receipt: each step rounds up to the cent. Open: confirm with a second receipt.
 
 ## Pricing
 
 - Pure function in `src/lib/quote.ts`: input lines `{ itemId, variant?, flavor?, qty }`; output lines with unit price
-  and line total, `toGoFee`, `subtotal`, `tax`, `cashTotal`, `cardSurcharge`, `cardTotal`. All math in integer cents.
+  and line total, `subtotal`, `tax`, `cashTotal`, `cardSurcharge`, `cardTotal`. All math in integer cents.
 - Prices are looked up from `menuItems` at compute time; the stored cart holds ids and choices only, never prices. A
   stored line whose item or choice no longer exists is dropped on load.
 - The catering Function reuses this function to recompute the quote it emails (see
@@ -65,11 +66,11 @@ Tu cotización (3)                                  [X]
 Bandeja paisa                 2 × $18.99   [−] [+]
 Jugos naturales · Mora · En agua  1 × $6.00 [−] [+]
                                     Quitar todo
-Para llevar ($0.50 c/u)                      $1.50
-Subtotal                                    $45.48
-Impuesto NY 8.875%                           $4.04
-Total en efectivo o Zelle                   $49.52
-Total con tarjeta (crédito o débito, +4%)   $51.51
+Subtotal                                    $43.98
+Impuesto NY 8.875%                           $3.91
+Total en efectivo o Zelle                   $47.89
+Total con tarjeta (crédito o débito, +4%)   $49.81
+Los pedidos para llevar tienen un adicional de $0.50 por producto.
 Es una cotización, no un pedido.
 Precios del restaurante; en las apps de domicilio son otros.
 [ Llamar para pedir ahora ]
@@ -102,7 +103,8 @@ Rates are formatted from `restaurant.ts` ("8.875%", "4%", "$0.50"), never typed 
 
 ## Testing
 
-- Unit: golden receipt (one `mini-bandeja-paisa`: $17.00 + $0.50 = $17.50 → $1.56, $19.06, $19.83); multi-item and
+- Unit: receipt rounding (an item at $17.50 → $1.56, $19.06, $19.83); one `mini-bandeja-paisa` → $17.00, $1.51,
+  $18.51, $19.26; multi-item and
   rounding cases; every menu item resolves to a price; variants and flavors split; stale lines dropped.
 - E2E (both locales): add a plain item, add an item with choices, change quantity, totals, reload keeps the cart, panel
   keyboard flow, bottom bar has 4 cells below lg, no add buttons without JS.

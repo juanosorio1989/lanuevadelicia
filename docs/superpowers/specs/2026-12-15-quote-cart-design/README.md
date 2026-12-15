@@ -8,7 +8,7 @@ Online payment and WhatsApp come later and must not need a rewrite.
 
 ## Pages
 
-- [cart.md](cart.md): business facts (receipt, to-go fee, tax, card surcharge), pricing, the cart and quote panel.
+- [cart.md](cart.md): business facts (receipt, tax, card surcharge, to-go note), pricing, the cart and quote panel.
 - [catering-form.md](catering-form.md): the `/catering/` page, its form, the Pages Function that emails
   `info@lanuevadelicia.com`, setup and secrets.
 
@@ -24,7 +24,7 @@ Success: the quote equals the register's receipt for the same items; no catering
 
 ## Goals, non-goals, anti-goals
 
-- Goals: add menu items (with their choices) to a cart; see to-go fee, subtotal, tax, cash total and card total; send a
+- Goals: add menu items (with their choices) to a cart; see subtotal, tax, cash total and card total, with a note on the to-go fee; send a
   catering inquiry by form, with the cart attached when there is one.
 - Non-goals (now): online payment, WhatsApp, accounts, a database, order status, delivery fee, tips, daily specials
   in the cart (owner), event services.

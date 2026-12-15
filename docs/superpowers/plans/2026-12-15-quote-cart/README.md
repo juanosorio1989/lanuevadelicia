@@ -43,8 +43,8 @@ Tasks: [tasks-cart.md](tasks-cart.md) (1 to 4), [tasks-catering.md](tasks-cateri
 - UI strings in `messages/es.json` and `messages/en.json` (same keys, a unit test checks it); client components get
   strings as props, no `useTranslations`.
 - Money is integer cents everywhere; each rounding step rounds **up** to the cent.
-- Tax 8.875% of (items + to-go fees); card surcharge 4% of the cash total, credit and debit; to-go $0.50 per unit of
-  every item; Zelle = cash; no tip anywhere.
+- Tax 8.875% of the items subtotal; card surcharge 4% of the cash total, credit and debit; Zelle = cash; no tip
+  anywhere. The $0.50 to-go fee is **not added** to the quote: only a note shows it (owner, 2026-12-15).
 - No daily specials in the cart. Catering is pickup only; lead time 4 days; `restaurant.closedDates` rejected.
 - Analytics through `track()` / `TrackedLink` with typed events; no prices or personal data in events.
 - Header, mobile nav and bottom bar switch at `lg` (1024px).

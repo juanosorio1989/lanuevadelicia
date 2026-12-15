@@ -95,7 +95,7 @@ Prices sent by the client are never read (the schema has no price fields; unknow
   `"2026-12-19"`; at `2026-12-16T03:00:00Z` (still Dec 15 in NY) → `"2026-12-19"`; `pickupDateError` → `"tooSoon"`
   for 2026-12-18, `null` for 2026-12-19, `"closed"` for 2027-01-01, `"tooFar"` for 2027-12-16, `"format"` for
   `"19/12/2026"`; schema rejects a name with `\n`, 51 lines, `people: 0`, an extra key `price`; email text contains
-  "Mini Bandeja Paisa", "$17.50" … "$19.83" for one mini-bandeja line and no `lines` section without lines.
+  "Mini Bandeja Paisa", "$17.00", "$1.51", "$18.51", "$19.26" and the to-go note for one mini-bandeja line and no `lines` section without lines.
   `catering-handler.test.ts` with a fake `fetch` recording calls: valid request → 200, exactly 2 calls (siteverify,
   Resend), Resend body has `to: ["info@lanuevadelicia.com"]`, `reply_to` set only with an email; honeypot → 200 and
   0 calls; missing `name` → 400 and 0 calls; date too soon → 400 `tooSoon`; Turnstile `success:false` → 403 and no
@@ -148,7 +148,7 @@ days ahead, on a day we are open.".
   calls `callback("test-token")` and `reset`), and routes `/api/catering`:
   - `success`: fill required fields, date = min → POST body has the fields, `turnstileToken: "test-token"`, no
     `lines`; success text shown.
-  - `with quote`: add mini-bandeja in the menu first → summary shows "$19.83"; body `lines` has it; unchecking
+  - `with quote`: add mini-bandeja in the menu first → summary shows "$19.26"; body `lines` has it; unchecking
     removes `lines`.
   - `error`: route answers 502 → error text with the phone link; fields keep their values.
   - `date error`: route answers 400 `{error:"tooSoon"}` → `dateError` shown.
