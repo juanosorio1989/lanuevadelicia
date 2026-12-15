@@ -197,5 +197,14 @@
     "close": "Cerrar",
     "order": "Pide a domicilio",
     "call": "Llamar"
+  },
+  "quote": {
+    "add": "Agregar",
+    "addAria": "Agregar {name} a la cotización",
+    "added": "Agregado: {name}",
+    "choose": "Elige una opción",
+    "size": "Tamaño",
+    "flavor": "Sabor",
+    "cancel": "Cancelar"
   }
 }

@@ -197,5 +197,14 @@
     "close": "Close",
     "order": "Order delivery",
     "call": "Call"
+  },
+  "quote": {
+    "add": "Add",
+    "addAria": "Add {name} to the quote",
+    "added": "Added: {name}",
+    "choose": "Choose an option",
+    "size": "Size",
+    "flavor": "Flavor",
+    "cancel": "Cancel"
   }
 }

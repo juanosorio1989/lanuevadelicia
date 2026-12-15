@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import ExportedImage from "next-image-export-optimizer";
-import { X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import type { DishDisplay } from "@/lib/dish";
 
 /**
@@ -10,7 +10,7 @@ import type { DishDisplay } from "@/lib/dish";
  * (event delegation). Modified clicks keep the default (the link goes to the photo file). The dialog gets a
  * `data-ready` attribute once the click listener is attached, so e2e tests can wait for hydration.
  */
-export function DishDialog({ dishes, closeLabel, actions }: { dishes: DishDisplay[]; closeLabel: string; actions: ReactNode }) {
+export function DishDialog({ dishes, closeLabel, actions, addLabel, addAria }: { dishes: DishDisplay[]; closeLabel: string; actions: ReactNode; addLabel?: string; addAria?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -92,6 +92,18 @@ export function DishDialog({ dishes, closeLabel, actions }: { dishes: DishDispla
               {dish.description && <p className="mt-1 text-muted-600">{dish.description}</p>}
               {dish.note && <p className="mt-2 text-sm text-muted-600">{dish.note}</p>}
               <DishOptions options={dish.options} />
+              {addLabel && dish.addable && (
+                <button
+                  type="button"
+                  data-quote-add={dish.id}
+                  data-quote-location="dish"
+                  aria-label={addAria?.replace("{name}", dish.name)}
+                  className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-full border-2 border-green-900 px-3 text-sm font-bold text-green-900 transition-colors hover:bg-green-900 hover:text-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
+                >
+                  <Plus aria-hidden="true" size={16} />
+                  {addLabel}
+                </button>
+              )}
               <div className="mt-4 border-t border-sand-100 pt-4">{actions}</div>
             </div>
           </>

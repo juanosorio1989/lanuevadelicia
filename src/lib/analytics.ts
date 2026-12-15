@@ -13,6 +13,7 @@ export type EventParams = {
   click_instagram: { location: TrackLocation };
   search: { search_term: string };
   view_menu_pdf: { location: TrackLocation };
+  add_to_quote: { item_id: string; location: "menu" | "home" | "dish" };
 };
 
 export type AnalyticsEvent = keyof EventParams;

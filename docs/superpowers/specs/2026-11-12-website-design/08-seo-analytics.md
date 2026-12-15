@@ -59,6 +59,7 @@ Custom events (`lib/analytics.ts`, one typed `track()` function):
 | `click_instagram` | Instagram link | `location` (footer, visit) |
 | `search` | Menu search, 1 s after typing stops, 2+ chars, once per term; terms that look like an email or phone number are not sent | `search_term` |
 | `view_menu_pdf` | Menu PDF link | `location` (menu) |
+| `add_to_quote` | An item is added to the quote cart | `item_id` (menu item id), `location` (menu, home, dish); never prices or personal data |
 
 `track()` adds `locale` (the page language) to every event, and its params are typed per event, so a missing param is
 a compile error. `story` is the call to action at the bottom of the Our Story page.
