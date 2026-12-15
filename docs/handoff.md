@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-11-22.
+Updated 2026-12-15.
 
 ## Done
 
@@ -33,6 +33,12 @@ Updated 2026-11-22.
   uncropped photos; storefront photos at natural height; 42 food descriptions (picada, empanaditas, choricriolla and
   bandeja paisa from the owner, the rest Claude's flavor lines for the owner to check). Drinks and cocktails
   descriptions wait for the owner. Verified on the branch preview; owner approved.
+- `quote-cart` (branch, NOT merged; spec `docs/superpowers/specs/2026-12-15-quote-cart-design/`, plan
+  `docs/superpowers/plans/2026-12-15-quote-cart/`): quote cart (add from menu, Favorites and dish dialog; panel with
+  subtotal, NY tax 8.875%, cash/Zelle and card +4% totals rounded up like the register; to-go $0.50 as a note only;
+  no tips; no specials) and `/catering/` (pickup only, 4 days ahead) with a form posting to the Pages Function
+  `functions/api/catering.ts` (zod, Turnstile, Resend → info@). Tasks 1-7 reviewed; final branch review and its fix
+  wave done (head 3e5f2e3). Without `NEXT_PUBLIC_TURNSTILE_SITE_KEY` the page shows phone + email only.
 
 ## Deployed
 
@@ -49,6 +55,12 @@ Updated 2026-11-22.
 
 ## Next
 
+0. `quote-cart` Task 8 with the owner (plan `tasks-catering.md`): Resend account + domain DNS records (DNS only; keep
+   the Hostinger MX/SPF/DKIM/_dmarc), Turnstile widget (hostnames lanuevadelicia.com, lanuevadelicia.pages.dev), Pages
+   secrets `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` and build variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (production and
+   preview), push the branch, smoke test on the preview (real inquiry with a quote reaches info@; too-soon date → 400;
+   check the console for CSP errors; check the add-button rows at 390px and 1280px). Before merge, one-line fix with a
+   scoped review: CateringForm Turnstile `callback` must also `setFailed(false)`. Then merge and push `main`.
 1. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
 2. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
