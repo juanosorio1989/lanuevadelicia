@@ -53,4 +53,7 @@ processor (Stripe or Square; the restaurant uses neither today) for a checkout l
 - Card networks generally restrict surcharges on debit cards, and New York requires showing the card price when a
   surcharge applies. The site shows what the restaurant charges; the owner should confirm with their card processor.
   Not legal advice.
+- Catering lead time: how many days ahead a pickup must be booked.
+- The `info@` mailbox is a Hostinger "Starter Business Email Trial" ($7.08, auto-renews 2027-11-12): confirm it keeps
+  running after the trial, since every inquiry goes only there.
 - Account setup in [catering-form.md](catering-form.md#setup-needs-the-repo-owner): Resend, Turnstile, secrets.

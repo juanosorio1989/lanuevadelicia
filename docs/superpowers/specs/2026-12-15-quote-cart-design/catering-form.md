@@ -17,7 +17,7 @@ Part of [Quote cart and catering inquiries](README.md).
 | Name | yes | max 100 |
 | Phone | yes | free text, max 30 |
 | Email | no | becomes Reply-To |
-| Pickup date | yes | `<input type="date">`, from tomorrow (America/New_York) |
+| Pickup date | yes | `<input type="date">`; earliest date = today + lead time (America/New_York; lead time: Open); closed dates (`restaurant.closedDates`) rejected in form and Function (Claude's call) |
 | Pickup time | no | free text, max 30 |
 | Approx. people | no | integer 1 to 1000 |
 | Message | yes | max 2000 |
@@ -46,10 +46,27 @@ Part of [Quote cart and catering inquiries](README.md).
 - The handler is written as a pure function taking `env` and a `fetch`, so Vitest can test it with mocked Turnstile and
   Resend responses.
 
+## Before setup, and builds without keys
+
+- The form renders only when the build has `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Without it, `/catering/` shows the same
+  page with the phone number and email instead of the form, and the cart's catering link still works. So the cart can
+  merge before the accounts exist, and nothing breaks if setup slips. (Claude's call.)
+- Cloudflare's always-pass test site key is used only by the e2e build (an explicit e2e variable), never as a default:
+  a production build must not ship the test key.
+
+## Shared code in the Function (builder traps)
+
+- `src/data/restaurant.ts` reads `process.env.NEXT_PUBLIC_SITE_URL` at load. A Pages Function has no `process`
+  without `nodejs_compat`. The plan picks a fix (guard `typeof process`, or rates and email in a module the Function
+  can import safely); the Function must not crash on load.
+- `tsconfig.json` includes `**/*.ts` with the `dom` lib: `functions/` needs its own tsconfig with Workers types so
+  `npm run typecheck` stays green.
+
 ## Headers and analytics
 
 - `public/_headers` CSP: add `https://challenges.cloudflare.com` to `script-src` and `frame-src`. `connect-src 'self'`
   already covers `/api/catering`.
+- Lighthouse CI: `/es/catering/` joins the URL list (with the form, Turnstile included); budgets must hold.
 - Event `submit_catering`: `{ result: "ok" | "error", with_quote: "yes" | "no" }`. No personal data.
 
 ## Privacy page
