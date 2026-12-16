@@ -26,7 +26,7 @@ export function QuoteButton({ label, countOne, countOther, variant, className = 
         data-quote-button=""
         aria-label={aria}
         onClick={openQuotePanel}
-        className={`hidden min-h-11 shrink-0 items-center gap-2 text-sm font-bold whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:mx-2 lg:inline-flex lg:min-w-11 lg:justify-center ${className}`}
+        className={`hidden min-h-11 shrink-0 items-center text-sm font-bold whitespace-nowrap hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:mx-2 lg:inline-flex lg:min-w-11 lg:justify-center ${className}`}
       >
         <span className="relative inline-flex">
           <ShoppingBag aria-hidden="true" size={18} />
