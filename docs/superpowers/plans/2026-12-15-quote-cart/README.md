@@ -33,6 +33,7 @@ Main session: **Opus 5.5** (orchestrates).
 | 5 | `/catering/` page (contact fallback), nav, privacy | implementer-sonnet | reviewer-opus | Static page work |
 | 6 | Pages Function: validate, Turnstile, Resend | implementer-opus | reviewer-opus | Backend, secrets, shared code bundling |
 | 7 | Catering form and Turnstile widget | implementer-sonnet | reviewer-opus | Contract fixed by Task 6 |
+| 9 | Header cart button icon-only, no overlap (added 2026-12-16) | implementer-sonnet | reviewer-opus | Small layout fix, test given |
 | 8 | Accounts, secrets, DNS, preview smoke test | Opus 5.5 (main) with the owner | reviewer-opus (final branch review) | Cloud accounts and DNS need the owner's go-ahead |
 
 Tasks: [tasks-cart.md](tasks-cart.md) (1 to 4), [tasks-catering.md](tasks-catering.md) (5 to 8).

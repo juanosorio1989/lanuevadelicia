@@ -52,7 +52,11 @@ From the owner's receipt (check 124166: one Minibandeja, to go):
 
 ## Cart access
 
-- Header (lg and up): a cart button with the item count.
+- Header (lg and up): an icon-only cart button (shopping bag) with the item count; its name is in `aria-label`.
+  Changed 2026-12-16 (owner): with the "Tu cotización" label at xl the 1152px header row overflowed by ~60px and the
+  button overlapped "EN" and the phone. The language switch, cart button and phone link do not shrink, and the cart
+  button has extra horizontal margin so it reads as its own control. Rejected: a tighter nav (breaks on the next nav
+  item) and a wider header (no longer aligned with the page content).
 - Mobile bottom bar (below lg): a fourth cell "Cotización" with the count badge; Directions stays the primary cell.
 - Always visible, count hidden at 0. (Claude's call.)
 
