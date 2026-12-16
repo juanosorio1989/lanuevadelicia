@@ -257,13 +257,13 @@ JavaScript".
 - `resolveLine` returns null for an item with `quote === false`, so `computeQuote` (browser and Pages Function) and
   `normalizeLines` (cart store) drop it.
 
-- [ ] **Step 1: Failing tests.** Unit, with a fixture item `{ ..., price: 6, quote: false }` passed as `items`:
+- [x] **Step 1: Failing tests.** Unit, with a fixture item `{ ..., price: 6, quote: false }` passed as `items`:
   `isAddable` → false; `resolveLine({ itemId, qty: 1 }, items)` → null; `computeQuote` with that line plus a normal
   line → only the normal line, subtotal = the normal line's cents; `normalizeLines` drops it. Plus one test on the real
   data: `isAddable(menuItems.find(i => i.id === "sopa-grande-adicional")!)` → false. E2E in `quote.spec.ts`: on
   `/es/menu/`, the row for "Sopa grande adicional" has no `[data-quote-add]` button.
-- [ ] **Step 2:** `npm test` → the new unit tests FAIL.
-- [ ] **Step 3: Implement** the interfaces above and set `quote: false` on `sopa-grande-adicional`.
-- [ ] **Step 4:** `npm run ci` → passes.
-- [ ] **Step 5: Commit** `feat: menu items can be left out of the quote (sopa grande adicional)` with the code, tests,
+- [x] **Step 2:** `npm test` → the new unit tests FAIL.
+- [x] **Step 3: Implement** the interfaces above and set `quote: false` on `sopa-grande-adicional`.
+- [x] **Step 4:** `npm run ci` → passes.
+- [x] **Step 5: Commit** `feat: menu items can be left out of the quote (sopa grande adicional)` with the code, tests,
   and this plan/spec change.
