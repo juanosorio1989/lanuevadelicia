@@ -218,7 +218,7 @@ shrunken boxes. Spec: `cart.md` "Cart access".
 - Modify: `src/components/layout/Header.tsx` (language-switch wrapper and phone link)
 - Test: `tests/e2e/quote.spec.ts` (the `header at 1024px` describe block, ~line 187)
 
-- [ ] **Step 1: Write the failing test.** Replace the `header at 1024px ${path}` describe with one per width in
+- [x] **Step 1: Write the failing test.** Replace the `header at 1024px ${path}` describe with one per width in
   `[1024, 1280, 1440]` and path in `["/es/", "/en/"]`, named `header at ${width}px ${path}`. Keep the existing
   assertions and add:
   - `header.getByTestId("lang-switch")` to the boxes compared for overlap (with the quote button, tel link,
@@ -228,13 +228,13 @@ shrunken boxes. Spec: `cart.md` "Cart access".
   - The header quote button has no visible text: `await expect(header.locator("[data-quote-button]")).toHaveText(/^\d*$/)`
     (only the count badge, if any), and keeps `aria-label` starting with "Tu cotización" on `/es/` and the English
     `quote.title` on `/en/` (read it from `messages/en.json`).
-- [ ] **Step 2:** `npm run build && npx playwright test tests/e2e/quote.spec.ts -g "header at"` → the 1280 and 1440
+- [x] **Step 2:** `npm run build && npx playwright test tests/e2e/quote.spec.ts -g "header at"` → the 1280 and 1440
   cases FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 3: Implement.**
   - `QuoteButton` header variant: remove the `hidden xl:inline` label span; add `shrink-0` and `lg:mx-2`. Keep
     `lg:min-w-11`, `min-h-11`, the badge and `aria-label` as they are. Bar variant unchanged.
   - `Header.tsx`: add `shrink-0` to the `ml-auto flex items-center gap-1 lg:ml-0` wrapper and to the phone
     `TrackedLink` className. Nothing else.
-- [ ] **Step 4:** `npm run build && npx playwright test tests/e2e/quote.spec.ts tests/e2e/pages.spec.ts tests/e2e/chrome.spec.ts`
+- [x] **Step 4:** `npm run build && npx playwright test tests/e2e/quote.spec.ts tests/e2e/pages.spec.ts tests/e2e/chrome.spec.ts`
   → all pass; plus `npm run typecheck && npm run lint && npm test`.
-- [ ] **Step 5: Commit** `fix: header cart button icon-only so the header fits at xl` (stage the three files only).
+- [x] **Step 5: Commit** `fix: header cart button icon-only so the header fits at xl` (stage the three files only).
