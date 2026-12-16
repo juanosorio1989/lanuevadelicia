@@ -1,6 +1,7 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
 import { stubTurnstile } from "./helpers";
 
+type TsWin = { __turnstileOptions: { callback: (v: string) => void; "error-callback": () => void } };
 type Captured = { body: Record<string, unknown> };
 
 async function setup(page: Page, respond: (route: Route) => Promise<void> | void = (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' })) {
@@ -114,6 +115,17 @@ test("Turnstile failing to load shows the phone", async ({ page }) => {
   const alert = page.locator("p[role=alert]");
   await expect(alert).toContainText("No se pudo enviar. Llámanos al");
   await expect(alert.getByRole("link", { name: /718/ })).toHaveAttribute("href", /^tel:/);
+});
+
+test("failure message clears when Turnstile recovers", async ({ page }) => {
+  await setup(page);
+  await page.goto("/es/catering/");
+  const alert = page.locator("p[role=alert]");
+  await page.waitForFunction(() => Boolean((window as unknown as TsWin).__turnstileOptions));
+  await page.evaluate(() => (window as unknown as TsWin).__turnstileOptions["error-callback"]());
+  await expect(alert).toContainText("No se pudo enviar. Llámanos al");
+  await page.evaluate(() => (window as unknown as TsWin).__turnstileOptions.callback("test-token"));
+  await expect(alert).toHaveCount(0);
 });
 
 test("double submit sends one request", async ({ page }) => {

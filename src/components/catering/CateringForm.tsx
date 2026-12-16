@@ -83,6 +83,9 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Widget errors are tracked apart from submit errors: a new token clears only the widget one, because the reset
+  // after a failed submit also issues a token and must not hide that submit's phone fallback.
+  const [widgetFailed, setWidgetFailed] = useState(false);
   const [dateFailed, setDateFailed] = useState(false);
   const submitting = useRef(false);
   const widgetId = useRef<string | null>(null);
@@ -107,17 +110,20 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
         widgetId.current = ts.render(container.current, {
           sitekey: siteKey,
           language: locale,
-          callback: (value: string) => setToken(value),
+          callback: (value: string) => {
+            setToken(value);
+            setWidgetFailed(false);
+          },
           "expired-callback": () => setToken(null),
           "error-callback": () => {
             setToken(null);
-            setFailed(true);
+            setWidgetFailed(true);
           },
         });
       })
       .catch(() => {
         // Without the widget the button stays disabled; show the phone so the visitor can still reach us.
-        if (!cancelled) setFailed(true);
+        if (!cancelled) setWidgetFailed(true);
       });
     return () => {
       cancelled = true;
@@ -292,7 +298,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
 
       <div ref={container} className="min-h-[65px]" />
 
-      {failed && (
+      {(failed || widgetFailed) && (
         <p role="alert" className="font-bold text-terra-700">
           {errBefore}
           <a href={telHref()} className="underline">

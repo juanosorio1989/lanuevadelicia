@@ -173,3 +173,11 @@ Nothing here runs without the owner's go-ahead in chat for each account and DNS 
   `info@lanuevadelicia.com` with the right totals and Reply-To. Send one with a too-soon date via devtools → 400.
 - [ ] Final branch review (reviewer-opus), fixes, then `docs/handoff.md` (done, commits, setup state, open items),
   merge to `main`, push.
+
+### Decision 2026-12-16: Turnstile recovery fix (Opus)
+
+The pre-merge one-liner (`callback` also calls `setFailed(false)`) was blocked by Sonnet: after a failed submit the form
+resets the widget, the reset issues a new token through `callback`, and the one-liner hid that submit's phone fallback
+(two catering e2e tests failed). Fix as implemented: widget errors (`error-callback`, script load failure) set a separate
+`widgetFailed` state that `callback` clears; submit errors keep `failed`, which only a new submit clears. The alert shows
+when either is set. Test: "failure message clears when Turnstile recovers" in `tests/e2e/catering.spec.ts`.
