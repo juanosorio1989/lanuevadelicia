@@ -80,6 +80,7 @@ test("error", async ({ page }) => {
   await expect(page.getByLabel("Nombre", { exact: true })).toHaveValue("Ana Pérez");
   await expect(page.getByLabel("¿Qué necesitas?", { exact: true })).toHaveValue("Bandejas para 20 personas");
   await expect(send).toBeEnabled();
+  await expect(alert).toContainText("No se pudo enviar");
 });
 
 test("date error", async ({ page }) => {
@@ -100,6 +101,8 @@ test("tooFar and format errors show the generic error with the phone", async ({ 
   await expect(alert).toContainText("No se pudo enviar. Llámanos al");
   await expect(alert.getByRole("link", { name: /718/ })).toHaveAttribute("href", /^tel:/);
   await expect(page.getByText("Elige una fecha con al menos")).toHaveCount(0);
+  await expect(send).toBeEnabled();
+  await expect(alert).toContainText("No se pudo enviar");
 });
 
 test("date input has a max one year ahead", async ({ page }) => {
@@ -122,6 +125,7 @@ test("failure message clears when Turnstile recovers", async ({ page }) => {
   await page.goto("/es/catering/");
   const alert = page.locator("p[role=alert]");
   await page.waitForFunction(() => Boolean((window as unknown as TsWin).__turnstileOptions));
+  await expect(page.getByRole("button", { name: "Enviar", exact: true })).toBeEnabled();
   await page.evaluate(() => (window as unknown as TsWin).__turnstileOptions["error-callback"]());
   await expect(alert).toContainText("No se pudo enviar. Llámanos al");
   await page.evaluate(() => (window as unknown as TsWin).__turnstileOptions.callback("test-token"));
