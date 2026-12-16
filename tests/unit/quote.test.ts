@@ -137,8 +137,8 @@ describe("computeQuote", () => {
 });
 
 describe("resolveLine", () => {
-  it("every menu item resolves with its first variant and first flavor", () => {
-    for (const item of menuItems) {
+  it("every quotable menu item resolves with its first variant and first flavor", () => {
+    for (const item of menuItems.filter((i) => i.quote !== false)) {
       const { variants, flavors } = itemChoices(item);
       const line = resolveLine({ itemId: item.id, variant: variants[0]?.key, flavor: flavors[0]?.key, qty: 1 });
       expect(line, item.id).not.toBeNull();
@@ -244,5 +244,37 @@ describe("normalizeLines", () => {
     const out = normalizeLines([{ itemId: "jugos-naturales", variant: "En agua", flavor: "Mango-guayaba", qty: 2 }]);
     expect(out).toEqual([{ itemId: "jugos-naturales", variant: "En agua", flavor: "Mango-guayaba", qty: 2 }]);
     expect(Object.keys(normalizeLines([{ itemId: "mini-bandeja-paisa", qty: 1 }])[0])).toEqual(["itemId", "qty"]);
+  });
+});
+
+describe("quote: false items", () => {
+  const items: MenuItem[] = [fake("normal", 10), { ...fake("excluded", 6), quote: false }];
+
+  it("resolveLine returns null", () => {
+    expect(resolveLine({ itemId: "excluded", qty: 1 }, items)).toBeNull();
+  });
+
+  it("computeQuote keeps only the normal line", () => {
+    const q = computeQuote(
+      [
+        { itemId: "excluded", qty: 1 },
+        { itemId: "normal", qty: 1 },
+      ],
+      items,
+    );
+    expect(q.lines.map((l) => l.itemId)).toEqual(["normal"]);
+    expect(q.subtotalCents).toBe(1000);
+  });
+
+  it("normalizeLines drops it", () => {
+    expect(
+      normalizeLines(
+        [
+          { itemId: "excluded", qty: 2 },
+          { itemId: "normal", qty: 1 },
+        ],
+        items,
+      ),
+    ).toEqual([{ itemId: "normal", qty: 1 }]);
   });
 });

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
+import type { MenuItem } from "@/types/content";
 import { menuItems } from "@/data/menu";
-import { toAddable } from "@/lib/quote-display";
+import { isAddable, toAddable } from "@/lib/quote-display";
 
 const find = (id: string) => menuItems.find((i) => i.id === id)!;
 
@@ -26,5 +27,16 @@ describe("toAddable", () => {
     expect(en.variants.map((v) => v.label)).toEqual(["In milk", "In water"]);
     expect(en.variants.map((v) => v.key)).toEqual(["En leche", "En agua"]);
     expect(en.flavors[1]).toEqual({ key: "Mango-guayaba", label: "Mango-guava" });
+  });
+});
+
+describe("isAddable", () => {
+  it("is false for an item with quote: false", () => {
+    const item: MenuItem = { id: "x", category: "pollo", name: { es: "x", en: "x" }, price: 6, quote: false };
+    expect(isAddable(item)).toBe(false);
+  });
+
+  it("is false for sopa grande adicional (owner, 2026-12-16)", () => {
+    expect(isAddable(find("sopa-grande-adicional"))).toBe(false);
   });
 });

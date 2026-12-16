@@ -32,6 +32,13 @@ test("add plain item", async ({ page }) => {
   expect(lines[0]).toMatchObject({ itemId: "mini-bandeja-paisa", qty: 1 });
 });
 
+test("sopa grande adicional has no add button", async ({ page }) => {
+  await gotoReady(page, "/es/menu/");
+  const row = page.locator("[data-item]", { hasText: "Sopa grande adicional" }).first();
+  await expect(row).toBeVisible();
+  await expect(row.locator("[data-quote-add]")).toHaveCount(0);
+});
+
 test("add with choices", async ({ page }) => {
   await gotoReady(page, "/es/menu/");
   await page.locator("[data-quote-add='jugos-naturales']").click();

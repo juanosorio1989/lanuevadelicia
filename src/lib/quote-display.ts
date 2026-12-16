@@ -24,7 +24,7 @@ export function toAddable(item: MenuItem, locale: Locale): AddableItem {
   };
 }
 
-/** An item can go in the quote only when it has at least one price. */
+/** An item can go in the quote only when it has at least one price and is not marked `quote: false`. */
 export function isAddable(item: MenuItem): boolean {
-  return itemChoices(item).variants.length > 0;
+  return item.quote !== false && itemChoices(item).variants.length > 0;
 }

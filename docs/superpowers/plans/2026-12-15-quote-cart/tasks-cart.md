@@ -238,3 +238,32 @@ shrunken boxes. Spec: `cart.md` "Cart access".
 - [x] **Step 4:** `npm run build && npx playwright test tests/e2e/quote.spec.ts tests/e2e/pages.spec.ts tests/e2e/chrome.spec.ts`
   → all pass; plus `npm run typecheck && npm run lint && npm test`.
 - [x] **Step 5: Commit** `fix: header cart button icon-only so the header fits at xl` (stage the three files only).
+
+## Task 10: `quote: false` items (added 2026-12-16)
+
+Owner request: "Sopa grande adicional" (`sopa-grande-adicional`, `src/data/menu.ts` especiales) must not be addable;
+it only goes with a daily special, and specials are not in the quote. Spec: `cart.md`, line after "Add buttons need
+JavaScript".
+
+**Files:**
+- Modify: `src/types/content.ts` (`MenuItem`), `src/data/menu.ts`, `src/lib/quote.ts`, `src/lib/quote-display.ts`
+- Test: `tests/unit/quote.test.ts`, `tests/unit/quote-display.test.ts`, one e2e assertion in `tests/e2e/quote.spec.ts`
+
+**Interfaces:**
+- `MenuItem.quote?: false`, with a doc comment: "false: never in the quote (no add button; dropped from carts and from
+  the server's recomputed quote)".
+- `isAddable(item)` returns false when `item.quote === false` (all UI gates already go through `isAddable`:
+  AddToQuoteButton, Favorites, menu page, `src/lib/dish.ts`).
+- `resolveLine` returns null for an item with `quote === false`, so `computeQuote` (browser and Pages Function) and
+  `normalizeLines` (cart store) drop it.
+
+- [ ] **Step 1: Failing tests.** Unit, with a fixture item `{ ..., price: 6, quote: false }` passed as `items`:
+  `isAddable` → false; `resolveLine({ itemId, qty: 1 }, items)` → null; `computeQuote` with that line plus a normal
+  line → only the normal line, subtotal = the normal line's cents; `normalizeLines` drops it. Plus one test on the real
+  data: `isAddable(menuItems.find(i => i.id === "sopa-grande-adicional")!)` → false. E2E in `quote.spec.ts`: on
+  `/es/menu/`, the row for "Sopa grande adicional" has no `[data-quote-add]` button.
+- [ ] **Step 2:** `npm test` → the new unit tests FAIL.
+- [ ] **Step 3: Implement** the interfaces above and set `quote: false` on `sopa-grande-adicional`.
+- [ ] **Step 4:** `npm run ci` → passes.
+- [ ] **Step 5: Commit** `feat: menu items can be left out of the quote (sopa grande adicional)` with the code, tests,
+  and this plan/spec change.

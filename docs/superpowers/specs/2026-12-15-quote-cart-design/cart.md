@@ -47,6 +47,9 @@ From the owner's receipt (check 124166: one Minibandeja, to go):
 
 - `/menu/` text rows and photo cards, home Favorites cards, the dish dialog. Not on daily specials (owner).
 - Add buttons need JavaScript; without JS they are not rendered (the menu stays as today).
+- A menu item with `quote: false` gets no add button anywhere and is dropped from carts and from the Pages Function's
+  recomputed quote. Set on `sopa-grande-adicional` (it only goes with a daily special, and specials are not in the
+  quote). Owner request 2026-12-16.
 - After adding: the count updates and a polite live region announces "Agregado: Bandeja paisa"; the panel does not open
   by itself.
 

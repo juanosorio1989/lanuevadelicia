@@ -53,7 +53,7 @@ export function itemChoices(item: MenuItem): ItemChoices {
 export function resolveLine(l: QuoteLine, items: MenuItem[] = menuItems): PricedLine | null {
   if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > MAX_QTY) return null;
   const item = items.find((i) => i.id === l.itemId);
-  if (!item) return null;
+  if (!item || item.quote === false) return null;
   const { variants, flavors } = itemChoices(item);
 
   // Absent variant means the item's own price, the only variant without a key.

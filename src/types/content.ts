@@ -43,6 +43,8 @@ export interface MenuItem {
   featuredOrder?: number;
   available?: boolean;
   allergens?: string[];
+  /** false: never in the quote (no add button; dropped from carts and from the server's recomputed quote). */
+  quote?: false;
 }
 export interface MenuCategory {
   id: CategoryId;
