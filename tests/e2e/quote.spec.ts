@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
+
+const enMessages = JSON.parse(readFileSync("messages/en.json", "utf8")) as { quote: { title: string } };
 
 const KEY = "lnd-quote-v1";
 
@@ -165,7 +168,7 @@ test.describe("quote panel desktop", () => {
     await seed(page, [PLAIN]);
     await gotoReady(page, "/en/");
     const btn = page.getByRole("banner").locator("[data-quote-button]");
-    await expect(btn).toContainText("Your quote");
+    await expect(btn).toHaveAttribute("aria-label", /^Your quote/);
     await btn.click();
     await expect(panel(page)).toContainText("To-go orders have an extra $0.50 per item.");
     await expect(panel(page).getByRole("link", { name: "Call to order now" })).toBeVisible();
@@ -184,28 +187,40 @@ test.describe("quote panel mobile", () => {
   });
 });
 
-for (const path of ["/es/", "/en/"]) {
-  test.describe(`header at 1024px ${path}`, () => {
-    test.use({ viewport: { width: 1024, height: 800 } });
-    test("no overflow, controls visible and not overlapping the nav", async ({ page }) => {
-      await seed(page, [PLAIN]);
-      await gotoReady(page, path);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-      const header = page.getByRole("banner");
-      const nav = header.getByRole("navigation").first();
-      const controls = [header.locator("[data-quote-button]"), header.locator("a[href^='tel:']"), header.locator("a[href*='google.com/maps'], a[href*='maps']").first()];
-      const boxes = [];
-      for (const c of controls) {
-        await expect(c).toBeVisible();
-        boxes.push((await c.boundingBox())!);
-      }
-      boxes.push((await nav.boundingBox())!);
-      for (let i = 0; i < boxes.length; i++)
-        for (let j = i + 1; j < boxes.length; j++) {
-          const a = boxes[i], b = boxes[j];
-          const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-          expect(overlap, `boxes ${i} and ${j} overlap`).toBe(false);
+for (const width of [1024, 1280, 1440]) {
+  for (const path of ["/es/", "/en/"]) {
+    test.describe(`header at ${width}px ${path}`, () => {
+      test.use({ viewport: { width, height: 800 } });
+      test("no overflow, controls visible and not overlapping the nav", async ({ page }) => {
+        await seed(page, [PLAIN]);
+        await gotoReady(page, path);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        const header = page.getByRole("banner");
+        const nav = header.getByRole("navigation").first();
+        const controls = [
+          header.getByTestId("lang-switch"),
+          header.locator("[data-quote-button]"),
+          header.locator("a[href^='tel:']"),
+          header.locator("a[href*='google.com/maps'], a[href*='maps']").first(),
+        ];
+        const boxes = [];
+        for (const c of controls) {
+          await expect(c).toBeVisible();
+          expect(await c.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+          boxes.push((await c.boundingBox())!);
         }
+        boxes.push((await nav.boundingBox())!);
+        for (let i = 0; i < boxes.length; i++)
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i], b = boxes[j];
+            const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+            expect(overlap, `boxes ${i} and ${j} overlap`).toBe(false);
+          }
+        const quote = header.locator("[data-quote-button]");
+        await expect(quote).toHaveText(/^\d*$/);
+        const label = path === "/es/" ? /^Tu cotización/ : new RegExp("^" + enMessages.quote.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        await expect(quote).toHaveAttribute("aria-label", label);
+      });
     });
-  });
+  }
 }

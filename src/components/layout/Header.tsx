@@ -40,7 +40,7 @@ export async function Header() {
           />
         </a>
         <NavLinks locale={locale} labels={navLabels} />
-        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
           <LanguageSwitch current={locale} label={t("language")} />
           <MobileNav locale={locale} labels={navLabels} />
         </div>
@@ -49,7 +49,7 @@ export async function Header() {
           href={telHref()}
           event="click_call"
           params={{ location: "header" }}
-          className="hidden min-h-11 items-center gap-2 text-sm font-bold whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:inline-flex"
+          className="hidden min-h-11 shrink-0 items-center gap-2 text-sm font-bold whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:inline-flex"
         >
           <Phone aria-hidden="true" size={16} />
           {restaurant.phone.display}
