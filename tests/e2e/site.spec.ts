@@ -1,16 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
+import { stubTurnstile } from "./helpers";
 
-const PAGES = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy"];
+const PAGES = ["", "menu", "specials", "our-story", "gallery", "visit", "privacy", "catering"];
 const URLS = ["es", "en"].flatMap((l) => PAGES.map((p) => `/${l}/${p ? `${p}/` : ""}`));
 
-test("the site has 14 URLs", () => {
-  expect(URLS).toHaveLength(14);
+test("the site has 16 URLs", () => {
+  expect(URLS).toHaveLength(16);
 });
 
 for (const url of URLS) {
   test.describe(url, () => {
     test("axe: no serious or critical violations", async ({ page }) => {
+      await stubTurnstile(page);
       await page.goto(url);
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -20,6 +22,7 @@ for (const url of URLS) {
     });
 
     test("no console errors, no CSP violations, no analytics request", async ({ page }) => {
+      await stubTurnstile(page);
       const problems: string[] = [];
       const gaRequests: string[] = [];
       page.on("console", (m) => {
@@ -43,6 +46,7 @@ for (const url of URLS) {
     });
 
     test("one h1 and every image has alt text", async ({ page }) => {
+      await stubTurnstile(page);
       await page.goto(url);
       await expect(page.locator("h1")).toHaveCount(1);
       const missing = await page.locator("img").evaluateAll((imgs) =>
@@ -52,6 +56,7 @@ for (const url of URLS) {
     });
 
     test("Review Focus 2: no horizontal scroll at 320x640", async ({ page }) => {
+      await stubTurnstile(page);
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(url);
       await page.waitForLoadState("networkidle");

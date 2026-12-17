@@ -1,5 +1,6 @@
 import { categories } from "@/data/menu";
 import { formatPrice } from "@/lib/format";
+import { isAddable } from "@/lib/quote-display";
 import { getPhoto } from "@/lib/photo";
 import type { Locale, MenuItem } from "@/types/content";
 
@@ -10,6 +11,8 @@ export type DishDisplay = {
   description?: string;
   note?: string;
   price?: string;
+  /** True when the item has a price, so it can go in the quote. */
+  addable: boolean;
   options: { label: string; price?: string }[];
   photo: { src: string; width: number; height: number; alt: string };
 };
@@ -24,6 +27,7 @@ export function toDishDisplay(item: MenuItem, locale: Locale): DishDisplay {
     description: item.description?.[locale],
     note: categories.find((c) => c.id === item.category)?.note?.[locale],
     price: item.price === undefined ? undefined : formatPrice(item.price),
+    addable: isAddable(item),
     options: (item.options ?? []).map((o) => ({ label: o.label[locale], price: o.price === undefined ? undefined : formatPrice(o.price) })),
     photo: { src: photo.src, width: photo.width, height: photo.height, alt: photo.alt[locale] },
   };

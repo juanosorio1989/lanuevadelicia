@@ -11,7 +11,8 @@
     "closeMenu": "Cerrar menú",
     "language": "Idioma",
     "home": "Ir al inicio",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "catering": "Catering"
   },
   "cta": {
     "directions": "Cómo llegar",
@@ -148,7 +149,8 @@
   "visit": {
     "title": "Visítanos",
     "hoursTitle": "Horario",
-    "instagram": "Síguenos en Instagram"
+    "instagram": "Síguenos en Instagram",
+    "cateringLink": "Catering y pedidos grandes"
   },
   "privacy": {
     "title": "Privacidad",
@@ -160,7 +162,11 @@
     "adsTitle": "Publicidad",
     "ads": "Este sitio no muestra anuncios ni hace remarketing.",
     "contactTitle": "Contacto",
-    "contact": "Si tienes preguntas, escríbenos a <email></email>."
+    "contact": "Si tienes preguntas, escríbenos a <email></email>.",
+    "cartTitle": "Cotización de pedido",
+    "cart": "La cotización que armas en el sitio se guarda solo en tu navegador. Se envía al restaurante únicamente si la adjuntas a una consulta de catering.",
+    "formTitle": "Formulario de catering",
+    "form": "Si usas el formulario de catering, recogemos tu nombre, teléfono, correo (opcional), fecha y hora de recogida, número aproximado de personas, tu mensaje y la cotización si decides adjuntarla. Se envían por correo al restaurante mediante Resend, y Cloudflare Turnstile revisa que no seas un robot. El sitio no guarda ninguna copia. Para pedir que borremos tus datos, escríbenos a <email></email>."
   },
   "meta": {
     "home": {
@@ -190,6 +196,10 @@
     "privacy": {
       "title": "Privacidad | La Nueva Delicia",
       "description": "Qué datos recoge este sitio y por qué: estadísticas de uso anónimas, sin anuncios ni remarketing."
+    },
+    "catering": {
+      "title": "Catering y pedidos grandes | La Nueva Delicia",
+      "description": "Pedidos grandes para eventos y reuniones en La Nueva Delicia, Jackson Heights. Solo para recoger en el restaurante."
     }
   },
   "dish": {
@@ -197,5 +207,56 @@
     "close": "Cerrar",
     "order": "Pide a domicilio",
     "call": "Llamar"
+  },
+  "quote": {
+    "add": "Agregar",
+    "addAria": "Agregar {name} a la cotización",
+    "added": "Agregado: {name}",
+    "choose": "Elige una opción",
+    "size": "Tamaño",
+    "flavor": "Sabor",
+    "cancel": "Cancelar",
+    "title": "Tu cotización",
+    "bar": "Cotización",
+    "countOne": "{count} producto",
+    "countOther": "{count} productos",
+    "close": "Cerrar",
+    "increase": "Uno más de {name}",
+    "decrease": "Uno menos de {name}",
+    "remove": "Quitar",
+    "removeLine": "Quitar {name}",
+    "removeAll": "Quitar todo",
+    "toGo": "Los pedidos para llevar tienen un adicional de {fee} por producto.",
+    "subtotal": "Subtotal",
+    "tax": "Impuesto NY {rate}",
+    "cash": "Total en efectivo o Zelle",
+    "card": "Total con tarjeta (crédito o débito, +{rate})",
+    "cocktails": "En happy hour los cócteles cuestan {price}.",
+    "notOrder": "Es una cotización, no un pedido.",
+    "appPrices": "Precios del restaurante; en las apps de domicilio son otros.",
+    "call": "Llamar para pedir ahora",
+    "catering": "Consulta de catering o pedido grande",
+    "empty": "Tu cotización está vacía.",
+    "seeMenu": "Ver el menú"
+  },
+  "catering": {
+    "title": "Catering y pedidos grandes",
+    "intro": "Preparamos tu pedido para eventos, reuniones y celebraciones. Solo para recoger en el restaurante: no hacemos montaje ni servicio en el lugar del evento.",
+    "lead": "Pide con al menos {days} días de anticipación.",
+    "contact": "Llámanos o escríbenos:",
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "email": "Correo (opcional)",
+    "date": "Fecha para recoger",
+    "time": "Hora (opcional)",
+    "people": "Personas (aprox.)",
+    "message": "¿Qué necesitas?",
+    "attach": "Adjuntar mi cotización",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "success": "Recibimos tu consulta. Te contactamos pronto.",
+    "error": "No se pudo enviar. Llámanos al {phone}.",
+    "dateError": "Elige una fecha con al menos {days} días de anticipación, en un día que abrimos.",
+    "attachTooMany": "Tu cotización tiene más de 50 productos distintos; descríbela en el mensaje."
   }
 }

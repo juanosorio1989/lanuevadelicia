@@ -49,7 +49,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </TrackedLink>
         </div>
         <PhoneOrder locale={locale} location="visit" variant="buttons" className="mt-5" />
-        <p className="mt-3 text-sm">{home("events")}</p>
+        <p className="mt-3 text-sm">
+          {home("events")}{" "}
+          <a href={`/${locale}/catering/`} className="font-bold text-green-900 underline underline-offset-4 hover:text-terra-700">
+            {t("cateringLink")}
+          </a>
+        </p>
         <p className="mt-3">
           <TrackedLink
             href={restaurant.instagram.url}

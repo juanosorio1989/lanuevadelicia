@@ -50,7 +50,7 @@ Custom events (`lib/analytics.ts`, one typed `track()` function):
 | Event | When | Params |
 |-------|------|--------|
 | `click_directions` | Any Cómo llegar / Get Directions | `location` (hero, header, bottom_bar, visit, footer, story), `locale` |
-| `click_call` | Any `tel:` link | `location` (same values plus `menu`, the no-results phone link, and `dish`, the dish dialog), `locale` |
+| `click_call` | Any `tel:` link | `location` (same values plus `menu`, the no-results phone link, `dish`, the dish dialog, and `quote`, the quote panel), `locale` |
 | `click_delivery` | A delivery app link | `app` (ubereats, doordash, grubhub), `location` (includes `dish`) |
 | `click_reviews` | Read / Leave review | `action` (read, write) |
 | `load_map` | Map card clicked | `page` (home, visit) |
@@ -59,6 +59,8 @@ Custom events (`lib/analytics.ts`, one typed `track()` function):
 | `click_instagram` | Instagram link | `location` (footer, visit) |
 | `search` | Menu search, 1 s after typing stops, 2+ chars, once per term; terms that look like an email or phone number are not sent | `search_term` |
 | `view_menu_pdf` | Menu PDF link | `location` (menu) |
+| `add_to_quote` | An item is added to the quote cart | `item_id` (menu item id), `location` (menu, home, dish); never prices or personal data |
+| `submit_catering` | The catering form is submitted | `result` (ok, error), `with_quote` (yes, no); never personal data |
 
 `track()` adds `locale` (the page language) to every event, and its params are typed per event, so a missing param is
 a compile error. `story` is the call to action at the bottom of the Our Story page.

@@ -11,7 +11,8 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "home": "Go to home page",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "catering": "Catering"
   },
   "cta": {
     "directions": "Get Directions",
@@ -148,7 +149,8 @@
   "visit": {
     "title": "Visit us",
     "hoursTitle": "Hours",
-    "instagram": "Follow us on Instagram"
+    "instagram": "Follow us on Instagram",
+    "cateringLink": "Catering and large orders"
   },
   "privacy": {
     "title": "Privacy",
@@ -160,7 +162,11 @@
     "adsTitle": "Advertising",
     "ads": "This site shows no ads and does no remarketing.",
     "contactTitle": "Contact",
-    "contact": "If you have questions, write to us at <email></email>."
+    "contact": "If you have questions, write to us at <email></email>.",
+    "cartTitle": "Order quote",
+    "cart": "The quote you build on the site is saved only in your browser. It is sent to the restaurant only if you attach it to a catering inquiry.",
+    "formTitle": "Catering form",
+    "form": "If you use the catering form, we collect your name, phone, email (optional), pickup date and time, approximate number of people, your message and the quote if you choose to attach it. They are sent by email to the restaurant through Resend, and Cloudflare Turnstile checks that you are not a bot. The site keeps no copy. To ask us to delete your data, write to <email></email>."
   },
   "meta": {
     "home": {
@@ -190,6 +196,10 @@
     "privacy": {
       "title": "Privacy | La Nueva Delicia",
       "description": "What data this site collects and why: anonymous usage statistics, no ads and no remarketing."
+    },
+    "catering": {
+      "title": "Catering and large orders | La Nueva Delicia",
+      "description": "Large orders for events and gatherings at La Nueva Delicia, Jackson Heights. Pickup at the restaurant only."
     }
   },
   "dish": {
@@ -197,5 +207,56 @@
     "close": "Close",
     "order": "Order delivery",
     "call": "Call"
+  },
+  "quote": {
+    "add": "Add",
+    "addAria": "Add {name} to the quote",
+    "added": "Added: {name}",
+    "choose": "Choose an option",
+    "size": "Size",
+    "flavor": "Flavor",
+    "cancel": "Cancel",
+    "title": "Your quote",
+    "bar": "Quote",
+    "countOne": "{count} item",
+    "countOther": "{count} items",
+    "close": "Close",
+    "increase": "One more {name}",
+    "decrease": "One less {name}",
+    "remove": "Remove",
+    "removeLine": "Remove {name}",
+    "removeAll": "Remove all",
+    "toGo": "To-go orders have an extra {fee} per item.",
+    "subtotal": "Subtotal",
+    "tax": "NY sales tax {rate}",
+    "cash": "Total, cash or Zelle",
+    "card": "Total by card (credit or debit, +{rate})",
+    "cocktails": "Cocktails are {price} during happy hour.",
+    "notOrder": "This is a quote, not an order.",
+    "appPrices": "Restaurant prices; delivery apps differ.",
+    "call": "Call to order now",
+    "catering": "Catering or large order inquiry",
+    "empty": "Your quote is empty.",
+    "seeMenu": "See the menu"
+  },
+  "catering": {
+    "title": "Catering and large orders",
+    "intro": "We cook your order for events, gatherings and celebrations. Pickup at the restaurant only: we do not set up or serve at the event.",
+    "lead": "Order at least {days} days ahead.",
+    "contact": "Call or write to us:",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email (optional)",
+    "date": "Pickup date",
+    "time": "Time (optional)",
+    "people": "People (approx.)",
+    "message": "What do you need?",
+    "attach": "Attach my quote",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "We got your inquiry. We will contact you soon.",
+    "error": "It could not be sent. Call us at {phone}.",
+    "dateError": "Pick a date at least {days} days ahead, on a day we are open.",
+    "attachTooMany": "Your quote has more than 50 different items; describe it in the message."
   }
 }

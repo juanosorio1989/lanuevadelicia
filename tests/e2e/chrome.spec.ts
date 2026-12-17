@@ -16,6 +16,7 @@ test.describe("mobile 390x844", () => {
       await page.goto(path);
       const bar = page.getByTestId("bottom-bar");
       await expect(bar).toBeVisible();
+      await expect(bar.locator("> *")).toHaveCount(4);
       await expect(page.getByTestId("bottom-bar-directions")).toHaveAttribute("href", directionsUrl());
       await expect(page.getByTestId("bottom-bar-call")).toHaveAttribute("href", telHref());
       await expect(page.getByTestId("bottom-bar-menu")).toHaveAttribute("href", `/${locale}/menu/`);

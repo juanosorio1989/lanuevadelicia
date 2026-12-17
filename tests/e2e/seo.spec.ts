@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const paths = ["", "menu/", "specials/", "our-story/", "gallery/", "visit/", "privacy/"];
+const paths = ["", "menu/", "specials/", "our-story/", "gallery/", "visit/", "privacy/", "catering/"];
 const urls = ["es", "en"].flatMap((l) => paths.map((p) => `/${l}/${p}`));
 // ORIGIN assumes the default site URL (NEXT_PUBLIC_SITE_URL unset at build).
 const ORIGIN = "https://lanuevadelicia.com";
@@ -46,7 +46,7 @@ test("robots.txt and sitemap.xml", async ({ request }) => {
   expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml.startsWith("<?xml")).toBe(true);
-  expect(xml.match(/<url>/g)).toHaveLength(12);
+  expect(xml.match(/<url>/g)).toHaveLength(14);
   expect(xml).not.toContain("404");
 });
 

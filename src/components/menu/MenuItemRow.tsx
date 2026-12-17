@@ -1,9 +1,10 @@
+import { AddToQuoteButton, type AddLabels } from "@/components/quote/AddToQuoteButton";
 import { formatPrice } from "@/lib/format";
 import { searchText } from "@/lib/search";
 import type { Locale, MenuItem } from "@/types/content";
 
 /** `open` is a template with a {name} placeholder ("Ver {name}"). */
-export type MenuLabels = { favorite: string; open: string };
+export type MenuLabels = { favorite: string; open: string } & AddLabels;
 export type ItemHeading = "h3" | "h4";
 
 /** Priced options as lines ("En leche $7"), unpriced options as one neutral list (flavors, grill/breaded...). */
@@ -49,7 +50,10 @@ export function MenuItemRow({ item, locale, labels, heading: H = "h3" }: { item:
         {item.description && <p className="text-muted-600">{item.description[locale]}</p>}
         <ItemOptions item={item} locale={locale} />
       </div>
-      {item.price !== undefined && <span className="shrink-0 font-bold text-terra-700">{formatPrice(item.price)}</span>}
+      <div className="flex shrink-0 flex-col items-end gap-1">
+        {item.price !== undefined && <span className="font-bold text-terra-700">{formatPrice(item.price)}</span>}
+        <AddToQuoteButton item={item} name={item.name[locale]} location="menu" labels={labels} />
+      </div>
     </li>
   );
 }

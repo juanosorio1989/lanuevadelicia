@@ -1,3 +1,4 @@
+import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
 import { Img } from "@/components/ui/Img";
 import { formatPrice } from "@/lib/format";
 import { getPhoto } from "@/lib/photo";
@@ -33,6 +34,9 @@ export function MenuItemCard({ item, locale, labels, heading: H = "h3" }: { item
         </div>
         {item.description && <p className="mt-0.5 text-muted-600">{item.description[locale]}</p>}
         <ItemOptions item={item} locale={locale} />
+        <div className="relative z-10 mt-2 flex justify-end">
+          <AddToQuoteButton item={item} name={item.name[locale]} location="menu" labels={labels} />
+        </div>
       </div>
     </li>
   );

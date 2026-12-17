@@ -1,6 +1,9 @@
 # La Nueva Delicia website
 
-Bilingual (es/en) marketing site for a Colombian restaurant in Jackson Heights, Queens. Static export, no backend.
+Bilingual (es/en) marketing site for a Colombian restaurant in Jackson Heights, Queens. Static export plus one Cloudflare Pages Function
+(`functions/api/catering.ts`; logic in `src/lib/catering-handler.ts`). The secrets `RESEND_API_KEY` and
+`TURNSTILE_SECRET_KEY` live only in the Pages settings. The build variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY` turns the
+catering form on; never use Cloudflare's test key outside `npm run ci`.
 Lab-wide rules live in the user's global CLAUDE.md; this file holds project facts only.
 
 ## Stack

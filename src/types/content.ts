@@ -43,6 +43,8 @@ export interface MenuItem {
   featuredOrder?: number;
   available?: boolean;
   allergens?: string[];
+  /** false: never in the quote (no add button; dropped from carts and from the server's recomputed quote). */
+  quote?: false;
 }
 export interface MenuCategory {
   id: CategoryId;
@@ -84,6 +86,13 @@ export interface Restaurant {
   deliveryRange: { freeMiles: number; maxMiles: number };
   /** Days the restaurant is closed every year (1-based month). */
   closedDates: ClosedDate[];
+  /**
+   * Quote pricing in thousandths of a percent so cent math is exact: 8875 = 8.875%, 4000 = 4%.
+   * `toGoFeeCents` feeds only the quote's to-go note; it is never added to totals.
+   */
+  pricing: { salesTaxPer100k: number; cardSurchargePer100k: number; toGoFeeCents: number };
+  /** Minimum days between a catering inquiry and its pickup date. */
+  cateringLeadDays: number;
   instagram: { handle: string; url: string };
   googleMapsUrl: string;
   googlePlaceId?: string;

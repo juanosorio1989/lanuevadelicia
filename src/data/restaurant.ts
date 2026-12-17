@@ -25,6 +25,8 @@ export const restaurant: Restaurant = {
   happyHourCocktailPrice: 8,
   deliveryRange: { freeMiles: 1, maxMiles: 1.5 },
   closedDates: [{ month: 1, day: 1 }],
+  pricing: { salesTaxPer100k: 8875, cardSurchargePer100k: 4000, toGoFeeCents: 50 },
+  cateringLeadDays: 4,
   instagram: {
     handle: "@lanuevadeliciarestaurante",
     url: "https://www.instagram.com/lanuevadeliciarestaurante/",
@@ -48,7 +50,8 @@ export const restaurant: Restaurant = {
       url: "https://www.grubhub.com/restaurant/la-nueva-delicia-9316-37th-ave-suite-b-jackson-heights/3157876",
     },
   ],
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://lanuevadelicia.com",
+  // Guarded: the catering Pages Function imports this file and has no `process`.
+  siteUrl: (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL) || "https://lanuevadelicia.com",
   timeZone: "America/New_York",
   foundedClaim: { es: "más de 30 años", en: "30+ years" },
 };

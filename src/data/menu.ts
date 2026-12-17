@@ -625,7 +625,13 @@ const ensaladas: Row[] = [
 
 // Food Menu.pdf page 3. The daily specials themselves are in src/data/specials.ts.
 const especiales: Row[] = [
-  { id: "sopa-grande-adicional", name: t("Sopa grande adicional", "Additional large soup"), price: 6 },
+  // Owner, 2026-12-16: only goes with a daily special, and specials are not in the quote.
+  {
+    id: "sopa-grande-adicional",
+    name: t("Sopa grande adicional", "Additional large soup"),
+    price: 6,
+    quote: false,
+  },
 ];
 
 // Food Menu.pdf page 3

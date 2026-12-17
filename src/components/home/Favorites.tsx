@@ -4,16 +4,20 @@ import { DishDialog } from "@/components/dish/DishDialog";
 import { DishCard } from "@/components/shared/DishCard";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { QuoteAddHost } from "@/components/quote/QuoteAddHost";
 import { menuItems } from "@/data/menu";
 import { restaurant } from "@/data/restaurant";
 import { toDishDisplay } from "@/lib/dish";
 import { formatTime } from "@/lib/hours";
 import { getPhoto } from "@/lib/photo";
+import { isAddable, toAddable } from "@/lib/quote-display";
 import type { Locale } from "@/types/content";
 
 export async function Favorites({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home.favorites" });
   const td = await getTranslations({ locale, namespace: "dish" });
+  const tq = await getTranslations({ locale, namespace: "quote" });
+  const addAria = tq.raw("addAria") as string;
   const featured = menuItems
     .filter((i) => i.featured && i.image)
     .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
@@ -45,11 +49,16 @@ export async function Favorites({ locale }: { locale: Locale }) {
               note={notes[item.id]}
               sizes="(min-width: 768px) 25vw, 176px"
               openLabel={td.raw("open") as string}
+              addLabels={{ add: tq("add"), addAria }}
             />
           </li>
         ))}
       </ul>
-      <DishDialog dishes={featured.map((i) => toDishDisplay(i, locale))} closeLabel={td("close")} actions={<DishActions locale={locale} />} />
+      <DishDialog dishes={featured.map((i) => toDishDisplay(i, locale))} closeLabel={td("close")} actions={<DishActions locale={locale} />} addLabel={tq("add")} addAria={addAria} />
+      <QuoteAddHost
+        items={featured.filter(isAddable).map((i) => toAddable(i, locale))}
+        strings={{ add: tq("add"), added: tq.raw("added") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}
+      />
       <div className="mt-5">
         <Button href={`/${locale}/menu/`} variant="outline">
           {t("all")}

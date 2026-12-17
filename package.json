@@ -15,10 +15,10 @@
     "check:ga": "node scripts/check-ga.mjs",
     "lhci": "lhci autorun",
     "lhci:simulate": "lhci autorun --config=lighthouserc.simulate.json",
-    "ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:out && npm run check:links && npm run e2e",
+    "ci": "npm run typecheck && npm run lint && npm test && NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build && npm run check:out && npm run check:links && npm run e2e",
     "lint": "eslint",
     "photos": "tsx scripts/import-photos.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p functions"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",
@@ -32,6 +32,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
+    "@cloudflare/workers-types": "^5.20261214.1",
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.65.0",
     "@tailwindcss/postcss": "^4.3.5",
@@ -46,7 +47,8 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "wrangler": "^4.173.1"
   },
   "engines": {
     "node": ">=20.9"

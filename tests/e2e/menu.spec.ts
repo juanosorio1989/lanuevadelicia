@@ -304,7 +304,7 @@ test.describe("search", () => {
     await expect(msg).toHaveText("No encontramos ese plato. Llámanos al (718) 672-3456.");
     await expect(msg.getByRole("link")).toHaveAttribute("href", telHref());
     await expect(page.locator("main section[id]:visible")).toHaveCount(0);
-    await expect(page.getByRole("status")).toHaveText("No encontramos ese plato.");
+    await expect(page.locator("[role=status]:not([data-quote-status])")).toHaveText("No encontramos ese plato.");
   });
 
   test("clear and Escape restore the full menu; chips still work", async ({ page }) => {
@@ -370,7 +370,7 @@ test.describe("search", () => {
     const box = await open(page);
     await box.fill("bandeja");
     const n = expected("es", "bandeja");
-    await expect(page.getByRole("status")).toHaveText(n === 1 ? "1 plato" : `${n} platos`);
+    await expect(page.locator("[role=status]:not([data-quote-status])")).toHaveText(n === 1 ? "1 plato" : `${n} platos`);
   });
 
   test("sends one search event after a pause", async ({ page }) => {

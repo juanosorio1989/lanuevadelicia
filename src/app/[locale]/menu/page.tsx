@@ -10,7 +10,9 @@ import { TrackedLink } from "@/components/layout/TrackedLink";
 import { telHref } from "@/lib/links";
 import { DishActions } from "@/components/dish/DishActions";
 import { DishDialog } from "@/components/dish/DishDialog";
+import { QuoteAddHost } from "@/components/quote/QuoteAddHost";
 import { toDishDisplay } from "@/lib/dish";
+import { isAddable, toAddable } from "@/lib/quote-display";
 import type { Locale } from "@/types/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -27,7 +29,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale, namespace: "menu" });
   const ordered = [...categories].sort((a, b) => a.order - b.order);
   const td = await getTranslations({ locale, namespace: "dish" });
-  const labels = { favorite: t("favorite"), open: td.raw("open") as string };
+  const tq = await getTranslations({ locale, namespace: "quote" });
+  const labels = { favorite: t("favorite"), open: td.raw("open") as string, add: tq("add"), addAria: tq.raw("addAria") as string };
+  const available = menuItems.filter((i) => i.available !== false);
 
   return (
     // All in rem so they follow the browser font size like the header and chips do.
@@ -78,9 +82,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         ))}
       </div>
       <DishDialog
-        dishes={menuItems.filter((i) => i.image && i.available !== false).map((i) => toDishDisplay(i, locale))}
+        dishes={available.filter((i) => i.image).map((i) => toDishDisplay(i, locale))}
         closeLabel={td("close")}
         actions={<DishActions locale={locale} />}
+        addLabel={tq("add")}
+        addAria={labels.addAria}
+      />
+      <QuoteAddHost
+        items={available.filter(isAddable).map((i) => toAddable(i, locale))}
+        strings={{ add: tq("add"), added: tq.raw("added") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}
       />
     </div>
   );
