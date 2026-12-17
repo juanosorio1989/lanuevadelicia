@@ -137,3 +137,90 @@ test("Shift+Tab onto the skip link does not move the page", async ({ page }) => 
   expect(await page.evaluate(() => document.activeElement?.getAttribute("href"))).toBe("#main");
   expect(await page.evaluate(() => window.scrollY)).toBe(y);
 });
+
+/**
+ * Put the name link of a photo card just under the sticky stack (so the link itself is clear but the photo and the
+ * ring's top are hidden), focus that card's button, Shift+Tab onto the link, and assert the whole card box is clear.
+ */
+async function shiftTabOntoCard(page: Page) {
+  // The add-to-quote buttons are visibility:hidden until hydration.
+  await page.locator("main [data-focus-box] button").nth(2).waitFor({ state: "visible" });
+  const ok = await page.evaluate(() => {
+    let top = 0;
+    for (const bar of document.querySelectorAll<HTMLElement>("header, [data-testid=menu-toolbar]")) {
+      const r = bar.getBoundingClientRect();
+      if (r.height > 0 && Math.abs(r.top - parseFloat(getComputedStyle(bar).top)) <= 1) top = Math.max(top, r.bottom);
+    }
+    const buttons = [...document.querySelectorAll<HTMLElement>("main [data-focus-box] button")];
+    const btn = buttons[Math.min(2, buttons.length - 1)];
+    if (!btn) return false;
+    const link = btn.closest("[data-focus-box]")!.querySelector("a")!;
+    btn.scrollIntoView({ block: "center" });
+    window.scrollBy(0, link.getBoundingClientRect().top - (top + 12));
+    btn.focus({ preventScroll: true });
+    return true;
+  });
+  expect(ok).toBe(true);
+  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  let found = false;
+  for (let i = 0; i < 25 && !found; i++) {
+    await page.keyboard.press("Shift+Tab");
+    await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+    found = await page.evaluate(() => document.activeElement?.tagName === "A" && !!document.activeElement.closest("[data-focus-box]"));
+  }
+  expect(found, "a [data-focus-box] card link got focus within 25 presses").toBe(true);
+  const res = await page.evaluate(() => {
+    const box = document.activeElement!.closest("[data-focus-box]")!.getBoundingClientRect();
+    let top = 0;
+    for (const bar of document.querySelectorAll<HTMLElement>("header, [data-testid=menu-toolbar]")) {
+      const r = bar.getBoundingClientRect();
+      if (r.height > 0 && Math.abs(r.top - parseFloat(getComputedStyle(bar).top)) <= 1) top = Math.max(top, r.bottom);
+    }
+    return { top, boxTop: box.top };
+  });
+  expect(res.boxTop).toBeGreaterThanOrEqual(res.top - 1);
+}
+
+test("menu 1280: Shift+Tab onto a photo card reveals the whole card, not just the name link", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/es/menu/");
+  await scrollDeep(page);
+  await shiftTabOntoCard(page);
+});
+
+test("home 390: Shift+Tab onto a Favorites card reveals the whole card", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/es/");
+  await shiftTabOntoCard(page);
+});
+
+test("menu 1280: Tab to a neighbour already in mid-viewport does not scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/es/menu/");
+  await scrollDeep(page);
+  await page.locator("main [data-item] button").nth(5).waitFor({ state: "visible" });
+  // Centre a button whose next focusable is also well inside the viewport, then focus it.
+  const picked = await page.evaluate(() => {
+    const focusables = [...document.querySelectorAll<HTMLElement>("main a[href], main button")];
+    const buttons = focusables.filter((el) => el.matches("[data-item] button"));
+    for (const btn of buttons.slice(3, 40)) {
+      btn.scrollIntoView({ block: "center" });
+      const next = focusables[focusables.indexOf(btn) + 1];
+      const clear = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return r.top > 260 && r.bottom < window.innerHeight - 60;
+      };
+      if (next && clear(btn) && clear(next)) {
+        btn.focus({ preventScroll: true });
+        return true;
+      }
+    }
+    return false;
+  });
+  expect(picked, "found a button whose next focusable is also mid-viewport").toBe(true);
+  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  const y = await page.evaluate(() => window.scrollY);
+  await page.keyboard.press("Tab");
+  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  expect(await page.evaluate(() => window.scrollY)).toBe(y);
+});

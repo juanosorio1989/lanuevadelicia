@@ -34,7 +34,8 @@ autorun` and `npm run check:ga` (run it alone).
 - `next dev` may write an `AGENTS.md`; delete it, do not commit it.
 - Every new sticky or fixed bar must carry `data-obscures="top"` or `"bottom"` so `FocusReveal` keeps keyboard focus
   clear of it (WCAG 2.4.11). `data-obscures="none"` exempts a fixed element that sits over a bar (the skip link)
-  without counting as a bar.
+  without counting as a bar. `data-focus-box` goes on the element a card's focus ring is drawn over (the positioned
+  card container) when the focused element is a small link inside it; `FocusReveal` measures that box instead.
 - Header, mobile nav and bottom bar switch at `lg` (1024px).
 
 ## Docs map

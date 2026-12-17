@@ -61,7 +61,7 @@ primitives that ship no client JS, or skip it. Lucide for icons. Emoji appear in
 ## Motion and accessibility
 
 - Motion: only subtle hover and focus transitions and the header shrink. Respect `prefers-reduced-motion`.
-- WCAG 2.2 AA: visible focus rings (2px green-900 + offset), targets ≥44px, skip link, `lang` attribute per locale,
+- WCAG 2.2 AA: visible focus rings (2px green-900 + offset), targets ≥44px, focus not obscured by sticky bars (2.4.11), skip link, `lang` attribute per locale,
   semantic landmarks, one H1 per page, alt text on every image, and the menu works without JS.
 
 ## Voice

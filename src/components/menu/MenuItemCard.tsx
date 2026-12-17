@@ -14,6 +14,7 @@ export function MenuItemCard({ item, locale, labels, heading: H = "h3" }: { item
       data-item="card"
       data-search={searchText(item, locale)}
       data-featured={item.featured ? "" : undefined}
+      data-focus-box
       className="relative flex overflow-hidden rounded-card bg-white transition-shadow hover:shadow-md md:flex-col"
     >
       <Img

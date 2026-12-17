@@ -7,7 +7,7 @@ import type { Locale, MenuItem, Photo } from "@/types/content";
 export function DishCard({ item, photo, locale, note, sizes, openLabel, addLabels }: { item: MenuItem; photo: Photo; locale: Locale; note?: string; sizes: string; openLabel: string; addLabels: AddLabels }) {
   const line = note ?? item.description?.[locale];
   return (
-    <article className="relative h-full overflow-hidden rounded-card bg-white transition-shadow hover:shadow-md">
+    <article data-focus-box className="relative h-full overflow-hidden rounded-card bg-white transition-shadow hover:shadow-md">
       <Img photo={photo} locale={locale} sizes={sizes} className="h-36 w-full object-cover" />
       <div className="p-3 text-sm">
         <div className="flex items-baseline justify-between gap-2">
