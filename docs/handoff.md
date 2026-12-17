@@ -50,10 +50,8 @@ Updated 2026-12-17.
   marked `data-obscures="top"|"bottom"` (header, menu toolbar, mobile bottom bar), measured live. A new sticky or fixed
   bar must carry `data-obscures`; `"none"` exempts a fixed element over a bar (the skip link) without counting as a bar.
   `data-focus-box` marks the card container and `data-focus-ring` the link whose `::after` ring covers it, so the whole card is revealed for that link (other focusables measure themselves). Merged into `main` 2026-12-16.
-- 2026-12-17, branch `quote-stepper` (spec `docs/superpowers/specs/2026-12-16-quote-stepper-design/`): a menu or home
-  dish already in the quote shows a `- n +` stepper in place of "Agregar" (same width). "-" lowers the item's only
-  line by one (removing it at 0) and announces "Quitado: ..."; with two or more lines (size/flavor) it opens the quote
-  panel instead. "+" adds like "Agregar" (picker if the item has options). `QuoteAddHost` syncs the controls with the cart.
+- 2026-12-17, branch `quote-stepper` (spec `docs/superpowers/specs/2026-12-16-quote-stepper-design/`): a menu, home or
+  dish-dialog dish already in the quote shows a `− n +` stepper in place of "Agregar" (same size); "−" (U+2212) lowers the only line or opens the panel when there are two or more.
 
 ## Deployed
 

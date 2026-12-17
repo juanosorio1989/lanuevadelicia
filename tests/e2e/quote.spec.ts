@@ -238,6 +238,27 @@ test.describe("stepper", () => {
   const control = (page: Page, id: string) => page.locator(`[data-quote-control="${id}"]`).first();
   const status = (page: Page) => page.locator("[data-quote-host] [role='status']");
 
+  test("stepper has the same size as Agregar (row and photo card)", async ({ page }) => {
+    await gotoReady(page, "/es/menu/");
+    for (const kind of ["row", "card"]) {
+      const c = page.locator(`[data-item='${kind}'] [data-quote-control]`).first();
+      const add = c.locator("button[data-quote-add]", { hasText: "Agregar" });
+      await expect(add).toBeVisible();
+      const before = (await add.boundingBox())!;
+      await add.click();
+      const picker = page.locator("dialog[data-quote-picker][open]");
+      if (await picker.count()) {
+        await picker.locator("input[type=radio]").first().check();
+        await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+      }
+      const stepper = c.locator("[data-quote-stepper]");
+      await expect(stepper).toBeVisible();
+      const after = (await stepper.boundingBox())!;
+      expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(after.height - before.height)).toBeLessThanOrEqual(0.5);
+    }
+  });
+
   test("plain item: add, plus, minus back to Agregar", async ({ page }) => {
     await gotoReady(page, "/es/menu/");
     const c = control(page, "mini-bandeja-paisa");
@@ -408,6 +429,7 @@ test.describe("stepper", () => {
       await picker.getByLabel(/parrilla/i).check();
       await picker.getByRole("button", { name: "Agregar", exact: true }).click();
       await expect(picker).toHaveCount(0);
+      await expect(d.locator("[data-quote-stepper] button[data-quote-add]")).toBeFocused();
       await d.locator("[data-quote-stepper] button[data-quote-add]").click();
       await picker.getByLabel(/Empanizada/i).check();
       await picker.getByRole("button", { name: "Agregar", exact: true }).click();

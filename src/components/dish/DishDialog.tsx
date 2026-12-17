@@ -6,6 +6,7 @@ import { Minus, Plus, X } from "lucide-react";
 import type { DishDisplay } from "@/lib/dish";
 import { itemQty } from "@/lib/quote-line";
 import { useQuoteLines } from "@/lib/quote-store";
+import { quoteAddClass, quoteStepButtonClass, quoteStepperClass } from "@/components/quote/quote-control-classes";
 
 /**
  * One native <dialog> per page. Cards stay server components: any click on `a[data-dish="<id>"]` opens that dish
@@ -164,8 +165,6 @@ function DishOptions({ options }: { options: DishDisplay["options"] }) {
   );
 }
 
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid";
-
 /** "Agregar" or the stepper, React-rendered from the cart (same markup contract as AddToQuoteButton). */
 function QuoteControl({
   dish,
@@ -192,7 +191,7 @@ function QuoteControl({
           data-quote-add={dish.id}
           data-quote-location="dish"
           aria-label={addAria.replace("{name}", dish.name)}
-          className={`inline-flex min-h-11 w-[8.25rem] items-center justify-center gap-1 rounded-full border-2 border-green-900 px-3 text-sm font-bold text-green-900 transition-colors hover:bg-green-900 hover:text-cream-50 ${focus} focus-visible:outline-green-900`}
+          className={quoteAddClass}
         >
           <Plus aria-hidden="true" size={16} />
           {addLabel}
@@ -202,13 +201,13 @@ function QuoteControl({
           data-quote-stepper=""
           role="group"
           aria-label={inQuote.replace("{name}", dish.name).replace("{count}", String(qty))}
-          className="inline-flex min-h-11 w-[8.25rem] items-center justify-between rounded-full border-2 border-green-900 bg-green-900 text-sm font-bold text-cream-50"
+          className={quoteStepperClass}
         >
           <button
             type="button"
             data-quote-minus={dish.id}
             aria-label={decrease.replace("{name}", dish.name)}
-            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full ${focus} focus-visible:outline-cream-50`}
+            className={quoteStepButtonClass}
           >
             <Minus aria-hidden="true" size={16} />
           </button>
@@ -220,7 +219,7 @@ function QuoteControl({
             data-quote-add={dish.id}
             data-quote-location="dish"
             aria-label={increase.replace("{name}", dish.name)}
-            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full ${focus} focus-visible:outline-cream-50`}
+            className={quoteStepButtonClass}
           >
             <Plus aria-hidden="true" size={16} />
           </button>

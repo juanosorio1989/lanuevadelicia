@@ -36,7 +36,7 @@ Main session: Opus 5.5 (orchestrates).
   `useTranslations` in client components.
 - Stepper and "Agregar" button have the same width (`w-[8.25rem]`, content centered) so swapping shifts nothing;
   touch targets ≥ 44px (`min-h-11`, each stepper button `min-w-11`).
-- Stepper look: `bg-green-900 text-cream-50`, rounded-full, `border-2 border-green-900`; focus ring as the existing
+- Stepper look: `bg-green-900 text-cream-50`, rounded-full, no border (so its height equals the button's, 44px); focus ring as the existing
   button (`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid`, cream-50 inside the
   filled stepper so it stays visible).
 - No new GA4 event; "+" keeps `data-quote-location`, so `add_to_quote` is unchanged.

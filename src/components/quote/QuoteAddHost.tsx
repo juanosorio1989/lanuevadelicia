@@ -26,9 +26,10 @@ type Location = "menu" | "home" | "dish";
 
 /**
  * One per page. Keeps every `[data-quote-control]` outside a dialog in step with the cart (stepper when the item is in
- * the quote, "Agregar" otherwise) and handles the stepper's minus. Reveals (drops the `invisible` class of) every `[data-quote-add]` button after hydration and handles clicks by delegation. An item with
- * one price and no flavors is added at once; otherwise a native <dialog> asks for the size and/or flavor. A polite
- * live region announces each add. Sets `data-ready` on its root once the listener is attached (e2e waits for it).
+ * the quote, "Agregar" otherwise) and handles the stepper's minus. Reveals (drops the `invisible` class of) every
+ * `[data-quote-add]` button after hydration and handles clicks by delegation. An item with one price and no flavors
+ * is added at once; otherwise a native <dialog> asks for the size and/or flavor. A polite live region announces each
+ * add. Sets `data-ready` on its root once the listener is attached (e2e waits for it).
  */
 export function QuoteAddHost({ items, strings }: { items: AddableItem[]; strings: QuoteAddStrings }) {
   const root = useRef<HTMLDivElement>(null);

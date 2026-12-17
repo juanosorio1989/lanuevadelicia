@@ -50,7 +50,7 @@ test("with quote", async ({ page }) => {
   const calls = await setup(page);
   await page.goto("/es/menu/");
   await expect(page.locator("[data-quote-host][data-ready]")).toBeAttached();
-  await page.locator("[data-item]", { hasText: "Mini Bandeja Paisa" }).first().locator("[data-quote-add]").click();
+  await page.locator("[data-item]", { hasText: "Mini Bandeja Paisa" }).first().locator("[data-quote-control] > button[data-quote-add]").click();
   await page.goto("/es/catering/");
   await expect(page.getByLabel("Adjuntar mi cotización")).toBeChecked();
   await expect(page.getByText("$19.26").first()).toBeVisible();

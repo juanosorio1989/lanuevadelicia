@@ -2,7 +2,9 @@
 
 /**
  * The visible counterpart of a quote-control button that the cart sync hid ("Agregar" <-> the stepper's "+" or "-").
- * Returns the element itself when it is still shown or is not part of a `[data-quote-control]`.
+ * Returns the element itself when it is still shown or is not part of a `[data-quote-control]`. A detached button
+ * (the dish dialog re-renders its control from the cart) resolves to the open dish dialog's counterpart for the same
+ * item id, or null when there is none.
  */
 export function liveTarget(el: HTMLElement | null): HTMLElement | null {
   if (!el) return null;
