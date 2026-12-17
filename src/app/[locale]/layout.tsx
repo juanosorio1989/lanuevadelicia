@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { FocusReveal } from "@/components/layout/FocusReveal";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -42,6 +43,7 @@ export default async function LocaleLayout({
         </main>
         <Footer />
         <MobileActionBar />
+        <FocusReveal />
         <QuotePanelHost strings={panelStrings} locale={locale} />
         <GoogleAnalytics />
       </body>

@@ -45,6 +45,11 @@ Updated 2026-12-17.
   codes, never secrets. Smoke test passed on the preview: a real inquiry with a quote reached info@, totals matched, Reply-To is the
   visitor. Emails first landed in spam; the owner added a webmail filter at info@ (From contains
   `web@lanuevadelicia.com` → Inbox), and a production inquiry on 2026-12-17 reached the inbox.
+- 2026-12-16, branch `focus-not-obscured` (spec `docs/superpowers/specs/2026-12-16-focus-not-obscured-design/`): WCAG 2.2 2.4.11
+  Focus Not Obscured. `FocusReveal` listens to `focusin` and scrolls just enough (`revealDelta`) to clear the bars
+  marked `data-obscures="top"|"bottom"` (header, menu toolbar, mobile bottom bar), measured live. A new sticky or fixed
+  bar must carry `data-obscures`; `"none"` exempts a fixed element over a bar (the skip link) without counting as a bar.
+  `data-focus-box` marks the card container and `data-focus-ring` the link whose `::after` ring covers it, so the whole card is revealed for that link (other focusables measure themselves). Merged into `main` 2026-12-16.
 
 ## Deployed
 
@@ -95,10 +100,6 @@ file in assets-inbox shows the breaded chicken breast.
 - Q9: `assets-inbox/logo2.pdf` (2026-11-12) is a T-shirt "Made in Colombia" stamp. Its ring is vector, but the
   central plaque is raster (~980 px), so it does not answer Q9. The owner decided the stamp is for the T-shirt only,
   not the site. Still needed: the designer's original `.ai`/`.svg`/`.eps`.
-
-- WCAG 2.2 2.4.11 Focus Not Obscured on /menu/: keyboard focus can land under the sticky toolbar; a working
-  scroll-padding-top must resolve to px and needs section scroll-margin set to 0 with JS on (they add up), so it
-  touches the tested offset logic. Do it as its own change.
 
 ## Notes
 
