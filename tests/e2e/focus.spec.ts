@@ -4,11 +4,13 @@ import { test, expect, type Page } from "@playwright/test";
 // or the mobile bottom bar. The helper finds the bars by header/test id, not by data-obscures, so it is independent
 // of the markers under test.
 
-async function check(page: Page) {
+/** Returns true when it asserted (false when focus is on an excluded element). */
+async function check(page: Page): Promise<boolean> {
   await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
   const res = await page.evaluate(() => {
     const el = document.activeElement as HTMLElement;
-    if (!el || el === document.body || el.closest("header, [data-testid=menu-toolbar], [data-testid=bottom-bar], a[href=\"#main\"], dialog")) return null;
+    const excluded = "header, [data-testid=menu-toolbar], [data-testid=bottom-bar], a[href=\"#main\"], dialog";
+    if (!el || el === document.body || el.closest(excluded)) return null;
     const rect = el.getBoundingClientRect();
     let top = 0;
     for (const bar of document.querySelectorAll<HTMLElement>("header, [data-testid=menu-toolbar]")) {
@@ -22,9 +24,10 @@ async function check(page: Page) {
     }
     return { top, bottom, rectTop: rect.top, rectBottom: rect.bottom, tag: el.outerHTML.slice(0, 80) };
   });
-  if (!res) return;
+  if (!res) return false;
   expect(res.rectTop, res.tag).toBeGreaterThanOrEqual(res.top - 1);
   expect(res.rectBottom, res.tag).toBeLessThanOrEqual(res.bottom + 1);
+  return true;
 }
 
 async function scrollDeep(page: Page) {
@@ -40,7 +43,11 @@ const setups: [string, (page: Page) => Promise<void>][] = [
     "1280x800 20px root font",
     async (page) => {
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { document.documentElement.style.fontSize = "20px"; }));
+      await page.addInitScript(() =>
+        document.addEventListener("DOMContentLoaded", () => {
+          document.documentElement.style.fontSize = "20px";
+        }),
+      );
     },
   ],
 ];
@@ -51,23 +58,29 @@ for (const [name, setup] of setups) {
     await page.goto("/es/menu/");
     await scrollDeep(page);
     await page.evaluate(() => {
-      const btn = [...document.querySelectorAll<HTMLElement>("main [data-item] button")].find((b) => b.getBoundingClientRect().top > window.innerHeight / 2);
+      const btn = [...document.querySelectorAll<HTMLElement>("main [data-item] button")].find(
+        (b) => b.getBoundingClientRect().top > window.innerHeight / 2,
+      );
       btn!.focus();
     });
+    let asserted = 0;
     for (let i = 0; i < 12; i++) {
       await page.keyboard.press("Shift+Tab");
-      await check(page);
+      if (await check(page)) asserted++;
     }
+    expect(asserted).toBeGreaterThan(2);
   });
 }
 
 test("home 390px: Tab forward stays clear of the bottom bar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es/");
+  let asserted = 0;
   for (let i = 0; i < 25; i++) {
     await page.keyboard.press("Tab");
-    await check(page);
+    if (await check(page)) asserted++;
   }
+  expect(asserted).toBeGreaterThan(2);
 });
 
 test("focus inside the toolbar does not move the page", async ({ page }) => {
@@ -76,12 +89,17 @@ test("focus inside the toolbar does not move the page", async ({ page }) => {
   await scrollDeep(page);
   await page.getByRole("searchbox").focus();
   await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
-  const read = () => page.evaluate(() => ({ y: window.scrollY, h: document.querySelector("[data-testid=menu-toolbar]")!.getBoundingClientRect().height }));
+  const read = () =>
+    page.evaluate(() => ({
+      y: window.scrollY,
+      h: document.querySelector("[data-testid=menu-toolbar]")!.getBoundingClientRect().height,
+    }));
   const before = await read();
   await page.keyboard.press("Tab");
   await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
   const after = await read();
-  // Focusing a chip collapses the swipe hint, so the toolbar shrinks and scroll anchoring shifts scrollY by that much; nothing else may move the page.
+  // Focusing a chip collapses the swipe hint, so the toolbar shrinks and scroll anchoring shifts scrollY by that
+  // much; nothing else may move the page.
   expect(Math.abs(before.y - after.y - (before.h - after.h))).toBeLessThanOrEqual(1);
   expect(await page.evaluate(() => !!document.activeElement?.closest("[data-testid=menu-toolbar]"))).toBe(true);
 });
@@ -91,7 +109,9 @@ test("Tab inside the dish dialog does not move the page", async ({ page }) => {
   await page.goto("/es/menu/");
   await scrollDeep(page);
   await page.evaluate(() => {
-    const a = [...document.querySelectorAll<HTMLElement>("main a[data-dish]")].find((b) => b.getBoundingClientRect().top > 200);
+    const a = [...document.querySelectorAll<HTMLElement>("main a[data-dish]")].find(
+      (b) => b.getBoundingClientRect().top > 200,
+    );
     a!.focus();
   });
   await page.keyboard.press("Enter");
@@ -101,5 +121,19 @@ test("Tab inside the dish dialog does not move the page", async ({ page }) => {
     await page.keyboard.press("Tab");
     await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
   }
+  expect(await page.evaluate(() => window.scrollY)).toBe(y);
+});
+
+test("Shift+Tab onto the skip link does not move the page", async ({ page }) => {
+  // The skip link is fixed over the header; it is exempt via data-obscures="none".
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/es/menu/");
+  await scrollDeep(page);
+  await page.evaluate(() => document.querySelector<HTMLElement>("header a")!.focus());
+  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  const y = await page.evaluate(() => window.scrollY);
+  await page.keyboard.press("Shift+Tab");
+  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  expect(await page.evaluate(() => document.activeElement?.getAttribute("href"))).toBe("#main");
   expect(await page.evaluate(() => window.scrollY)).toBe(y);
 });

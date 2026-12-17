@@ -48,7 +48,7 @@ Updated 2026-12-17.
 - 2026-12-16, branch `focus-not-obscured` (spec `docs/superpowers/specs/2026-12-16-focus-not-obscured-design/`): WCAG 2.2 2.4.11
   Focus Not Obscured. `FocusReveal` listens to `focusin` and scrolls just enough (`revealDelta`) to clear the bars
   marked `data-obscures="top"|"bottom"` (header, menu toolbar, mobile bottom bar), measured live. A new sticky or fixed
-  bar must carry `data-obscures`.
+  bar must carry `data-obscures`; `"none"` exempts a fixed element over a bar (the skip link) without counting as a bar.
 
 ## Deployed
 
