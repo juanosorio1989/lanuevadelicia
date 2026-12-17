@@ -42,8 +42,9 @@ Updated 2026-12-17.
   Turnstile widget failures tracked apart from submit failures. Fixed on the preview: the function called
   `deps.fetch(...)` as a method, which throws "Illegal invocation" on Workers (Resend was never reached; Node tests
   could not see it); now unbound, pinned by a unit test. Resend and siteverify failures log `name: message` / error
-  codes, never secrets. Smoke test passed on the preview: a real inquiry with a quote reached info@ (in spam; owner
-  to allow `web@lanuevadelicia.com`), totals matched, Reply-To is the visitor.
+  codes, never secrets. Smoke test passed on the preview: a real inquiry with a quote reached info@, totals matched, Reply-To is the
+  visitor. Emails first landed in spam; the owner added a webmail filter at info@ (From contains
+  `web@lanuevadelicia.com` → Inbox), and a production inquiry on 2026-12-17 reached the inbox.
 
 ## Deployed
 
@@ -69,8 +70,6 @@ Updated 2026-12-17.
 
 ## Next
 
-0. Catering emails land in spam at info@ (Hostinger): the owner adds `web@lanuevadelicia.com` to contacts or a webmail
-   filter (From contains → Inbox), then one production inquiry checks it reaches the inbox.
 1. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
 2. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
