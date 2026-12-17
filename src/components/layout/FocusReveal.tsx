@@ -7,8 +7,9 @@ import { revealDelta } from "@/lib/focus-reveal";
  * WCAG 2.2 2.4.11 Focus Not Obscured: after keyboard focus moves, scroll just enough that the focused element
  * is not under a sticky or fixed bar. Bars opt in with `data-obscures="top" | "bottom"`; their heights are measured
  * when the frame runs, so nothing is hard-coded. `data-obscures="none"` (the skip link, which sits above the header)
- * only exempts an element from scrolling. `data-focus-box` marks the element a focus ring is drawn over (a card whose
- * small link is the focus target); it is measured instead of the target so the whole ring is revealed. Focus inside a bar or a dialog never scrolls the page.
+ * only exempts an element from scrolling. `data-focus-box` marks the element a focus ring is drawn over (a card), and `data-focus-ring` marks
+ * the link that draws it; that link is measured as the whole box (when the box fits between the bars) so the whole
+ * ring is revealed. Other focusables in the card measure themselves. Focus inside a bar or a dialog never scrolls the page.
  */
 export function FocusReveal(): null {
   useEffect(() => {
@@ -37,7 +38,15 @@ export function FocusReveal(): null {
           bottom = Math.min(bottom, r.top);
         }
         const air = 0.25 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const delta = revealDelta((target.closest("[data-focus-box]") ?? target).getBoundingClientRect(), { top, bottom }, air);
+        // Only the element that draws the ring (`data-focus-ring`) is measured as its card box, and only when the
+        // box fits between the bars; otherwise the target itself is measured.
+        let rect = target.getBoundingClientRect();
+        const box = target.matches("[data-focus-ring]") ? target.closest("[data-focus-box]") : null;
+        if (box) {
+          const b = box.getBoundingClientRect();
+          if (b.height <= bottom - top - 2 * air) rect = b;
+        }
+        const delta = revealDelta(rect, { top, bottom }, air);
         if (delta !== 0) window.scrollBy({ top: delta, behavior: "instant" });
       });
     };

@@ -211,6 +211,7 @@ test("menu 1280: Tab to a neighbour already in mid-viewport does not scroll", as
         return r.top > 260 && r.bottom < window.innerHeight - 60;
       };
       if (next && clear(btn) && clear(next)) {
+        next.setAttribute("data-test-next", "");
         btn.focus({ preventScroll: true });
         return true;
       }
@@ -222,5 +223,48 @@ test("menu 1280: Tab to a neighbour already in mid-viewport does not scroll", as
   const y = await page.evaluate(() => window.scrollY);
   await page.keyboard.press("Tab");
   await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  expect(await page.evaluate(() => document.activeElement?.hasAttribute("data-test-next"))).toBe(true);
   expect(await page.evaluate(() => window.scrollY)).toBe(y);
+});
+
+test("menu 844x390 landscape: Tab from a card link onto its add-to-quote button keeps the button clear", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/es/menu/");
+  await page.locator("main [data-focus-box] button").nth(2).waitFor({ state: "visible" });
+  const raf2 = () => page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+  const edges = () =>
+    page.evaluate(() => {
+      let top = 0;
+      for (const bar of document.querySelectorAll<HTMLElement>("header, [data-testid=menu-toolbar]")) {
+        const r = bar.getBoundingClientRect();
+        if (r.height > 0 && Math.abs(r.top - parseFloat(getComputedStyle(bar).top)) <= 1) top = Math.max(top, r.bottom);
+      }
+      let bottom = window.innerHeight;
+      for (const bar of document.querySelectorAll<HTMLElement>("[data-testid=bottom-bar]")) {
+        const r = bar.getBoundingClientRect();
+        if (r.height > 0) bottom = Math.min(bottom, r.top);
+      }
+      const a = document.activeElement!.getBoundingClientRect();
+      return { top, bottom, rectTop: a.top, rectBottom: a.bottom };
+    });
+  // Put the third photo card's name link in the middle of the gap between the bars, then focus it.
+  await page.evaluate(() => {
+    const link = document.querySelectorAll<HTMLElement>("main [data-focus-box] a[data-dish]")[2];
+    link.scrollIntoView({ block: "center" });
+    link.focus({ preventScroll: true });
+    link.closest("[data-focus-box]")!.querySelector("button")!.setAttribute("data-test-next", "");
+  });
+  await raf2();
+  await page.keyboard.press("Tab");
+  await raf2();
+  expect(await page.evaluate(() => document.activeElement?.hasAttribute("data-test-next"))).toBe(true);
+  const b = await edges();
+  expect(b.rectTop).toBeGreaterThanOrEqual(b.top - 1);
+  expect(b.rectBottom).toBeLessThanOrEqual(b.bottom + 1);
+  await page.keyboard.press("Shift+Tab");
+  await raf2();
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("A");
+  const l = await edges();
+  expect(l.rectTop).toBeGreaterThanOrEqual(l.top - 1);
+  expect(l.rectBottom).toBeLessThanOrEqual(l.bottom + 1);
 });

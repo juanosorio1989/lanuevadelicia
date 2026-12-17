@@ -48,8 +48,9 @@ Logged as an open item in `docs/handoff.md` since 2026-11-17. The owner (develop
 3. **When.** On `focusin`, only if the target matches `:focus-visible` (keyboard; mouse and touch never scroll), is
    not inside a `data-obscures` bar, and is not inside a `<dialog>`. It waits one animation frame so the browser's own
    scroll has happened, then measures. Text fields (input/textarea) match `:focus-visible` on tap or click in Chromium
-   and Safari, so tapping a field partly behind a bar scrolls it clear; accepted. When the target sits inside a
-   `data-focus-box` element (a card whose ring covers the whole card), that box is measured instead of the target.
+   and Safari, so tapping a field partly behind a bar scrolls it clear; accepted. When the target matches
+   `data-focus-ring` (the link that draws the ring of a `data-focus-box` card), the card box is measured instead of the
+   target, unless the box is taller than the gap between the bars; any other target measures itself.
 4. **How much.** Keep 0.25rem of air. If the target's top is above the top edge, scroll up by the difference; else if
    its bottom is below the bottom edge, scroll down by the difference, but never so far that its top goes above the
    top edge (tall targets align to the top). Instant scroll.

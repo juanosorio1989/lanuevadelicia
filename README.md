@@ -50,7 +50,7 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 ## Site chrome
 
 - `src/components/layout/`: `Header`, `MobileNav` (native `<dialog>`), `MobileActionBar` (below `lg`; the desktop header nav, phone and directions button switch at `lg` too), `LanguageSwitch`, `Footer`, `SkipLink`, `TrackedLink` (an `<a>` that calls `track()`; use it for every CTA).
-- `FocusReveal` (mounted once in the locale layout) keeps keyboard focus clear of sticky bars (WCAG 2.4.11). Bars carry `data-obscures="top" | "bottom"` (`"none"` exempts the skip link); cards whose focus ring covers the whole card carry `data-focus-box`. Math in `src/lib/focus-reveal.ts`.
+- `FocusReveal` (mounted once in the locale layout) keeps keyboard focus clear of sticky bars (WCAG 2.4.11). Bars carry `data-obscures="top" | "bottom"` (`"none"` exempts the skip link); cards whose focus ring covers the whole card carry `data-focus-box`, and the link that draws the ring carries `data-focus-ring`. Math in `src/lib/focus-reveal.ts`.
 - `src/app/[locale]/layout.tsx` wraps pages in `<main id="main">`. Pages must not render their own `<main>`.
 - Chrome copy lives under `nav`, `cta` and `footer` in `messages/{es,en}.json`. Chrome text must not use `h1`-`h3` (the global heading color is green and the chrome is on dark backgrounds). The heading color is in `@layer base`, so a utility such as `text-cream-50` overrides it on dark sections.
 
