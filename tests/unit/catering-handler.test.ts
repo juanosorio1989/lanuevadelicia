@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { handleCatering } from "@/lib/catering-handler";
 
 const env = { RESEND_API_KEY: "re_test", TURNSTILE_SECRET_KEY: "ts_test" };
@@ -64,6 +64,42 @@ describe("handleCatering", () => {
     expect(sent.from).toBe("Sitio web La Nueva Delicia <web@lanuevadelicia.com>");
     expect(sent.subject).toBe("Catering: Ana, 2026-12-19");
     expect(sent).not.toHaveProperty("reply_to");
+  });
+
+  it("logs siteverify rejection codes without secrets", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const f = fakeFetch({ turnstile: { success: false, "error-codes": ["invalid-input-secret"] } });
+      const { res } = await run(valid, f, { "CF-Connecting-IP": "203.0.113.9" });
+      expect(res.status).toBe(403);
+      const logged = [...warn.mock.calls, ...err.mock.calls].map((c) => c.map(String).join(" "));
+      expect(logged.some((l) => l.includes("invalid-input-secret"))).toBe(true);
+      for (const l of logged) {
+        expect(l).not.toContain("ts_test");
+        expect(l).not.toContain("tok");
+        expect(l).not.toContain("203.0.113.9");
+      }
+    } finally {
+      warn.mockRestore();
+      err.mockRestore();
+    }
+  });
+
+  it("logs siteverify unreachable", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const { res } = await run(valid, fakeFetch({ throwOn: "turnstile" }));
+      expect(res.status).toBe(403);
+      const logged = err.mock.calls.map((c) => c.map(String).join(" "));
+      expect(logged.some((l) => l.includes("siteverify unreachable"))).toBe(true);
+      for (const l of logged) {
+        expect(l).not.toContain("ts_test");
+        expect(l).not.toContain("tok");
+      }
+    } finally {
+      err.mockRestore();
+    }
   });
 
   it("sets reply_to when the visitor gives an email", async () => {

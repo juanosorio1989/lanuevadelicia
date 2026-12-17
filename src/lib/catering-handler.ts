@@ -53,16 +53,21 @@ async function turnstileOk(token: string, ip: string | null, env: CateringEnv, f
   if (ip) form.append("remoteip", ip);
   try {
     const res = await f(SITEVERIFY_URL, { method: "POST", body: form });
-    const data = (await res.json()) as { success?: unknown };
-    return data.success === true;
-  } catch {
+    const data = (await res.json()) as { success?: unknown; "error-codes"?: unknown };
+    if (data.success === true) return true;
+    const codes = data["error-codes"];
+    console.warn(`catering: siteverify rejected (${Array.isArray(codes) ? codes.join(",") : "?"})`);
+    return false;
+  } catch (e) {
+    console.error(`catering: siteverify unreachable (${e instanceof Error ? e.name + ": " + e.message : "unknown"})`);
     return false;
   }
 }
 
 export async function handleCatering(req: Request, env: CateringEnv, deps: Deps): Promise<Response> {
   if (req.method !== "POST") return fail(405, "method");
-  // Call fetch unbound: Workers' global fetch throws "Illegal invocation" when called as deps.fetch(...).
+  // Second guard: functions/api/catering.ts already wraps fetch; calling it unbound here (Workers' global fetch
+  // throws "Illegal invocation" when called as deps.fetch(...)) keeps the handler safe for any caller.
   const f = deps.fetch;
 
   // 1. Size, JSON, schema.
