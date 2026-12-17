@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const ordered = [...categories].sort((a, b) => a.order - b.order);
   const td = await getTranslations({ locale, namespace: "dish" });
   const tq = await getTranslations({ locale, namespace: "quote" });
-  const labels = { favorite: t("favorite"), open: td.raw("open") as string, add: tq("add"), addAria: tq.raw("addAria") as string };
+  const labels = { favorite: t("favorite"), open: td.raw("open") as string, add: tq("add"), addAria: tq.raw("addAria") as string, increase: tq.raw("increase") as string, decrease: tq.raw("decrease") as string };
   const available = menuItems.filter((i) => i.available !== false);
 
   return (
@@ -87,10 +87,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         actions={<DishActions locale={locale} />}
         addLabel={tq("add")}
         addAria={labels.addAria}
+        increase={labels.increase}
+        decrease={labels.decrease}
+        inQuote={tq.raw("inQuote") as string}
       />
       <QuoteAddHost
         items={available.filter(isAddable).map((i) => toAddable(i, locale))}
-        strings={{ add: tq("add"), added: tq.raw("added") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}
+        strings={{ add: tq("add"), added: tq.raw("added") as string, removed: tq.raw("removed") as string, inQuote: tq.raw("inQuote") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}
       />
     </div>
   );

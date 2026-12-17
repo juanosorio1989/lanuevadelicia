@@ -50,6 +50,10 @@ Updated 2026-12-17.
   marked `data-obscures="top"|"bottom"` (header, menu toolbar, mobile bottom bar), measured live. A new sticky or fixed
   bar must carry `data-obscures`; `"none"` exempts a fixed element over a bar (the skip link) without counting as a bar.
   `data-focus-box` marks the card container and `data-focus-ring` the link whose `::after` ring covers it, so the whole card is revealed for that link (other focusables measure themselves). Merged into `main` 2026-12-16.
+- `quote-stepper` (merged into `main` 2026-12-17; spec `docs/superpowers/specs/2026-12-16-quote-stepper-design/`, plan
+  `docs/superpowers/plans/2026-12-16-quote-stepper/`): a menu, home or dish-dialog dish already in the quote shows a
+  `− n +` stepper in place of "Agregar" (same size, no layout shift); "−" lowers the only line or opens the panel when
+  there are two or more. Verified on the branch preview on a phone.
 
 ## Deployed
 

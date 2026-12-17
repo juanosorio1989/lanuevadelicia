@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import type { Locale } from "@/i18n/routing";
+import { liveTarget } from "@/lib/quote-control";
 import { QUOTE_OPEN_EVENT } from "@/lib/quote-ui";
 import type { QuotePanelProps, QuotePanelStrings } from "./QuotePanel";
 
@@ -44,7 +45,7 @@ export function QuotePanelHost({ strings, locale }: { strings: QuotePanelStrings
           locale={locale}
           onClosed={() => {
             setOpen(false);
-            opener.current?.focus();
+            liveTarget(opener.current)?.focus();
           }}
         />
       )}

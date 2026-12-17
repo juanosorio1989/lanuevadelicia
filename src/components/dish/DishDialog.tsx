@@ -2,19 +2,57 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import ExportedImage from "next-image-export-optimizer";
-import { Plus, X } from "lucide-react";
+import { Minus, Plus, X } from "lucide-react";
 import type { DishDisplay } from "@/lib/dish";
+import { itemQty } from "@/lib/quote-line";
+import { useQuoteLines } from "@/lib/quote-store";
+import { quoteAddClass, quoteStepButtonClass, quoteStepperClass } from "@/components/quote/quote-control-classes";
 
 /**
  * One native <dialog> per page. Cards stay server components: any click on `a[data-dish="<id>"]` opens that dish
  * (event delegation). Modified clicks keep the default (the link goes to the photo file). The dialog gets a
  * `data-ready` attribute once the click listener is attached, so e2e tests can wait for hydration.
  */
-export function DishDialog({ dishes, closeLabel, actions, addLabel, addAria }: { dishes: DishDisplay[]; closeLabel: string; actions: ReactNode; addLabel?: string; addAria?: string }) {
+export function DishDialog({
+  dishes,
+  closeLabel,
+  actions,
+  addLabel,
+  addAria,
+  increase,
+  decrease,
+  inQuote,
+}: {
+  dishes: DishDisplay[];
+  closeLabel: string;
+  actions: ReactNode;
+  addLabel?: string;
+  addAria?: string;
+  /** Raw templates with {name} ("Uno más de {name}"), and with {name} and {count} for `inQuote`. */
+  increase?: string;
+  decrease?: string;
+  inQuote?: string;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const [dish, setDish] = useState<DishDisplay | null>(null);
+  const lines = useQuoteLines();
+  const qty = dish ? itemQty(lines, dish.id) : 0;
+  const prevQty = useRef(0);
+
+  // QuoteAddHost skips controls inside a dialog, so the dialog moves its own focus when the add/stepper swap removes
+  // the focused button. When focus sits elsewhere (the picker or the quote panel is open) their close handlers do it.
+  useEffect(() => {
+    const before = prevQty.current;
+    prevQty.current = qty;
+    const dialog = ref.current;
+    if (!dialog?.open || (before > 0) === (qty > 0)) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active.isConnected) return;
+    const control = dialog.querySelector<HTMLElement>("[data-quote-control]");
+    control?.querySelector<HTMLElement>(qty > 0 ? "[data-quote-stepper] button[data-quote-add]" : "button[data-quote-add]")?.focus();
+  }, [qty]);
 
   useEffect(() => {
     const dialogEl = ref.current;
@@ -94,16 +132,7 @@ export function DishDialog({ dishes, closeLabel, actions, addLabel, addAria }: {
               {dish.note && <p className="mt-2 text-sm text-muted-600">{dish.note}</p>}
               <DishOptions options={dish.options} />
               {addLabel && dish.addable && (
-                <button
-                  type="button"
-                  data-quote-add={dish.id}
-                  data-quote-location="dish"
-                  aria-label={addAria?.replace("{name}", dish.name)}
-                  className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-full border-2 border-green-900 px-3 text-sm font-bold text-green-900 transition-colors hover:bg-green-900 hover:text-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
-                >
-                  <Plus aria-hidden="true" size={16} />
-                  {addLabel}
-                </button>
+                <QuoteControl dish={dish} qty={qty} addLabel={addLabel} addAria={addAria} increase={increase} decrease={decrease} inQuote={inQuote} />
               )}
               <div className="mt-4 border-t border-sand-100 pt-4">{actions}</div>
             </div>
@@ -133,5 +162,69 @@ function DishOptions({ options }: { options: DishDisplay["options"] }) {
         </ul>
       )}
     </div>
+  );
+}
+
+/** "Agregar" or the stepper, React-rendered from the cart (same markup contract as AddToQuoteButton). */
+function QuoteControl({
+  dish,
+  qty,
+  addLabel,
+  addAria = "",
+  increase = "",
+  decrease = "",
+  inQuote = "",
+}: {
+  dish: DishDisplay;
+  qty: number;
+  addLabel: string;
+  addAria?: string;
+  increase?: string;
+  decrease?: string;
+  inQuote?: string;
+}) {
+  return (
+    <span data-quote-control={dish.id} className="mt-3 inline-flex">
+      {qty === 0 ? (
+        <button
+          type="button"
+          data-quote-add={dish.id}
+          data-quote-location="dish"
+          aria-label={addAria.replace("{name}", dish.name)}
+          className={quoteAddClass}
+        >
+          <Plus aria-hidden="true" size={16} />
+          {addLabel}
+        </button>
+      ) : (
+        <span
+          data-quote-stepper=""
+          role="group"
+          aria-label={inQuote.replace("{name}", dish.name).replace("{count}", String(qty))}
+          className={quoteStepperClass}
+        >
+          <button
+            type="button"
+            data-quote-minus={dish.id}
+            aria-label={decrease.replace("{name}", dish.name)}
+            className={quoteStepButtonClass}
+          >
+            <Minus aria-hidden="true" size={16} />
+          </button>
+          <span data-quote-count="" aria-hidden="true">
+            {qty}
+          </span>
+          <button
+            type="button"
+            data-quote-add={dish.id}
+            data-quote-location="dish"
+            aria-label={increase.replace("{name}", dish.name)}
+            className={quoteStepButtonClass}
+          >
+            <Plus aria-hidden="true" size={16} />
+          </button>
+        </span>
+      )}
+    </span>
   );
 }

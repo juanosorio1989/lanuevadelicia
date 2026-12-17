@@ -38,7 +38,9 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 
 - State: `src/lib/quote-store.ts` (localStorage, key `lnd-quote-v1`); pricing: `src/lib/quote.ts`.
 - UI: `src/components/quote/` (`QuoteButton`, `AddToQuoteButton`, `QuotePanel` lazy-loaded by `QuotePanelHost`). Specs:
-  `docs/superpowers/specs/2026-12-15-quote-cart-design/`.
+  `docs/superpowers/specs/2026-12-15-quote-cart-design/`. Dishes already in the quote show a stepper:
+  `QuoteAddHost` syncs the server-rendered controls, the dish dialog renders its own
+  (`docs/superpowers/specs/2026-12-16-quote-stepper-design/`).
 
 ## Catering form
 
