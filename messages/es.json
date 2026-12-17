@@ -212,6 +212,8 @@
     "add": "Agregar",
     "addAria": "Agregar {name} a la cotización",
     "added": "Agregado: {name}",
+    "removed": "Quitado: {name}",
+    "inQuote": "{name}: {count} en tu cotización",
     "choose": "Elige una opción",
     "size": "Tamaño",
     "flavor": "Sabor",

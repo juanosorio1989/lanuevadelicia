@@ -212,6 +212,8 @@
     "add": "Add",
     "addAria": "Add {name} to the quote",
     "added": "Added: {name}",
+    "removed": "Removed: {name}",
+    "inQuote": "{name}: {count} in your quote",
     "choose": "Choose an option",
     "size": "Size",
     "flavor": "Flavor",

@@ -49,7 +49,7 @@ export async function Favorites({ locale }: { locale: Locale }) {
               note={notes[item.id]}
               sizes="(min-width: 768px) 25vw, 176px"
               openLabel={td.raw("open") as string}
-              addLabels={{ add: tq("add"), addAria }}
+              addLabels={{ add: tq("add"), addAria, increase: tq.raw("increase") as string, decrease: tq.raw("decrease") as string }}
             />
           </li>
         ))}
@@ -57,7 +57,7 @@ export async function Favorites({ locale }: { locale: Locale }) {
       <DishDialog dishes={featured.map((i) => toDishDisplay(i, locale))} closeLabel={td("close")} actions={<DishActions locale={locale} />} addLabel={tq("add")} addAria={addAria} />
       <QuoteAddHost
         items={featured.filter(isAddable).map((i) => toAddable(i, locale))}
-        strings={{ add: tq("add"), added: tq.raw("added") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}
+        strings={{ add: tq("add"), added: tq.raw("added") as string, removed: tq.raw("removed") as string, inQuote: tq.raw("inQuote") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}
       />
       <div className="mt-5">
         <Button href={`/${locale}/menu/`} variant="outline">

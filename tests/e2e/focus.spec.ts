@@ -58,7 +58,7 @@ for (const [name, setup] of setups) {
     await page.goto("/es/menu/");
     await scrollDeep(page);
     await page.evaluate(() => {
-      const btn = [...document.querySelectorAll<HTMLElement>("main [data-item] button")].find(
+      const btn = [...document.querySelectorAll<HTMLElement>("main [data-item] [data-quote-control] > button")].find(
         (b) => b.getBoundingClientRect().top > window.innerHeight / 2,
       );
       btn!.focus();
@@ -144,14 +144,14 @@ test("Shift+Tab onto the skip link does not move the page", async ({ page }) => 
  */
 async function shiftTabOntoCard(page: Page) {
   // The add-to-quote buttons are visibility:hidden until hydration.
-  await page.locator("main [data-focus-box] button").nth(2).waitFor({ state: "visible" });
+  await page.locator("main [data-focus-box] [data-quote-control] > button").nth(2).waitFor({ state: "visible" });
   const ok = await page.evaluate(() => {
     let top = 0;
     for (const bar of document.querySelectorAll<HTMLElement>("header, [data-testid=menu-toolbar]")) {
       const r = bar.getBoundingClientRect();
       if (r.height > 0 && Math.abs(r.top - parseFloat(getComputedStyle(bar).top)) <= 1) top = Math.max(top, r.bottom);
     }
-    const buttons = [...document.querySelectorAll<HTMLElement>("main [data-focus-box] button")];
+    const buttons = [...document.querySelectorAll<HTMLElement>("main [data-focus-box] [data-quote-control] > button")];
     const btn = buttons[Math.min(2, buttons.length - 1)];
     if (!btn) return false;
     const link = btn.closest("[data-focus-box]")!.querySelector("a")!;
@@ -198,11 +198,11 @@ test("menu 1280: Tab to a neighbour already in mid-viewport does not scroll", as
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/es/menu/");
   await scrollDeep(page);
-  await page.locator("main [data-item] button").nth(5).waitFor({ state: "visible" });
+  await page.locator("main [data-item] [data-quote-control] > button").nth(5).waitFor({ state: "visible" });
   // Centre a button whose next focusable is also well inside the viewport, then focus it.
   const picked = await page.evaluate(() => {
-    const focusables = [...document.querySelectorAll<HTMLElement>("main a[href], main button")];
-    const buttons = focusables.filter((el) => el.matches("[data-item] button"));
+    const focusables = [...document.querySelectorAll<HTMLElement>("main a[href], main button:not([hidden], [hidden] *)")];
+    const buttons = focusables.filter((el) => el.matches("[data-item] [data-quote-control] > button"));
     for (const btn of buttons.slice(3, 40)) {
       btn.scrollIntoView({ block: "center" });
       const next = focusables[focusables.indexOf(btn) + 1];
@@ -230,7 +230,7 @@ test("menu 1280: Tab to a neighbour already in mid-viewport does not scroll", as
 test("menu 844x390 landscape: Tab from a card link onto its add-to-quote button keeps the button clear", async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto("/es/menu/");
-  await page.locator("main [data-focus-box] button").nth(2).waitFor({ state: "visible" });
+  await page.locator("main [data-focus-box] [data-quote-control] > button").nth(2).waitFor({ state: "visible" });
   const raf2 = () => page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
   const edges = () =>
     page.evaluate(() => {
