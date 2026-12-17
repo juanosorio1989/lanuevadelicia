@@ -62,6 +62,8 @@ async function turnstileOk(token: string, ip: string | null, env: CateringEnv, f
 
 export async function handleCatering(req: Request, env: CateringEnv, deps: Deps): Promise<Response> {
   if (req.method !== "POST") return fail(405, "method");
+  // Call fetch unbound: Workers' global fetch throws "Illegal invocation" when called as deps.fetch(...).
+  const f = deps.fetch;
 
   // 1. Size, JSON, schema.
   const raw = await readCapped(req, MAX_BODY_BYTES);
@@ -85,7 +87,7 @@ export async function handleCatering(req: Request, env: CateringEnv, deps: Deps)
   if (dateError) return fail(400, dateError);
 
   // 4. Turnstile.
-  if (!(await turnstileOk(data.turnstileToken, req.headers.get("CF-Connecting-IP"), env, deps.fetch))) {
+  if (!(await turnstileOk(data.turnstileToken, req.headers.get("CF-Connecting-IP"), env, f))) {
     return fail(403, "turnstile");
   }
 
@@ -99,7 +101,7 @@ export async function handleCatering(req: Request, env: CateringEnv, deps: Deps)
     text,
   };
   try {
-    const res = await deps.fetch(RESEND_URL, {
+    const res = await f(RESEND_URL, {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -108,8 +110,9 @@ export async function handleCatering(req: Request, env: CateringEnv, deps: Deps)
       console.error(`catering: Resend responded ${res.status}`);
       return fail(502, "send");
     }
-  } catch {
-    console.error("catering: Resend unreachable");
+  } catch (e) {
+    // Error class and message only: never the request body or headers.
+    console.error(`catering: Resend unreachable (${e instanceof Error ? e.name + ": " + e.message : "unknown"})`);
     return fail(502, "send");
   }
   return json(200, { ok: true });

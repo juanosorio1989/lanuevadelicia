@@ -130,6 +130,19 @@ describe("handleCatering", () => {
     expect(res.status).toBe(502);
   });
 
+  it("calls fetch unbound, as Workers requires", async () => {
+    // Workers' global fetch throws "Illegal invocation" when called as a method of another object.
+    const inner = fakeFetch();
+    const strict = function (this: unknown, input: RequestInfo | URL, init?: RequestInit) {
+      if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+      return inner.fn(input, init);
+    } as typeof fetch;
+    const { res, json, calls } = await run(valid, { fn: strict, calls: inner.calls });
+    expect(res.status).toBe(200);
+    expect(json).toEqual({ ok: true });
+    expect(calls).toHaveLength(2);
+  });
+
   it("rejects a non-JSON body", async () => {
     const { res, json, calls } = await run("not json");
     expect(res.status).toBe(400);
