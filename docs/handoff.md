@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-12-15.
+Updated 2026-12-17.
 
 ## Done
 
@@ -33,12 +33,17 @@ Updated 2026-12-15.
   uncropped photos; storefront photos at natural height; 42 food descriptions (picada, empanaditas, choricriolla and
   bandeja paisa from the owner, the rest Claude's flavor lines for the owner to check). Drinks and cocktails
   descriptions wait for the owner. Verified on the branch preview; owner approved.
-- `quote-cart` (branch, NOT merged; spec `docs/superpowers/specs/2026-12-15-quote-cart-design/`, plan
+- `quote-cart` (merged into `main` 2026-12-17; spec `docs/superpowers/specs/2026-12-15-quote-cart-design/`, plan
   `docs/superpowers/plans/2026-12-15-quote-cart/`): quote cart (add from menu, Favorites and dish dialog; panel with
   subtotal, NY tax 8.875%, cash/Zelle and card +4% totals rounded up like the register; to-go $0.50 as a note only;
   no tips; no specials) and `/catering/` (pickup only, 4 days ahead) with a form posting to the Pages Function
-  `functions/api/catering.ts` (zod, Turnstile, Resend → info@). Tasks 1-7 reviewed; final branch review and its fix
-  wave done (head 3e5f2e3). Without `NEXT_PUBLIC_TURNSTILE_SITE_KEY` the page shows phone + email only.
+  `functions/api/catering.ts` (zod, Turnstile, Resend → info@). Added 2026-12-16: header cart button is icon-only
+  (the label overflowed the 1152px header at xl), `quote: false` items (set on sopa grande adicional, owner request),
+  Turnstile widget failures tracked apart from submit failures. Fixed on the preview: the function called
+  `deps.fetch(...)` as a method, which throws "Illegal invocation" on Workers (Resend was never reached; Node tests
+  could not see it); now unbound, pinned by a unit test. Resend and siteverify failures log `name: message` / error
+  codes, never secrets. Smoke test passed on the preview: a real inquiry with a quote reached info@ (in spam; owner
+  to allow `web@lanuevadelicia.com`), totals matched, Reply-To is the visitor.
 
 ## Deployed
 
@@ -53,14 +58,19 @@ Updated 2026-12-15.
   `hostingermail-{a,b,c}._domainkey`, `autodiscover` and `autoconfig` must stay **DNS only** (they were proxied
   after the nameserver move, which broke DKIM; fixed 2026-11-17).
 
+- Catering email (2026-12-16): Resend account separate from the developer's other projects, domain
+  `lanuevadelicia.com` Verified (us-east-1), records in Cloudflare DNS, all DNS only: TXT `resend._domainkey`, CNAME
+  `send` → `send.forge.rmta.net`, CNAME `rsend` → `rsend.forge.rmta.net`; Resend receiving off; the Hostinger MX, SPF,
+  DKIM and `_dmarc` records are unchanged. API key: sending access, this domain only. Turnstile widget "La Nueva
+  Delicia catering" (Managed; hostnames lanuevadelicia.com, lanuevadelicia.pages.dev). Pages Production and Preview:
+  secrets `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. A variable change only
+  reaches the next deployment. Function logs: `npx wrangler pages deployment tail <deployment-id> --project-name
+  lanuevadelicia` (wrangler is logged in; get the id from `wrangler pages deployment list`).
+
 ## Next
 
-0. `quote-cart` Task 8 with the owner (plan `tasks-catering.md`): Resend account + domain DNS records (DNS only; keep
-   the Hostinger MX/SPF/DKIM/_dmarc), Turnstile widget (hostnames lanuevadelicia.com, lanuevadelicia.pages.dev), Pages
-   secrets `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` and build variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (production and
-   preview), push the branch, smoke test on the preview (real inquiry with a quote reaches info@; too-soon date → 400;
-   check the console for CSP errors; check the add-button rows at 390px and 1280px). Before merge, one-line fix with a
-   scoped review: CateringForm Turnstile `callback` must also `setFailed(false)`. Then merge and push `main`.
+0. Catering emails land in spam at info@ (Hostinger): the owner adds `web@lanuevadelicia.com` to contacts or a webmail
+   filter (From contains → Inbox), then one production inquiry checks it reaches the inbox.
 1. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
 2. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;

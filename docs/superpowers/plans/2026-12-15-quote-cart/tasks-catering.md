@@ -162,16 +162,16 @@ days ahead, on a day we are open.".
 
 Nothing here runs without the owner's go-ahead in chat for each account and DNS change.
 
-- [ ] Resend: account, add domain `lanuevadelicia.com`, copy the DNS records it shows; add them in Cloudflare DNS as
+- [x] Resend: account, add domain `lanuevadelicia.com`, copy the DNS records it shows; add them in Cloudflare DNS as
   **DNS only**. Check the apex MX, SPF, DKIM and `_dmarc` records for Hostinger are unchanged (list in
   `docs/handoff.md`). Wait for Resend "Verified". Create an API key with "sending access" for this domain only.
-- [ ] Turnstile: widget "La Nueva Delicia catering", mode Managed, hostnames `lanuevadelicia.com`,
+- [x] Turnstile: widget "La Nueva Delicia catering", mode Managed, hostnames `lanuevadelicia.com`,
   `lanuevadelicia.pages.dev`.
-- [ ] Cloudflare Pages settings, Production and Preview: secrets `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`; build
+- [x] Cloudflare Pages settings, Production and Preview: secrets `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`; build
   variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. The owner pastes the values; never echoed in chat or logs.
-- [ ] Push `quote-cart`; on the preview URL send one real inquiry with an attached quote; confirm it arrives at
+- [x] Push `quote-cart`; on the preview URL send one real inquiry with an attached quote; confirm it arrives at
   `info@lanuevadelicia.com` with the right totals and Reply-To. Send one with a too-soon date via devtools → 400.
-- [ ] Final branch review (reviewer-opus), fixes, then `docs/handoff.md` (done, commits, setup state, open items),
+- [x] Final branch review (reviewer-opus), fixes, then `docs/handoff.md` (done, commits, setup state, open items),
   merge to `main`, push.
 
 ### Decision 2026-12-16: Turnstile recovery fix (Opus)
