@@ -87,6 +87,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         actions={<DishActions locale={locale} />}
         addLabel={tq("add")}
         addAria={labels.addAria}
+        increase={labels.increase}
+        decrease={labels.decrease}
+        inQuote={tq.raw("inQuote") as string}
       />
       <QuoteAddHost
         items={available.filter(isAddable).map((i) => toAddable(i, locale))}

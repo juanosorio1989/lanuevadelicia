@@ -378,6 +378,84 @@ test.describe("stepper", () => {
     });
   });
 
+  test.describe("dish dialog", () => {
+    const dlg = (page: Page) => page.locator("dialog:not([data-quote-picker]):not([data-quote-panel])[open]");
+    async function openDish(page: Page, url: string, id: string) {
+      await page.goto(url);
+      await expect(page.locator("dialog[data-ready]")).toBeAttached();
+      await expect(page.locator("[data-quote-host][data-ready]")).toBeAttached();
+      await page.locator(`a[data-dish='${id}']`).click();
+      await expect(dlg(page)).toBeVisible();
+    }
+
+    test("add shows the stepper and keeps focus", async ({ page }) => {
+      await openDish(page, "/es/", "picada-doble");
+      const d = dlg(page);
+      await d.locator("button[data-quote-add]", { hasText: "Agregar" }).click();
+      const stepper = d.locator("[data-quote-stepper]");
+      await expect(stepper).toBeVisible();
+      await expect(stepper.locator("[data-quote-count]")).toHaveText("1");
+      await expect(stepper.locator("button[data-quote-add]")).toBeFocused();
+      await d.getByRole("button", { name: "Cerrar" }).click();
+      await expect(control(page, "picada-doble").locator("[data-quote-count]")).toHaveText("1");
+    });
+
+    test("two lines, minus opens the panel over the dialog", async ({ page }) => {
+      await openDish(page, "/es/menu/", "chuleta-de-cerdo-a-la-parrilla-o-empanizada");
+      const d = dlg(page);
+      const picker = page.locator("dialog[data-quote-picker][open]");
+      await d.locator("button[data-quote-add]", { hasText: "Agregar" }).click();
+      await picker.getByLabel(/parrilla/i).check();
+      await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+      await expect(picker).toHaveCount(0);
+      await d.locator("[data-quote-stepper] button[data-quote-add]").click();
+      await picker.getByLabel(/Empanizada/i).check();
+      await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+      await expect(picker).toHaveCount(0);
+      await expect(d.locator("[data-quote-count]")).toHaveText("2");
+      await d.locator("button[data-quote-minus]").click();
+      await expect(panel(page)).toBeVisible();
+      await expect(panel(page).locator("[data-quote-line]")).toHaveCount(2);
+      await panel(page).getByRole("button", { name: /^Uno menos de/ }).first().click();
+      await expect(panel(page).locator("[data-quote-line]")).toHaveCount(1);
+      await panel(page).getByRole("button", { name: "Cerrar" }).first().click();
+      await expect(panel(page)).toHaveCount(0);
+      await expect(d.locator("[data-quote-count]")).toHaveText("1");
+    });
+
+    test("two lines, emptied in the panel: focus lands on Agregar", async ({ page }) => {
+      await openDish(page, "/es/menu/", "chuleta-de-cerdo-a-la-parrilla-o-empanizada");
+      const d = dlg(page);
+      const picker = page.locator("dialog[data-quote-picker][open]");
+      await d.locator("button[data-quote-add]", { hasText: "Agregar" }).click();
+      await picker.getByLabel(/parrilla/i).check();
+      await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+      await d.locator("[data-quote-stepper] button[data-quote-add]").click();
+      await picker.getByLabel(/Empanizada/i).check();
+      await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+      await expect(picker).toHaveCount(0);
+      await d.locator("button[data-quote-minus]").click();
+      await panel(page).getByRole("button", { name: "Quitar todo" }).click();
+      await panel(page).getByRole("button", { name: "Cerrar" }).first().click();
+      await expect(panel(page)).toHaveCount(0);
+      const add = d.locator("button[data-quote-add]", { hasText: "Agregar" });
+      await expect(add).toBeVisible();
+      await expect(add).toBeFocused();
+    });
+
+    test("last minus returns to Agregar with focus", async ({ page }) => {
+      await openDish(page, "/es/menu/", "chorizo-con-arepita");
+      const d = dlg(page);
+      await d.locator("button[data-quote-add]", { hasText: "Agregar" }).click();
+      await expect(d.locator("[data-quote-stepper] button[data-quote-add]")).toBeFocused();
+      await d.locator("button[data-quote-minus]").click();
+      const add = d.locator("button[data-quote-add]", { hasText: "Agregar" });
+      await expect(add).toBeVisible();
+      await expect(add).toBeFocused();
+      await expect(d.locator("[data-quote-stepper]")).toHaveCount(0);
+    });
+  });
+
   test("en labels", async ({ page }) => {
     await gotoReady(page, "/en/menu/");
     const row = page.locator("[data-item='row']:has([data-quote-control])").first();

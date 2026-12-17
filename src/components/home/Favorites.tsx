@@ -54,7 +54,7 @@ export async function Favorites({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
-      <DishDialog dishes={featured.map((i) => toDishDisplay(i, locale))} closeLabel={td("close")} actions={<DishActions locale={locale} />} addLabel={tq("add")} addAria={addAria} />
+      <DishDialog dishes={featured.map((i) => toDishDisplay(i, locale))} closeLabel={td("close")} actions={<DishActions locale={locale} />} addLabel={tq("add")} addAria={addAria} increase={tq.raw("increase") as string} decrease={tq.raw("decrease") as string} inQuote={tq.raw("inQuote") as string} />
       <QuoteAddHost
         items={featured.filter(isAddable).map((i) => toAddable(i, locale))}
         strings={{ add: tq("add"), added: tq.raw("added") as string, removed: tq.raw("removed") as string, inQuote: tq.raw("inQuote") as string, choose: tq("choose"), size: tq("size"), flavor: tq("flavor"), cancel: tq("cancel") }}

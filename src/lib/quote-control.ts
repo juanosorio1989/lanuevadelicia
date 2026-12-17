@@ -6,6 +6,15 @@
  */
 export function liveTarget(el: HTMLElement | null): HTMLElement | null {
   if (!el) return null;
+  if (!el.isConnected) {
+    // The dish dialog renders "Agregar" or the stepper from the cart, so its opener may have been unmounted: find the
+    // control for the same dish in the dialog that is still open.
+    const id = el.dataset.quoteMinus ?? el.dataset.quoteAdd;
+    const dialog = document.querySelector<HTMLElement>("dialog[open]:not([data-quote-picker]):not([data-quote-panel])");
+    const control = id ? dialog?.querySelector<HTMLElement>(`[data-quote-control="${CSS.escape(id)}"]`) : null;
+    if (!control) return null;
+    return control.querySelector<HTMLElement>("[data-quote-stepper] button[data-quote-add]") ?? control.querySelector<HTMLElement>("button[data-quote-add]");
+  }
   const control = el.closest<HTMLElement>("[data-quote-control]");
   if (!control) return el;
   if (!el.hidden && !el.closest("[hidden]")) return el;
