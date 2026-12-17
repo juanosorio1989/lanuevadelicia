@@ -15,6 +15,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
 
   return (
     <header
+      data-obscures="top"
       data-scrolled={scrolled ? "" : undefined}
       className="group sticky top-0 z-40 bg-green-900 py-2 text-cream-50 transition-[padding] duration-200 data-[scrolled]:py-0.5"
     >

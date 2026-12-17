@@ -32,6 +32,7 @@ autorun` and `npm run check:ga` (run it alone).
 - Never put `NEXT_PUBLIC_GA_ID` in `.env.local`: it breaks the no-GA e2e tests and sends dev traffic to GA. It is set
   in the Cloudflare Pages production settings.
 - `next dev` may write an `AGENTS.md`; delete it, do not commit it.
+- Every new sticky or fixed bar must carry `data-obscures="top"` or `"bottom"` so `FocusReveal` keeps keyboard focus clear of it (WCAG 2.4.11).
 - Header, mobile nav and bottom bar switch at `lg` (1024px).
 
 ## Docs map

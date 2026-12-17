@@ -148,6 +148,7 @@ export function MenuToolbar({
       <div
         ref={root}
         data-testid="menu-toolbar"
+        data-obscures="top"
         className="sticky top-[var(--menu-header-h)] z-30 border-b border-sand-100 bg-cream-50"
       >
         {!mounted && (

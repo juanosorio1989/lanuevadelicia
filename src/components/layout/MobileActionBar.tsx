@@ -15,6 +15,7 @@ export async function MobileActionBar() {
   return (
     <nav
       data-testid="bottom-bar"
+      data-obscures="bottom"
       aria-label={`${t("menu")} / ${t("directions")} / ${t("call")} / ${tq("bar")}`}
       className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_1.3fr_1fr_1fr] border-t border-sand-100 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
