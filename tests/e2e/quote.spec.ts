@@ -275,6 +275,8 @@ test.describe("stepper", () => {
     await addJugo(page, "En agua");
     const stepper = control(page, "jugos-naturales").locator("[data-quote-stepper]");
     await expect(stepper).toBeVisible();
+    // The picker's opener ("Agregar") was swapped out: focus lands on the stepper's "+".
+    await expect(stepper.locator("button[data-quote-add]")).toBeFocused();
     // With the stepper showing, "+" opens the picker again for another line.
     await stepper.locator("button[data-quote-add]").click();
     const picker = page.locator("dialog[data-quote-picker][open]");
@@ -286,6 +288,38 @@ test.describe("stepper", () => {
     await stepper.locator("button[data-quote-minus]").click();
     await expect(panel(page)).toBeVisible();
     expect(await stored(page)).toHaveLength(2);
+  });
+
+  test("minus to the panel, emptied there: focus returns to Agregar", async ({ page }) => {
+    await gotoReady(page, "/es/menu/");
+    await addJugo(page, "En agua");
+    const c = control(page, "jugos-naturales");
+    await c.locator("button[data-quote-add]").last().click();
+    const picker = page.locator("dialog[data-quote-picker][open]");
+    await picker.getByLabel("En leche").check();
+    await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+    await expect(picker).toHaveCount(0);
+    await c.locator("button[data-quote-minus]").click();
+    await expect(panel(page)).toBeVisible();
+    await panel(page).getByRole("button", { name: "Quitar todo" }).click();
+    await panel(page).getByRole("button", { name: "Cerrar" }).first().click();
+    await expect(panel(page)).toHaveCount(0);
+    const add = c.locator("button[data-quote-add]", { hasText: "Agregar" });
+    await expect(add).toBeVisible();
+    await expect(add).toBeFocused();
+  });
+
+  test("another tab adds the focused item: focus follows to the plus", async ({ page }) => {
+    await gotoReady(page, "/es/menu/");
+    const c = control(page, "mini-bandeja-paisa");
+    const add = c.locator("button[data-quote-add]", { hasText: "Agregar" });
+    await add.focus();
+    await page.evaluate((k) => {
+      localStorage.setItem(k, JSON.stringify({ version: 1, lines: [{ itemId: "mini-bandeja-paisa", qty: 1 }] }));
+      window.dispatchEvent(new StorageEvent("storage", { key: k }));
+    }, KEY);
+    await expect(c.locator("[data-quote-count]")).toHaveText("1");
+    await expect(c.locator("[data-quote-stepper] button[data-quote-add]")).toBeFocused();
   });
 
   test("one option line: minus removes it", async ({ page }) => {

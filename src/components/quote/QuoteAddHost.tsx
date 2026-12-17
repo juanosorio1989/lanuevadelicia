@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { liveTarget } from "@/lib/quote-control";
 import { itemQty, minusAction } from "@/lib/quote-line";
 import { openQuotePanel } from "@/lib/quote-ui";
 import { addLine, getLines, setQty, useQuoteLines } from "@/lib/quote-store";
@@ -22,20 +23,6 @@ export type QuoteAddStrings = {
 };
 
 type Location = "menu" | "home" | "dish";
-
-/**
- * The visible counterpart of a control button that the sync hid ("Agregar" <-> the stepper's "+"); the element itself
- * when it is still shown or not part of a control.
- */
-function liveTarget(el: HTMLElement | null): HTMLElement | null {
-  if (!el) return null;
-  const control = el.closest<HTMLElement>("[data-quote-control]");
-  if (!control) return el;
-  if (!el.hidden && !el.closest("[hidden]")) return el;
-  const stepper = control.querySelector<HTMLElement>("[data-quote-stepper]");
-  if (stepper && !stepper.hidden) return stepper.querySelector<HTMLElement>("button[data-quote-add]");
-  return control.querySelector<HTMLElement>("button[data-quote-add]:not([data-quote-stepper] *)");
-}
 
 /**
  * One per page. Keeps every `[data-quote-control]` outside a dialog in step with the cart (stepper when the item is in
@@ -118,7 +105,10 @@ export function QuoteAddHost({ items, strings }: { items: AddableItem[]; strings
 
   // Sync every control outside a dialog (the dish dialog renders its own) with the cart.
   useEffect(() => {
-    const from = handoff.current;
+    // The button that had focus, if it sits in a control this sync may hide (the clicked one, else the focused one,
+    // e.g. when another tab changed the cart).
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const from = handoff.current ?? (active?.closest("[data-quote-control]") ? active : null);
     handoff.current = null;
     document.querySelectorAll<HTMLElement>("[data-quote-control]").forEach((ctrl) => {
       if (ctrl.closest("dialog")) return;
