@@ -61,9 +61,10 @@ Updated 2026-12-30.
 - 2026-12-30, branch `new-year-hours-2` (Task 2 of the same plan): happy hour ends at 4:00 p.m. on 2026-12-31
   (`specialHours[].happyHour`, start assumed 12:00 p.m.) and the same notice shows above the footer hours on every page.
   Merged into `main` 2026-12-30.
-
 - 2026-12-30, branch `colombia-redesign` (spec `docs/superpowers/specs/2026-12-30-colombia-redesign-design/`, plan
-  `docs/superpowers/plans/2026-12-30-colombia-redesign/`): in progress. Merge only after the owner approves the preview.
+  `docs/superpowers/plans/2026-12-30-colombia-redesign/`): built and reviewed on the branch (Tasks 1 to 6); preview at
+  https://colombia-redesign.lanuevadelicia.pages.dev. **Not merged:** waits for the final gate (Task 7) and the owner's
+  yes.
 
 ## Deployed
 
@@ -89,14 +90,27 @@ Updated 2026-12-30.
 
 ## Next
 
-1. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
+1. Colombia redesign: finish the final gate (plan Task 7: `npm run ci`, Lighthouse, `npm run check:ga`, screenshots,
+   final branch review), then the owner checks the preview on a phone. Merge only after the owner's yes.
+2. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
-2. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
+3. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
    set the Google Business Profile website to `https://lanuevadelicia.com/es/` (spec 08). The `ftp` DNS record was
    deleted 2026-11-17 (it pointed to the old Hostinger host and could not carry FTP while proxied).
-3. Deferred nits: 80px logo: smallest srcset entry is 384w, enough up to DPR 4 (needs 320w); acceptable; mazamorra option price not in Menu JSON-LD (ruled out for now).
+4. Deferred nits: 80px logo: smallest srcset entry is 384w, enough up to DPR 4 (needs 320w); acceptable; mazamorra option price not in Menu JSON-LD (ruled out for now).
    No component render test for NavLinks/LanguageSwitch on `/` (helper `src/i18n/pathname.ts` is unit-tested; preview
    checked EN link and aria-current); any new `usePathname()` caller must use `localizedPathname`.
+
+## Backlog (from the redesign reviews)
+
+Found in the Task 5 and Task 6 reviews, not changed by the redesign; the owner decides.
+
+- Menu below `lg`: after tapping a chip, the first swipe of the chip row highlights the previous category. Suggested
+  fix: `stackBottom + 8` to `stackBottom + 36` at `src/components/menu/CategoryChips.tsx:77`, with an e2e test.
+- Specials: on a closed day that day's special is still marked "Hoy".
+- Catering on a phone: after sending a request, the confirmation is above the visible area.
+- Menu search only matches the page's language.
+- Specials LCP: apart from the flyer `sizes` already fixed, today's card is only known after hydration.
 
 ## Open questions (owner)
 
