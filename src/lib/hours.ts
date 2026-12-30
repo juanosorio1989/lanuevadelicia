@@ -1,4 +1,4 @@
-import type { ClosedDate, Hours, IsoWeekday } from '@/types/content';
+import type { ClosedDate, Hours, IsoWeekday, SpecialHours } from '@/types/content';
 
 const NY = 'America/New_York';
 const WEEKDAYS: Record<string, IsoWeekday> = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
@@ -50,6 +50,9 @@ function dayInfo(year: number, month: number, day: number, offset: number) {
   };
 }
 
+const isoDate = (d: { year: number; month: number; day: number }) =>
+  `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`;
+
 const isClosed = (closedDates: ClosedDate[], month: number, day: number) =>
   closedDates.some((c) => c.month === month && c.day === day);
 
@@ -58,12 +61,18 @@ export function getOpenStatus(
   hours: Hours,
   timeZone: string = NY,
   closedDates: ClosedDate[] = [],
+  specialHours: SpecialHours[] = [],
 ): OpenStatus {
   const { minutes } = nyNow(now, timeZone);
   const { year, month, day } = nyDate(now, timeZone);
   const info = (i: number) => dayInfo(year, month, day, i);
-  const t = info(0);
-  const today = isClosed(closedDates, t.month, t.day) ? undefined : ruleFor(hours, t.weekday);
+  /** The hours that apply on a day: a special entry wins, then closed dates, then the weekly rule. */
+  const ruleOn = (d: ReturnType<typeof dayInfo>) => {
+    const special = specialHours.find((s) => s.date === isoDate(d));
+    if (special) return special.hours ?? undefined;
+    return isClosed(closedDates, d.month, d.day) ? undefined : ruleFor(hours, d.weekday);
+  };
+  const today = ruleOn(info(0));
   if (today) {
     const open = toMin(today.open);
     const close = toMin(today.close);
@@ -76,11 +85,23 @@ export function getOpenStatus(
   }
   for (let i = 1; i <= 8; i++) {
     const d = info(i);
-    if (isClosed(closedDates, d.month, d.day)) continue;
-    const rule = ruleFor(hours, d.weekday);
+    const rule = ruleOn(d);
     if (rule) return { state: 'closed', opensAt: rule.open, opensDay: i === 1 ? 'tomorrow' : d.weekday };
   }
   throw new Error('No opening hours defined');
+}
+
+/** Today's ISO date in New York. */
+export function nyIsoDate(now: Date): string {
+  return isoDate(nyDate(now, NY));
+}
+
+/** Special-hours entries dated from today to today + `withinDays` (New York calendar), ascending. */
+export function upcomingSpecialHours(now: Date, specialHours: SpecialHours[], withinDays = 7): SpecialHours[] {
+  const { year, month, day } = nyDate(now, NY);
+  const from = nyIsoDate(now);
+  const to = isoDate(dayInfo(year, month, day, withinDays));
+  return specialHours.filter((s) => s.date >= from && s.date <= to).sort((a, b) => a.date.localeCompare(b.date));
 }
 
 /** The next `count` ISO dates (New York calendar, today included) that fall on a closed date, ascending. */
@@ -92,7 +113,7 @@ export function nextClosedDates(from: Date, closedDates: ClosedDate[], count: nu
   for (let i = 0; out.length < count && i < 366 * 5; i++) {
     const d = dayInfo(year, month, day, i);
     if (isClosed(closedDates, d.month, d.day)) {
-      out.push(`${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`);
+      out.push(isoDate(d));
     }
   }
   return out;

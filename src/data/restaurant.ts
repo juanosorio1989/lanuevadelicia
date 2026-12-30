@@ -25,6 +25,10 @@ export const restaurant: Restaurant = {
   happyHourCocktailPrice: 8,
   deliveryRange: { freeMiles: 1, maxMiles: 1.5 },
   closedDates: [{ month: 1, day: 1 }],
+  specialHours: [
+    { date: "2026-12-31", hours: { open: "09:00", close: "17:00" } },
+    { date: "2027-01-01", hours: null },
+  ],
   pricing: { salesTaxPer100k: 8875, cardSurchargePer100k: 4000, toGoFeeCents: 50 },
   cateringLeadDays: 4,
   instagram: {

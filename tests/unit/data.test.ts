@@ -33,6 +33,20 @@ describe("closed dates", () => {
   });
 });
 
+describe("special hours", () => {
+  it("lists the New Year 2026/2027 hours", () => {
+    expect(restaurant.specialHours).toEqual([
+      { date: "2026-12-31", hours: { open: "09:00", close: "17:00" } },
+      { date: "2027-01-01", hours: null },
+    ]);
+  });
+  it("rejects a bad date or time", () => {
+    const facts = (specialHours: unknown) => () => validateContent(undefined, { ...restaurant, specialHours });
+    expect(facts([{ date: "2026-12-32", hours: null }])).toThrow(/specialHours/);
+    expect(facts([{ date: "2026-12-31", hours: { open: "9:00", close: "17:00" } }])).toThrow(/specialHours/);
+  });
+});
+
 describe("schemas reject bad samples", () => {
   it("rejects zero and negative prices", () => {
     expect(schemas.menuItem.safeParse({ ...item, price: 0 }).success).toBe(false);

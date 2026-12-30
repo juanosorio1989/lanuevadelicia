@@ -81,7 +81,10 @@
     "breakfastUntil": "until {time}",
     "happyHour": "Happy hour",
     "happyHourValue": "cocktails {price}",
-    "happyHourWindow": "{days}: {from} – {to}"
+    "happyHourWindow": "{days}: {from} – {to}",
+    "specialTitle": "Special hours",
+    "specialOpen": "{date}: {open} – {close}",
+    "specialClosed": "{date}: closed"
   },
   "map": {
     "view": "View map",

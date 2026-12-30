@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { restaurant } from "@/data/restaurant";
-import { weekdayName } from "@/lib/format";
+import { fill, weekdayName } from "@/lib/format";
 import { formatTime, getOpenStatus } from "@/lib/hours";
 import type { Locale } from "@/types/content";
 
@@ -11,7 +11,10 @@ function subscribe(onChange: () => void) {
   return () => clearInterval(id);
 }
 // A string snapshot keeps getSnapshot referentially stable between ticks.
-const getSnapshot = () => JSON.stringify(getOpenStatus(new Date(), restaurant.hours, undefined, restaurant.closedDates));
+const getSnapshot = () =>
+  JSON.stringify(
+    getOpenStatus(new Date(), restaurant.hours, undefined, restaurant.closedDates, restaurant.specialHours),
+  );
 const getServerSnapshot = () => null;
 
 const dotColor = { open: "bg-status-open", "closing-soon": "bg-star", closed: "bg-muted-600" } as const;
@@ -24,10 +27,6 @@ export type StatusLabels = {
   closedTomorrow: string;
   closedDay: string;
 };
-
-/** Fills `{name}` placeholders; the status strings use no other ICU syntax. */
-const fill = (template: string, values: Record<string, string>) =>
-  template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 
 export function OpenStatusLive({
   locale,

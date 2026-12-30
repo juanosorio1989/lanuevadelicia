@@ -1,14 +1,15 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { menuItems } from "@/data/menu";
-import { nextClosedDates } from "@/lib/hours";
-import { restaurant } from "@/data/restaurant";
 import { buildMetadata, menuJsonLd, pageUrl, restaurantJsonLd } from "@/lib/seo";
 
 describe("seo", () => {
+  beforeEach(() => vi.useFakeTimers({ now: new Date("2026-12-30T12:00:00-05:00"), toFake: ["Date"] }));
+  afterEach(() => vi.useRealTimers());
+
   it("builds absolute urls with a trailing slash", () => {
     expect(pageUrl("es", "")).toBe("https://lanuevadelicia.com/es/");
     expect(pageUrl("en", "menu")).toBe("https://lanuevadelicia.com/en/menu/");
@@ -37,16 +38,26 @@ describe("seo", () => {
     expect(r.priceRange).toBe("$$");
     expect(r.servesCuisine).toBe("Colombian");
     expect(r.acceptsReservations).toBe(true);
-    const dates = nextClosedDates(new Date(), restaurant.closedDates, 2);
-    expect(r.specialOpeningHoursSpecification).toEqual(
-      dates.map((d) => ({ "@type": "OpeningHoursSpecification", opens: "00:00", closes: "00:00", validFrom: d, validThrough: d })),
-    );
-    expect(dates).toHaveLength(2);
+    const special = (date: string, opens: string, closes: string) => ({
+      "@type": "OpeningHoursSpecification", opens, closes, validFrom: date, validThrough: date,
+    });
+    // January 1, 2027 is both a closed date and a special entry: it appears once.
+    expect(r.specialOpeningHoursSpecification).toEqual([
+      special("2026-12-31", "09:00", "17:00"),
+      special("2027-01-01", "00:00", "00:00"),
+      special("2028-01-01", "00:00", "00:00"),
+    ]);
     expect(r.hasMenu).toBe("https://lanuevadelicia.com/es/menu/");
     expect(r.openingHoursSpecification).toEqual([
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "21:00" },
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday", "Saturday", "Sunday"], opens: "09:00", closes: "22:00" },
     ]);
+  });
+
+  it("drops past special hours from the JSON-LD", () => {
+    vi.setSystemTime(new Date("2027-01-02T12:00:00-05:00"));
+    const dates = (restaurantJsonLd("en").specialOpeningHoursSpecification as { validFrom: string }[]).map((d) => d.validFrom);
+    expect(dates).toEqual(["2028-01-01", "2029-01-01"]);
   });
 
   it("builds Menu JSON-LD with USD offers and no rating", () => {
