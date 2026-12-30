@@ -20,7 +20,8 @@ Existing names keep their role and get a new value, so components do not need re
 | `night-950` | `#122B2B` | Footer |
 | `status-open` | `#6FCF7F` | Open dot on dark backgrounds |
 
-Contrast rules, measured: no `terra-700` text on mango (3.47) and mango on blue only at 24px or larger (4.15). All other
+Contrast rules, measured: no `terra-700` text on mango (3.47) and mango on blue (4.15) or leaf (3.76) only at 24px or
+larger. All other
 pairs in use are at least 4.5:1: terra on cream 5.54, on sand 4.71; blue on cream 6.64; leaf on cream 6.01; green on
 mango 6.34; charcoal on mango 9.20; mango on green 6.34. Hero greeting: `green-900`.
 

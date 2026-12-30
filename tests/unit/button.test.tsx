@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { quoteStepButtonClass } from "@/components/quote/quote-control-classes";
 import { Button, type ButtonVariant } from "@/components/ui/Button";
 
 function classes(variant: ButtonVariant, className?: string): string[] {
@@ -22,6 +23,29 @@ describe("Button focus ring", () => {
       /^focus-visible:outline-(?!2$|offset-|solid$)/.test(c),
     );
     expect(rings).toEqual(["focus-visible:outline-cream-50"]);
+  });
+
+  it.each(all)("%s keeps its ring color when className only changes offset, width or style", (variant) => {
+    const own = classes(variant).filter((c) => /^focus-visible:outline-(?!2$|offset-|solid$)/.test(c));
+    expect(own).toHaveLength(1);
+    for (const extra of ["focus-visible:outline-offset-4", "focus-visible:outline-4", "focus-visible:outline-solid"]) {
+      expect(classes(variant, extra)).toContain(own[0]);
+    }
+  });
+});
+
+describe("Quote stepper buttons", () => {
+  it("draw a cream ring inside the green stepper", () => {
+    const cls = quoteStepButtonClass.split(/\s+/);
+    expect(cls).toEqual(
+      expect.arrayContaining([
+        "focus-visible:outline-2",
+        "focus-visible:-outline-offset-4",
+        "focus-visible:outline-solid",
+        "focus-visible:outline-cream-50",
+      ]),
+    );
+    expect(cls).not.toContain("focus-visible:outline-offset-2");
   });
 });
 

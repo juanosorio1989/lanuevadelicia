@@ -15,6 +15,9 @@ Files: `src/components/home/*`, `src/components/shared/{DishCard,HoursTable,Phon
 - Favorites, Today, Story, Reviews, Visit: pages.md and the mockup. Keep the whole-card link, the dialog, the scroll list
   with its label and focus, and the stars' accessible name in Reviews (the big number replaces the visible stars;
   `role="img"` with the label moves to it).
+- `DishCard` name: display 800 at 1.25rem (below the fold, so the font swap does not shift the first screen; check CLS).
+  Buttons on the blue band get the `cream-50` ring. Replace the pills and radii left in `MapEmbedLive` and `HoursTable` (the
+  happy hour price tag stays a pill).
 - Reveal on scroll: one utility `rise-in` in `globals.css` as design-system.md says.
 - Tests: greeting in both languages; at 390 and 1366px the photo is visible, there is no horizontal scroll at 320px, and
   with reduced motion the shutters do not cover the photo's center (`elementFromPoint`).
@@ -25,6 +28,7 @@ Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/component
 
 - `PageHeader` holds the H1, price note and PDF link. `MenuCategorySection` gets `colorIndex`; heading, rule and card edge
   use `--c` and `--t`. Rows stay plain. Sticky offsets untouched; the toolbar tests must pass as they are.
+- Replace the pills left in `QuotePanel`, `QuoteAddHost`, `CategoryChips`, `MenuToolbar` and the `DishDialog` close button.
 - Dialogs and panel: tokens and shapes only.
 - `scripts/import-photos.ts` hard-codes the old green for the generated icons: update it to `#17452F` and regenerate only the
   icons (favicon, `icon.png`, `apple-icon.png`); photos must not change.
@@ -36,6 +40,8 @@ Files: `src/app/[locale]/{specials,our-story,visit,catering,privacy}/page.tsx`, 
 
 - As pages.md. Today's special card: mango background, all its text green or charcoal (no terra). Form fields: white,
   `rounded-control`, error text still 4.5:1. The 404 has no layout: it renders `PageHeader` without the site header.
+
+- Replace the pills left in `not-found.tsx` and the `CateringForm` submit button, and the old uppercase 404 label.
 
 ## Task 7: release gate (main session)
 

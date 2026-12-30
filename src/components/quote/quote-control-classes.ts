@@ -9,4 +9,4 @@ export const quoteAddClass = `inline-flex min-h-11 w-[8.25rem] items-center just
 export const quoteStepperClass =
   "inline-flex min-h-11 w-[8.25rem] items-center justify-between rounded-control bg-green-900 text-sm font-bold text-cream-50 ring-2 ring-white";
 
-export const quoteStepButtonClass = `inline-flex min-h-11 min-w-11 items-center justify-center rounded-control ${quoteFocusClass} focus-visible:outline-cream-50`;
+export const quoteStepButtonClass = `inline-flex min-h-11 min-w-11 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-solid focus-visible:outline-cream-50`;

@@ -21,6 +21,9 @@ const rings: Record<ButtonVariant, string> = {
   light: "focus-visible:outline-green-900",
 };
 
+// A focus outline color class, not an offset, width or style one.
+const ringColor = /focus-visible:outline-(?!offset-|\d|solid|dashed|dotted|double|none|hidden)/;
+
 type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className"> & {
   variant?: ButtonVariant;
   href: string;
@@ -32,7 +35,7 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className">
 // Button is server-safe: onClick (e.g. track()) requires rendering it from a client component (Task 7 adds TrackedLink).
 export function Button({ variant = "primary", href, external, className = "", children, ...rest }: Props) {
   // A ring color in className (cream-50 on dark backgrounds) replaces the variant's: with both, stylesheet order decides.
-  const ring = className.includes("focus-visible:outline-") ? "" : rings[variant];
+  const ring = ringColor.test(className) ? "" : rings[variant];
   return (
     <a
       href={href}

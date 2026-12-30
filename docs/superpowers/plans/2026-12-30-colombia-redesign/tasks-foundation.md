@@ -48,4 +48,6 @@ Files: `src/components/layout/*`, `src/app/[locale]/layout.tsx`, `src/components
   Text never overlaps the darker ridges (`green-900` on them is 3.25). Not used by pages until Tasks 5 and 6.
 - Footer: `bg-night-950`; above the columns a block `aspect-[1600/330]`, `min-h-[190px]`, with `town-night.svg` centered
   at the bottom over the page background. Labels in mango. `SpecialHoursLive` dark tone still readable.
+- Keep `focus-visible:outline-cream-50` on the `accent` header button (charcoal on green is 1.45:1). Replace the pills left in
+  `NavLinks`, `MobileNav` and `SkipLink` with `rounded-control`.
 - Mobile nav: green with a chambrana strip under the close row; mobile bar: same layout, new tokens.
