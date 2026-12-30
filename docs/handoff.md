@@ -64,10 +64,9 @@ Updated 2026-12-30.
 - 2026-12-30, branch `colombia-redesign` (spec `docs/superpowers/specs/2026-12-30-colombia-redesign-design/`, plan
   `docs/superpowers/plans/2026-12-30-colombia-redesign/`): built and reviewed on the branch; the final gate passed
   and the final branch review approved it on 2026-12-30. Owner approved; merged into `main` 2026-12-30.
-  **Not merged:** waits for the owner's yes.
 - 2026-12-30, branch `closed-day-special`: on a closed day (January 1) the home shows the neutral specials teaser and
-  `/specials/` marks no card and does not scroll; open tabs follow New York midnight. **Not merged yet:** must be in
-  production before January 1.
+  `/specials/` marks no card and does not scroll; open tabs follow New York midnight. Reviewed and merged into
+  `main` 2026-12-30.
 
 ## Deployed
 
@@ -93,13 +92,12 @@ Updated 2026-12-30.
 
 ## Next
 
-1. Merge and push `closed-day-special` after review, before January 1.
-2. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
+1. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
-3. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
+2. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
    set the Google Business Profile website to `https://lanuevadelicia.com/es/` (spec 08). The `ftp` DNS record was
    deleted 2026-11-17 (it pointed to the old Hostinger host and could not carry FTP while proxied).
-4. Deferred nits: 80px logo: smallest srcset entry is 384w, enough up to DPR 4 (needs 320w); acceptable; mazamorra option price not in Menu JSON-LD (ruled out for now).
+3. Deferred nits: 80px logo: smallest srcset entry is 384w, enough up to DPR 4 (needs 320w); acceptable; mazamorra option price not in Menu JSON-LD (ruled out for now).
    No component render test for NavLinks/LanguageSwitch on `/` (helper `src/i18n/pathname.ts` is unit-tested; preview
    checked EN link and aria-current); any new `usePathname()` caller must use `localizedPathname`.
 
