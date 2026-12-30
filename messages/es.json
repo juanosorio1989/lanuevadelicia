@@ -32,6 +32,7 @@
   },
   "home": {
     "hero": {
+      "greeting": "Sigue, estás en tu casa.",
       "title": "El sabor de Colombia, cerca de ti.",
       "lead": "Comida casera, fresca y en su punto, con más de 30 años en Jackson Heights. Ven a sentirte como en casa.",
       "rating": "★ {value} en Google ({count} reseñas)"

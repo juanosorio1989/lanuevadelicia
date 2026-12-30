@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { Chambrana } from "./Chambrana";
 import { NAV_ITEMS, type NavLabels } from "./nav-items";
 
 /** Menu button + full-screen native <dialog>. Escape closes it and the browser returns focus to the button. */
@@ -18,7 +19,7 @@ export function MobileNav({ locale, labels: t }: { locale: string; labels: NavLa
         data-testid="menu-button"
         aria-label={t.openMenu}
         onClick={() => dialog.current?.showModal()}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:hidden"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 lg:hidden"
       >
         <Menu aria-hidden="true" size={26} />
       </button>
@@ -33,12 +34,13 @@ export function MobileNav({ locale, labels: t }: { locale: string; labels: NavLa
             type="button"
             aria-label={t.closeMenu}
             onClick={() => dialog.current?.close()}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
           >
             <X aria-hidden="true" size={28} />
           </button>
         </div>
-        <nav aria-label={t.main} className="flex flex-col gap-1 px-6">
+        <Chambrana />
+        <nav aria-label={t.main} className="flex flex-col gap-1 px-6 pt-3">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.key}

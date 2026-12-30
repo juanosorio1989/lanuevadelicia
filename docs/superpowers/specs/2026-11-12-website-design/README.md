@@ -12,9 +12,10 @@ in Jackson Heights, Queens, NY. Its job is to bring people to the restaurant.
 |------|----------------|
 | [01-intent.md](01-intent.md) | Why, audience, goals, non-goals, anti-goals |
 | [02-business-facts.md](02-business-facts.md) | Verified facts (NAP, hours, links, rating) and where each came from |
-| [03-site-and-pages.md](03-site-and-pages.md) | Sitemap, routes, every page section by section, mobile rules |
+| [03-site-and-pages.md](03-site-and-pages.md) | Sitemap, routes, global elements, home |
+| [03b-inner-pages.md](03b-inner-pages.md) | Menu, specials, story, gallery, visit, catering, privacy, map, open-now |
 | [04-menu.md](04-menu.md) | Menu structure, categories, data rules, translation rules |
-| [05-design-system.md](05-design-system.md) | Visual direction, tokens, type, components, imagery |
+| [05-design-system.md](05-design-system.md) | Layout, components, accessibility, voice; points to the current design system |
 | [06-photos.md](06-photos.md) | Photo inventory, what is used, what is excluded, processing |
 | [07-technical.md](07-technical.md) | Stack, static export, i18n, data files, hosting |
 | [08-seo-analytics.md](08-seo-analytics.md) | Local SEO, structured data, GA4 events |
@@ -27,5 +28,6 @@ in Jackson Heights, Queens, NY. Its job is to bring people to the restaurant.
   printed menus. **The PDFs in `assets-inbox/Menus/` are the source of truth**; the text has layout glitches.
 - Approved mockups (not committed, `.superpowers/` is gitignored):
   `.superpowers/brainstorm/25925-1794460062/content/inicio-v1.html` (homepage) and `menu-v1.html` (menu).
-  [03-site-and-pages.md](03-site-and-pages.md) describes them fully, so they are not required to build.
+  [03-site-and-pages.md](03-site-and-pages.md) and [03b-inner-pages.md](03b-inner-pages.md) describe the pages, so they are not required to build. Their visual
+  design was replaced by the [Colombia redesign](../2026-12-30-colombia-redesign-design/README.md).
 - Raw assets: `assets-inbox/` (local only, ~300 MB, not committed).

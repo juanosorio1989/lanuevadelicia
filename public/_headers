@@ -7,6 +7,9 @@
 /nextImageExportOptimizer/*
   Cache-Control: public, max-age=86400
 
+/art/*
+  Cache-Control: public, max-age=86400
+
 /la-nueva-delicia-menu.pdf
   Cache-Control: public, max-age=86400
 

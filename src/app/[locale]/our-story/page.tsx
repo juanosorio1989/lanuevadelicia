@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Leaf, MapPin } from "lucide-react";
+import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { TrackedLink } from "@/components/layout/TrackedLink";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Img } from "@/components/ui/Img";
 import { directionsUrl } from "@/lib/links";
+import { sectionColor } from "@/lib/palette";
 import { getPhoto } from "@/lib/photo";
 import type { Locale } from "@/types/content";
 
@@ -29,42 +31,50 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pt-6 pb-10 md:grid-cols-2 md:gap-10 md:px-8 md:pt-10">
+      <PageHeader eyebrow={t("title")} title={s("title")} art="town" />
+
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-[clamp(3rem,6vw,5.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,6vw,5.5rem)] md:px-8">
         <div>
-          <Eyebrow>{t("title")}</Eyebrow>
-          <h1 className="mt-1 text-[1.75rem] md:text-4xl">{s("title")}</h1>
-          <p className="mt-3 text-lg">{s("body")}</p>
-          <p className="mt-4 flex items-center gap-2 text-sm text-green-900">
-            <Leaf aria-hidden="true" size={18} />
+          <p className="text-[1.125rem]">{s("body")}</p>
+          <p className="mt-5 flex items-center gap-2 font-display text-[1.3rem] font-semibold text-green-900">
+            <Leaf aria-hidden="true" size={20} />
             {s("roots")}
           </p>
         </div>
-        <Img photo={photo} locale={locale} sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full rounded-card" />
+        <Img photo={photo} locale={locale} sizes="(min-width: 768px) 42vw, 92vw" className="h-auto w-full border-10 border-white outline-7 outline-mango-400 outline-solid md:border-14" />
       </div>
 
-      <section aria-labelledby="expect-title" className="bg-sand-100">
-        <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
-          <h2 id="expect-title" className="text-[1.375rem] md:text-[1.875rem]">
+      <section aria-labelledby="expect-title" className="overflow-clip bg-sand-100">
+        <div className="mx-auto max-w-6xl px-4 py-[clamp(3rem,6vw,5.5rem)] md:px-8">
+          <h2 id="expect-title" className="text-section text-terra-700">
             {t("expectTitle")}
           </h2>
-          <ul className="mt-4 grid gap-4 md:grid-cols-3">
-            {expect.map((item) => (
-              <li key={item.title} className="rounded-card bg-cream-50 p-5">
-                <h3 className="text-lg">{item.title}</h3>
-                <p className="mt-1 text-muted-600">{item.body}</p>
-              </li>
-            ))}
+          {/* Three house fronts, like the home favorites. */}
+          <ul className="rise-in mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+            {expect.map((item, index) => {
+              const colors = sectionColor(index);
+              return (
+                <li key={item.title} style={{ "--c": colors.main, "--t": colors.trim } as CSSProperties} className="house-roof flex flex-col">
+                  <div className="flex-1 border-x border-sand-100 bg-white px-5 py-5">
+                    <h3 className="text-[1.375rem] text-(--c)">{item.title}</h3>
+                    <p className="mt-2 text-muted-600">{item.body}</p>
+                  </div>
+                  <div aria-hidden="true" className="h-10 border-t-[9px] border-(--t) bg-(--c)" />
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
 
       <section aria-labelledby="story-cta" className="bg-green-900 text-cream-50">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center md:px-8">
-          <h2 id="story-cta" className="text-[1.375rem] text-cream-50 md:text-[1.875rem]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-[clamp(3rem,6vw,5.5rem)] text-center md:px-8">
+          <h2 id="story-cta" className="text-section text-mango-400">
             {t("ctaTitle")}
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
-            <TrackedLink href={directionsUrl()} event="click_directions" params={{ location: "story" }} external variant="primary">
+            {/* The primary button's own ring is green, invisible on this band. */}
+            <TrackedLink href={directionsUrl()} event="click_directions" params={{ location: "story" }} external variant="primary" className="focus-visible:outline-cream-50">
               <MapPin aria-hidden="true" size={18} />
               {cta("directions")}
             </TrackedLink>

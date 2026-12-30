@@ -14,13 +14,14 @@ export async function VisitBlock({ locale }: { locale: Locale }) {
   const cta = await getTranslations({ locale, namespace: "cta" });
 
   return (
-    <section aria-labelledby="visit-title" className="mx-auto grid max-w-6xl gap-8 px-4 py-[22px] md:grid-cols-[1fr_1.3fr] md:px-8 md:py-11">
+    <section aria-labelledby="visit-title" className="mx-auto grid max-w-6xl gap-10 px-4 py-[clamp(3rem,6vw,5.5rem)] md:grid-cols-[1.1fr_1fr] md:gap-[clamp(2rem,5vw,4.5rem)] md:px-8">
+      {/* No rise-in here: these are controls to aim at, and they should not move. */}
       <div>
         <Eyebrow>{t("eyebrow")}</Eyebrow>
-        <h2 id="visit-title" className="mt-1 text-[1.375rem] md:text-[1.875rem]">
+        <h2 id="visit-title" className="mt-1 text-section text-blue-700">
           {restaurant.address.oneLine}
         </h2>
-        <HoursTable locale={locale} className="my-3" />
+        <HoursTable locale={locale} className="my-5" />
         <div className="flex flex-wrap gap-3">
           <TrackedLink href={directionsUrl()} event="click_directions" params={{ location: "visit" }} external variant="primary">
             <MapPin aria-hidden="true" size={18} />

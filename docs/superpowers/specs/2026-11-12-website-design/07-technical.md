@@ -3,7 +3,8 @@
 ## Stack (from the brief, adapted for static hosting)
 
 Next.js (App Router, latest stable), React, TypeScript (strict), Tailwind CSS, shadcn/ui (only where it helps),
-Lucide icons, next-intl, Zod. No database, no backend API. React Hook Form is not needed in the MVP (no forms).
+Lucide icons, next-intl, Zod. No database. One form (catering, without React Hook Form) posting to one Cloudflare Pages
+Function (see "Hosting and deploy"); there is no other backend.
 
 ## Static export (owner decision: Cloudflare Pages now, AWS later)
 
@@ -14,7 +15,7 @@ Lucide icons, next-intl, Zod. No database, no backend API. React Hook Form is no
 - **Images:** `next/image` default optimization is not available in export. Use `next-image-export-optimizer`
   (generates WebP variants at build) through a single `<Img>` wrapper component, so the optimizer can be swapped
   later. Claude's call; an equivalent sharp-based prebuild script is acceptable if the library blocks the build.
-  Priority-load only the hero image.
+  The only image with `priority` is the home hero photo (drawings are preloaded, see below).
 - **i18n with next-intl in export mode:** `app/[locale]/…` with `generateStaticParams` for `es` and `en`, and
   `setRequestLocale` in every layout and page. Messages live in `messages/es.json` and `messages/en.json` (UI strings
   only). Content with two languages (menu, facts, specials) keeps `es` and `en` fields side by side in the TypeScript
@@ -34,14 +35,28 @@ Lucide icons, next-intl, Zod. No database, no backend API. React Hook Form is no
 - **Headers (`public/_headers`):**
   - `/_next/static/*` → `Cache-Control: public, max-age=31536000, immutable` (content-hashed).
   - Images (`/images/*` and the optimizer output folder `/nextImageExportOptimizer/*`) →
-    `public, max-age=86400`, because file names carry no hash and a replaced photo must show up within a day.
+    `public, max-age=86400`, because file names carry no hash and a replaced photo must show up within a day. The same
+    for `/art/*` (and the menu PDF).
   - Security: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a CSP that
     is necessarily permissive for scripts. A static export inlines the RSC payload scripts and nonces need a server,
-    so: `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com`;
+    so: `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com`;
     `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`;
     `img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com`;
-    `frame-src https://www.google.com https://maps.google.com`; `style-src 'self' 'unsafe-inline'`;
+    `frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com` (Turnstile); `style-src 'self' 'unsafe-inline'`;
     `font-src 'self'`; `default-src 'self'`. Verify there are no CSP console errors on the preview.
+
+## Fonts and drawings (Colombia redesign)
+
+- **Fonts** (`src/lib/fonts.ts`, `next/font/google`, self-hosted at build, latin only, `display: swap`): Bricolage
+  Grotesque 600 and 800 for display, `preload: false` (a preload competed with the hero image); DM Sans 400, 500 and 700
+  for body text, preloaded.
+- **Drawings:** six static SVG files in `public/art/`, written by `scripts/build-art.mjs` (`npm run art`) and committed;
+  never edit them by hand (`tests/unit/art.test.ts` compares them with the script). Used as CSS backgrounds, decorative.
+  `check:out` requires them in `out/art/`.
+- **Preloads** (`react-dom` `preload`, high priority), because CSS backgrounds are discovered late and the drawing is
+  often the largest paint: `town.svg` on home and Our story; `hills.svg` on menu, specials, visit, catering and privacy
+  (`PageHeader`). The 404 preloads nothing: the root not-found is part of every page's tree, so its preload would reach
+  all of them.
 
 ## Project structure
 
@@ -52,11 +67,11 @@ src/
   components/{layout,home,menu,specials,gallery,visit,ui}/
   data/{restaurant.ts, menu.ts, specials.ts, photos.ts}
   i18n/{routing.ts, request.ts}
-  lib/{hours.ts, links.ts, seo.ts, analytics.ts}
+  lib/{hours.ts, links.ts, seo.ts, analytics.ts, fonts.ts, palette.ts}
   types/{restaurant.ts, menu.ts}
 messages/{es.json, en.json}
-public/{images/…, _redirects, _headers, favicon…}
-scripts/import-photos.ts
+public/{images/…, art/, _redirects, _headers, favicon…}
+scripts/{import-photos.ts, build-art.mjs}
 ```
 
 ## Data models (shape; the builder finalizes them)

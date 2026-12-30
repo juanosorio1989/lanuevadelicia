@@ -1,11 +1,11 @@
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 
-export const playfair = Playfair_Display({
+export const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["600", "800"],
   display: "swap",
   preload: false,
-  variable: "--font-playfair",
+  variable: "--font-bricolage",
 });
 
 export const dmSans = DM_Sans({
@@ -15,4 +15,4 @@ export const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
-export const fontVariables = `${playfair.variable} ${dmSans.variable}`;
+export const fontVariables = `${bricolage.variable} ${dmSans.variable}`;

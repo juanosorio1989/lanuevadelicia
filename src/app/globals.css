@@ -1,22 +1,36 @@
 @import "tailwindcss";
 
-/* Design tokens: spec 05. Light theme only. */
+/* Design tokens: docs/superpowers/specs/2026-12-30-colombia-redesign-design/design-system.md. Light theme only. */
 @theme {
-  --color-green-900: #253D30;
-  --color-cream-50: #F4EBDD;
-  --color-sand-100: #E8DCC8;
-  --color-terra-500: #C85E36; /* decorative only; small text and buttons use terra-700 */
-  --color-terra-700: #A2471F;
-  --color-charcoal-900: #252722;
-  --color-muted-600: #555555;
-  --color-star: #E9B44C;
-  --color-status-open: #6fcf7f; /* open-now dot on the dark green header/hero */
+  --color-green-900: #17452F;
+  --color-cream-50: #FFF6E4;
+  --color-sand-100: #F6E3BA;
+  --color-terra-500: #D8432A; /* decorative only; small text and buttons use terra-700 */
+  --color-terra-700: #B5371B;
+  --color-charcoal-900: #2A2118;
+  --color-muted-600: #5A5048;
+  --color-star: #FFB928;
+  --color-mango-400: #FFB928; /* no terra-700 text on it; on blue-700 and leaf-700 only at 24px or larger */
+  --color-blue-700: #17599C;
+  --color-leaf-700: #276B3B;
+  --color-brown-800: #6B3A1C;
+  --color-night-950: #122B2B;
+  --color-status-open: #6FCF7F; /* open-now dot on dark backgrounds */
+  --color-sky-top: #A9DCEE; /* sky gradient of the page header */
+  --color-sky-bottom: #FFF0BD;
 
-  --font-display: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
-  --radius-card: 12px;
-  --radius-band: 14px;
+  --text-hero: clamp(2.6rem, 5.7vw, 5.1rem);
+  --text-hero--line-height: 1.02;
+  --text-page: clamp(2.1rem, 4.6vw, 3.6rem);
+  --text-page--line-height: 1.05;
+  --text-section: clamp(1.75rem, 3.9vw, 3.1rem);
+  --text-section--line-height: 1.05;
+
+  --radius-control: 12px;
+  --radius-card: 0px;
 }
 
 html {
@@ -36,6 +50,114 @@ body {
   h1, h2, h3 {
     font-family: var(--font-display);
     color: var(--color-green-900);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+}
+
+/* The map card before loading (MapEmbedLive): sky with the hills along the bottom. Here rather than in the client
+   component to save script bytes. The drawing is 1600x240: at least 640px wide (96px tall) and never narrower than the
+   card, so it is not cut off. At 96px its ridges reach 62px up and the padding keeps the text on the sky. */
+.map-card {
+  display: flex;
+  height: 18rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem 4rem;
+  text-align: center;
+  color: var(--color-green-900);
+  background:
+    url(/art/hills.svg) center bottom / max(100%, 640px) auto no-repeat,
+    linear-gradient(var(--color-sky-top), var(--color-sky-bottom));
+}
+
+@media (min-width: 48rem) {
+  .map-card {
+    height: 100%;
+    min-height: 18rem;
+  }
+}
+
+/* House front (home favorites, story cards): a tiled roof that sits over the card's top edge. */
+@utility house-roof {
+  position: relative;
+  padding-top: 26px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -6px;
+    left: -6px;
+    height: 26px;
+    border-radius: 5px 5px 0 0;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-terra-700) 65%, var(--color-brown-800)) 0 15px, var(--color-brown-800) 15px 20px);
+  }
+}
+
+/* Home hero window (HeroWindow). The resting transform is the open shutter, so without animation support, or with
+   reduced motion, they are simply open; the animation only plays from closed (`none`) to that. */
+.shutter {
+  position: absolute;
+  top: -16px;
+  bottom: -16px;
+  width: calc(50% + 16px);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  background: var(--color-blue-700);
+  border: 9px solid color-mix(in srgb, var(--color-blue-700) 70%, black);
+}
+
+.shutter i {
+  border: 5px solid var(--color-terra-500);
+  background: linear-gradient(var(--color-blue-700), var(--color-blue-700)) center / 62% 74% no-repeat,
+    color-mix(in srgb, var(--color-blue-700) 80%, black);
+}
+
+.shutter-l {
+  left: -16px;
+  transform-origin: left;
+  transform: scaleX(-0.4) skewY(9deg);
+}
+
+.shutter-r {
+  right: -16px;
+  transform-origin: right;
+  transform: scaleX(-0.4) skewY(-9deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shutter {
+    animation: shutter-open 1.7s 0.45s cubic-bezier(0.3, 0.9, 0.3, 1) both;
+  }
+}
+
+@keyframes shutter-open {
+  from {
+    transform: none;
+  }
+}
+
+/* Blocks rise a little as they scroll into view. Position only: text never fades. A transformed or `overflow: hidden`
+   ancestor changes what view() follows, so use it under `overflow: clip` sections and not inside sideways scrollers. */
+@utility rise-in {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 10rem;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    translate: 0 28px;
   }
 }
 

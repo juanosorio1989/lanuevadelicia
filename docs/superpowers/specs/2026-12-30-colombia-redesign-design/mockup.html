@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestra: La Nueva Delicia</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#17452f;--night:#122b2b;--cream:#fff6e4;--mango:#ffb928;--coral:#c93f1e;--pink:#b8246a;--blue:#17599c;--leaf:#2f7d46;--ink:#2a2118;
+--display:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--cream);scroll-behavior:smooth}
+body{font:400 1rem/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.wrap{width:min(1200px,100% - 2rem);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.4rem;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:1rem;font-family:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.coral{background:var(--coral);color:#fff}.dark{background:var(--green);color:#fff}.light{background:#fff;color:var(--green)}.mango{background:var(--mango);color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff}
+header .wrap{display:flex;align-items:center;gap:1.6rem;min-height:76px}
+header img{width:62px}
+nav{display:flex;gap:1.4rem;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;padding:.6rem 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--mango)}
+.right{margin-left:auto;display:flex;gap:1.2rem;align-items:center;font-weight:700;font-size:.95rem;white-space:nowrap}
+.right a{text-decoration:none}
+.zocalo{height:30px;background-size:96px 30px;background-repeat:repeat-x}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#a9dcee,#dff1ea 34%,#fff0bd 66%);padding:clamp(1.8rem,3.4vw,3.4rem) 0 clamp(15rem,24vw,29rem)}
+.land{position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:100%}
+.land svg{position:absolute;bottom:0;left:50%;translate:-50% 0;width:max(100%,1000px);max-width:none;height:auto}
+.sun{animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(190px)}}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:1.5rem;align-items:center}
+.hi{font-family:var(--display);font-weight:600;font-size:1.2rem;color:#a8321a}
+h1{font-size:clamp(2.7rem,5.7vw,5.1rem);color:#123d2a;margin:.5rem 0 1.1rem}
+.hero p.lead{font-size:1.14rem;max-width:31rem;color:#1d2f25}
+.ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 1.1rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-weight:700;font-size:.95rem;color:#1d2f25}
+
+/* the window */
+.window{position:relative;margin-inline:clamp(3.6rem,8vw,7rem);padding-bottom:48px}
+.frame{position:relative;border:16px solid #fff;outline:7px solid var(--blue);aspect-ratio:1/1;background:#3a1a10}
+.frame>img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.sh{position:absolute;top:-16px;bottom:-16px;width:calc(50% + 16px);background:var(--blue);border:9px solid #0f4279;display:grid;grid-template-rows:1fr 1fr;gap:12px;padding:12px;}
+.sh i{border:5px solid #d8432a;background:linear-gradient(#1d68b3,#1d68b3) center/62% 74% no-repeat,#114a86}
+.sh.l{left:-16px;transform-origin:left;transform:scaleX(-.4) skewY(9deg);animation:openl 1.7s .45s cubic-bezier(.3,.9,.3,1) both}
+.sh.r{right:-16px;transform-origin:right;transform:scaleX(-.4) skewY(-9deg);animation:openr 1.7s .45s cubic-bezier(.3,.9,.3,1) both}
+@keyframes openl{from{transform:none}}@keyframes openr{from{transform:none}}
+.box{position:absolute;left:-4%;right:-4%;bottom:0;z-index:3}
+
+/* favorites */
+.fav{padding:clamp(3rem,6vw,5.5rem) 0}
+.fav .top{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.fav h2{color:var(--coral);max-width:14ch}
+.street{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch}
+.house{--c:var(--blue);--t:#ffb928;background:#fff;color:var(--ink);padding:0 1.15rem 0;border-inline:1px solid #ecdcbb;display:flex;flex-direction:column;position:relative;margin-top:26px}
+.house::before{content:"";position:absolute;left:-6px;right:-6px;top:-26px;height:26px;background:repeating-linear-gradient(90deg,#a4462a 0 15px,#7f3019 15px 20px);border-radius:5px 5px 0 0}
+.house .pic{margin-top:1.3rem;border:9px solid var(--c);outline:3px solid var(--t);overflow:hidden;aspect-ratio:1/1}
+.house img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.house:hover img{transform:scale(1.07)}
+.house h3{color:var(--c);font-size:1.4rem;margin:1.1rem 0 .4rem}
+.house p{font-size:.97rem;margin-bottom:auto}
+.house .buy{margin:1.2rem -1.15rem 0;padding:1rem 1.15rem;background:var(--c);color:#fff;border-top:9px solid var(--t);display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.price{font:800 1.6rem var(--display)}
+.h2{--c:#b5371b;--t:#2f7d46}.h3{--c:#276b3b;--t:#ffb928}.h4{--c:#6b3a1c;--t:#d8432a}
+
+/* special */
+.special{background:var(--mango);overflow:hidden}
+.special .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,6vw,5rem);align-items:center;padding:clamp(2.5rem,5vw,4.5rem) 0}
+.special img{border:12px solid #fff;rotate:-3deg;width:min(100%,370px);justify-self:center;box-shadow:0 18px 30px #7a430055}
+.special h2{color:#123d2a;font-size:clamp(2.2rem,5.6vw,4.6rem);margin:.6rem 0}
+.special .day{font:600 1.3rem var(--display);color:#6d2410}
+.special .cost{font:800 3rem var(--display);color:#8e240c;margin-bottom:1rem}
+
+/* story */
+.story{background:var(--green);color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.story .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,5.5rem);align-items:center;padding:clamp(3.5rem,7vw,6.5rem) 0}
+.story h2{color:var(--mango)}
+.story p{font-size:1.12rem;margin:1.3rem 0;max-width:36rem}
+.story .roots{font:600 1.3rem var(--display)}
+.story img{border:14px solid #fff;outline:7px solid var(--mango);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.coffee{position:absolute;z-index:-1;left:-40px;bottom:-60px;width:560px;opacity:.22}
+
+.reviews{background:var(--blue);color:#fff;padding:clamp(2.2rem,4vw,3.4rem) 0}
+.reviews .wrap{display:flex;align-items:center;gap:1.6rem 2.5rem;flex-wrap:wrap}
+.reviews b{font:800 clamp(4rem,9vw,7rem)/.85 var(--display);color:var(--mango)}
+.reviews p{font:600 1.5rem/1.2 var(--display)}
+.reviews .ctas{margin:0 0 0 auto}
+
+.visit{padding:clamp(3rem,6vw,5.5rem) 0 clamp(2rem,4vw,3rem)}
+.visit .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+.visit h2{color:var(--blue)}
+.visit table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1.08rem}
+.visit td{padding:.65rem 0;border-bottom:2px solid #ecd9b4}
+.visit td:last-child{text-align:right;font-weight:700}
+.happy{background:var(--coral);color:#fff;padding:1.8rem;display:flex;flex-direction:column;justify-content:center}
+.happy h3{font-size:clamp(2rem,4vw,3.1rem);color:#fff}
+.happy strong{color:#ffe08e;font:800 1.9rem var(--display);margin:.5rem 0 1rem}
+.order{margin-top:1.4rem}
+
+footer{background:var(--night);color:#fff}
+.night{background:var(--cream);height:clamp(190px,20.6vw,400px);position:relative;overflow:hidden}
+.night svg{position:absolute;bottom:-1px;left:50%;translate:-50% 0;width:max(100%,1100px);max-width:none}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;padding:2rem 0 3rem}
+footer strong{font:800 1.4rem var(--display);color:var(--mango)}
+.bar,.burger{display:none}.burger{font-size:1.7rem}
+
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+
+@media(max-width:1023px){nav,.right .tel,.right .btn{display:none}.burger{display:block}.street{grid-template-columns:1fr 1fr;row-gap:2.2rem}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:30;background:#fff;box-shadow:0 -4px 18px #0002}
+.bar a{padding:1rem .2rem;text-align:center;font-weight:700;font-size:.84rem;text-decoration:none;color:var(--green)}.bar .on{background:var(--coral);color:#fff}
+footer .wrap{padding-bottom:6rem}}
+@media(max-width:760px){.hero .wrap,.special .wrap,.story .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+.hero{padding-top:1.5rem}.window{margin:0 3.6rem}.frame{aspect-ratio:1/.92;border-width:11px}.hero .ctas{display:none}.hero .facts{margin-top:1rem}
+.street{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1rem;padding-inline:1rem}.house{flex:0 0 78%;scroll-snap-align:center}
+.special img{width:84%}.reviews .ctas{margin:0}.story img{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header>
+  <div class="wrap"><img src="img/logo.webp" alt="La Nueva Delicia">
+    <nav aria-label="Principal"><a href="#" aria-current="page">Inicio</a><a href="#fav">Menú</a><a href="#especial">Especiales</a><a href="#">Catering</a><a href="#historia">Nuestra historia</a><a href="#visita">Visítanos</a></nav>
+    <div class="right"><span>ES | EN</span><a class="tel" href="tel:+17186723456">(718) 672-3456</a><a class="tel" href="#">Cotización</a><a class="btn mango" href="#visita">Cómo llegar</a><span class="burger">☰</span></div></div>
+  <div class="zocalo" data-z="30"></div>
+</header>
+<main>
+<section class="hero">
+  <div class="land" aria-hidden="true"><svg viewBox="0 0 1600 700" id="land"></svg></div>
+  <div class="wrap">
+    <div><p class="hi">Sigue, estás en tu casa.</p>
+      <h1>El sabor de Colombia, cerca de ti.</h1>
+      <p class="lead">Comida casera, fresca y en su punto, con más de 30 años en Jackson Heights. Ven a sentirte como en casa.</p>
+      <div class="ctas"><a class="btn coral" href="#visita">Cómo llegar</a><a class="btn light" href="#fav">Ver menú</a></div>
+      <div class="facts"><span>Abre a las 9:00 a.m.</span><span>★ 4.4 en Google (450+ reseñas)</span></div></div>
+    <div class="window"><div class="frame"><img src="img/bandeja-paisa.webp" alt="Bandeja Paisa en La Nueva Delicia"><div class="sh l"><i></i><i></i></div><div class="sh r"><i></i><i></i></div></div>
+      <svg class="box" viewBox="0 0 600 110" id="box" aria-hidden="true"></svg></div>
+  </div>
+</section>
+<section class="fav" id="fav"><div class="wrap">
+  <div class="top"><h2>Platos que nos piden una y otra vez</h2><a class="btn dark" href="#">Ver el menú completo</a></div>
+  <div class="street">
+    <article class="house reveal"><div class="pic"><img src="img/bandeja-paisa.webp" alt="Bandeja Paisa"></div><h3>Bandeja Paisa</h3><p>Carne asada o molida, chorizo, chicharrón, huevo, arroz, fríjoles, aguacate, maduro y arepa.</p><div class="buy"><span class="price">$23</span><button class="btn light">+ Agregar</button></div></article>
+    <article class="house h2 reveal" style="--i:1"><div class="pic"><img src="img/calentado-con-chuleta-y-huevos-al-gusto.webp" alt="Calentado con chuleta"></div><h3>Calentado con chuleta y huevos al gusto</h3><p>Desayuno hasta la 1:00 p.m.</p><div class="buy"><span class="price">$12.99</span><button class="btn light">+ Agregar</button></div></article>
+    <article class="house h3 reveal" style="--i:2"><div class="pic"><img src="img/arroz-a-la-marinera.webp" alt="Arroz a la marinera"></div><h3>Arroz a la marinera</h3><p>Arroz con mariscos, ensalada y tostones.</p><div class="buy"><span class="price">$28</span><button class="btn light">+ Agregar</button></div></article>
+    <article class="house h4 reveal" style="--i:3"><div class="pic"><img src="img/picada-doble.webp" alt="Picada doble"></div><h3>Picada doble</h3><p>Para compartir</p><div class="buy"><span class="price">$65</span><button class="btn light">+ Agregar</button></div></article>
+  </div></div></section>
+<section class="special" id="especial"><div class="wrap"><img class="reveal" src="img/miercoles.webp" alt="Especial del miércoles: sopa de lentejas con carne molida"><div class="reveal"><p class="day">Especial de hoy, miércoles</p><h2>Sopa de lentejas con carne molida</h2><p class="cost">$13</p><a class="btn dark" href="#">Ver los especiales de la semana</a></div></div></section>
+<section class="story" id="historia"><svg class="coffee" viewBox="0 0 560 420" id="coffee" aria-hidden="true"></svg><div class="wrap"><div class="reveal"><h2>Más de 30 años de sabor colombiano en Jackson Heights.</h2><p>La Nueva Delicia lleva más de tres décadas sirviendo comida colombiana en el corazón de Queens. Nuestras raíces están en Caldas, en el Eje Cafetero, y se sienten en cada plato: recetas caseras, ingredientes frescos y todo preparado en su punto. Nuestro equipo atiende con cariño, porque lo que más nos importa es que cada persona que entra se sienta como en casa.</p><p class="roots">Raíces en Caldas · Eje Cafetero</p></div><img class="reveal" src="img/fachada-noche.webp" alt="Fachada de La Nueva Delicia de noche"></div></section>
+<section class="reviews"><div class="wrap"><b>4.4</b><p>en Google<br>450+ reseñas</p><div class="ctas"><a class="btn mango" href="#">Leer reseñas en Google</a><a class="btn light" href="#">Dejar una reseña</a></div></div></section>
+<section class="visit" id="visita"><div class="wrap"><div><h2>93-16B 37th Ave, Jackson Heights, NY 11372</h2><table><tr><td>Lunes a jueves</td><td>9:00 a.m. – 9:00 p.m.</td></tr><tr><td>Viernes a domingo</td><td>9:00 a.m. – 10:00 p.m.</td></tr><tr><td>Desayunos</td><td>hasta la 1:00 p.m.</td></tr></table><div class="ctas"><a class="btn coral" href="#">Cómo llegar</a><a class="btn dark" href="tel:+17186723456">Llamar</a></div><p class="order">Pide por teléfono o por <a href="#">Uber Eats</a>, <a href="#">DoorDash</a> y <a href="#">Grubhub</a>.</p></div>
+<div class="happy reveal"><h3>Happy hour</h3><strong>cócteles a $8</strong><p>Lunes a viernes: 12:00 p.m. – 7:00 p.m.<br>Sábado y domingo: 5:00 p.m. – 8:00 p.m.</p></div></div></section>
+</main>
+<footer><div class="night" aria-hidden="true"><svg viewBox="0 0 1600 330" id="night"></svg></div><div class="wrap"><div><strong>La Nueva Delicia</strong><br>93-16B 37th Ave, Jackson Heights, NY 11372</div><div>(718) 672-3456<br>@lanuevadeliciarestaurante</div></div></footer>
+<div class="bar"><a href="#fav">Ver menú</a><a class="on" href="#visita">Cómo llegar</a><a href="tel:+17186723456">Llamar</a><a href="#">Cotización</a></div>
+<script>
+const $=i=>document.getElementById(i);
+// chambrana: the turned-wood balcony rail of the Eje Cafetero
+document.querySelectorAll('[data-z]').forEach(e=>{let b='';for(let i=0;i<8;i++){const x=i*12+6;b+=`<path d='M${x} 5V25' stroke='#17599c' stroke-width='3'/><ellipse cx='${x}' cy='15' rx='3.6' ry='5' fill='${i%4==1?'#d8432a':'#17599c'}'/>`}
+const s=`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='30'><rect width='96' height='30' fill='#fffaf0'/>${b}<rect width='96' height='6' fill='#ffb928'/><rect y='24' width='96' height='6' fill='#d8432a'/></svg>`;
+e.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(s)}")`});
+const P=[['#17599c','#ffb928'],['#b5371b','#2f7d46'],['#2a7343','#ffb928'],['#1b7f93','#e8772a'],['#6b3a1c','#d8432a'],['#d8432a','#17599c']];
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+function door(x,y,w,h,a,b,lit){if(lit)return R(x,y,w,h,lit);return R(x-4,y-4,w+8,h+4,b)+R(x,y,w,h,a)+R(x+4,y+6,w/2-7,h*.4,'#0002')+R(x+w/2+3,y+6,w/2-7,h*.4,'#0002')+R(x+4,y+h*.55,w/2-7,h*.38,'#0002')+R(x+w/2+3,y+h*.55,w/2-7,h*.38,'#0002')+R(x+w/2-1,y,2,h,'#0005')}
+function pot(x,y,i){const c=['#d8327a','#ffcf3d','#e8402c'][i%3];let o=`<path d="M${x-7} ${y}h14l-3 11h-8z" fill="#a4522f"/><ellipse cx="${x}" cy="${y-3}" rx="13" ry="8" fill="#2f7d46"/>`;for(const [a,b] of [[-9,-5],[-3,-9],[4,-8],[9,-3],[0,-3]])o+=`<circle cx="${x+a}" cy="${y+b}" r="3.6" fill="${c}"/>`;return o}
+// two-storey bahareque house: white walls, wide tiled eave, running balcony, painted plinth
+function house(x,w,h,y,n,lit){const [a,b]=P[n%6],t=y-h,mid=y-h*.47,wall=lit?'#0f2726':n%5==3?'#fff3cf':'#fffdf6',dk='#0a1b1b';let o=R(x,t,w,h,wall);
+const k=Math.round(w/62),g=w/k,on=i=>lit?((n*3+i*2)%5<3?'#ffc659':'#1b3a38'):null;
+for(let i=0;i<k;i++)o+=door(x+g*i+g/2-13,t+22,26,mid-t-22,a,b,on(i));
+if(!lit){o+=R(x,y-26,w,26,a)+R(x,y-31,w,5,b)}
+for(let i=0;i<k;i++){const c=x+g*i+g/2;if(i==n%k)o+=door(c-17,y-68,34,68,a,b,on(i+1));else{o+=door(c-14,y-70,28,34,a,b,on(i+1));if(!lit)o+=R(c-18,y-36,36,5,b)}}
+const rc=lit?dk:a,rb=lit?dk:b;o+=R(x-5,mid,w+10,7,rc)+R(x-5,mid-31,w+10,5,rb);
+for(let i=0;i<=w/8;i++){const c=x+i*8;o+=`<path d="M${c} ${mid-28}V${mid}" stroke="${rc}" stroke-width="2.6"/>`;if(!lit)o+=`<ellipse cx="${c}" cy="${mid-14}" rx="2.7" ry="5" fill="${rc}"/>`}
+for(let i=0;i<=k;i++)o+=R(x+i*(w-5)/k,t,5,mid-t,rc);
+if(!lit)for(let i=0;i<k;i++)o+=pot(x+g*i+g/2+(i%2?14:-14),mid-34,n+i);
+const f=lit?dk:'#b5593a';o+=`<path d="M${x-15} ${t+9}L${x+6} ${t-27}H${x+w-6}L${x+w+15} ${t+9}Z" fill="${f}"/>`;
+if(!lit){for(let i=1;i<w/11;i++){const q=i/(w/11);o+=`<path d="M${x+6+q*(w-12)} ${t-27}L${x-15+q*(w+30)} ${t+9}" stroke="#8c3f27" stroke-width="2.5"/>`}for(let c=x-12;c<x+w+14;c+=10)o+=`<circle cx="${c}" cy="${t+9}" r="5" fill="#c96a47"/>`;o+=R(x,t+13,w,5,'#0002')}
+return o}
+function town(y,lit){let o='',x=-30,n=0;const l=[];while(x<1640){const w=[196,252,188,314,186][n%5],h=[178,196,166,186,204][n%5];l.push([x,w,h,n]);x+=w+3;n++}l.forEach(([x,w,h,n])=>o+=house(x,w,h,y,n,lit));return o}
+// wax palm: very tall, thin ringed trunk, small crown
+function palm(x,y,h,s=1){let o=`<path d="M${x} ${y}V${y-h}" stroke="#efe9d6" stroke-width="${5*s}"/>`;for(let i=16;i<h;i+=15)o+=`<path d="M${x-2.5*s} ${y-i}h${5*s}" stroke="#a9a48e" stroke-width="1.5"/>`;
+for(const a of [-172,-150,-125,-100,-78,-54,-30,-8,16,164]){const r=a*Math.PI/180,l=36*s,X=x+Math.cos(r)*l,Y=y-h+Math.sin(r)*l*.8+9*s;o+=`<path d="M${x} ${y-h}Q${x+Math.cos(r)*l*.6} ${y-h+Math.sin(r)*l-3} ${X} ${Y}Q${x+Math.cos(r)*l*.5} ${y-h+Math.sin(r)*l*.4+5*s} ${x} ${y-h}" fill="${a%4?'#24613b':'#317a48'}"/>`}return o}
+let rows='';for(let j=0;j<11;j++){rows+=`<path d="M-20 ${418+j*17}Q260 ${318+j*19} 620 ${430+j*17}T1240 ${424+j*17}T1640 ${388+j*17}" stroke="${j%2?'#256b3a':'#2d7a42'}" stroke-width="10" stroke-dasharray="1 15" stroke-linecap="round" fill="none"/>`}
+const jeep=(X,Y)=>{ // Willys CJ in side view, facing right, loaded for a yipao
+const wheel=c=>{let o=`<circle cx="${c}" cy="-27" r="27" fill="#23201d"/>`;for(let a=0;a<24;a++){const r=a*Math.PI/12;o+=`<path d="M${c+Math.cos(r)*24} ${-27+Math.sin(r)*24}L${c+Math.cos(r)*28.5} ${-27+Math.sin(r)*28.5}" stroke="#23201d" stroke-width="4"/>`}
+o+=`<circle cx="${c}" cy="-27" r="20" fill="none" stroke="#3a3531" stroke-width="2"/><circle cx="${c}" cy="-27" r="15.5" fill="#f3e7cb"/><circle cx="${c}" cy="-27" r="11.5" fill="#c22f1c"/><circle cx="${c}" cy="-27" r="5" fill="#f3e7cb"/>`;for(let a=0;a<5;a++){const r=a*1.257;o+=`<circle cx="${c+Math.cos(r)*8.3}" cy="${-27+Math.sin(r)*8.3}" r="1.4" fill="#5d150b"/>`}return o};
+const sack=(x,y,w=50,t=0)=>`<g transform="translate(${x} ${y}) rotate(${t})"><path d="M4 -26Q${w/2} -33 ${w-4} -26Q${w+4} -14 ${w-3} -1Q${w/2} 4 3 -1Q-4 -14 4 -26Z" fill="#dcbc84" stroke="#a37d46" stroke-width="1.6"/><path d="M4 -26l-6 -5M4 -26l-7 2M${w-4} -26l6 -5M${w-4} -26l7 2" stroke="#a37d46" stroke-width="2.4" stroke-linecap="round"/><path d="M10 -5Q${w/2} -1 ${w-10} -5" stroke="#c4a068" stroke-width="2" fill="none"/><path d="M${w*.3} -30V1M${w*.7} -30V1" stroke="#b5372a" stroke-width="2.4"/><ellipse cx="${w/2}" cy="-14" rx="5" ry="6.5" fill="#7b4a26"/><path d="M${w/2} -20q-3 6 0 12" stroke="#dcbc84" stroke-width="1.4" fill="none"/></g>`;
+let bananas='';for(let i=0;i<7;i++)bananas+=`<path d="M${26+i*8} -159q${-7+i*2} 12 ${2-i*.6} 21" stroke="${i%2?'#5f8a2c':'#a5c04a'}" stroke-width="6.5" stroke-linecap="round" fill="none"/>`;
+return `<g transform="translate(${X} ${Y})"><ellipse cx="140" cy="0" rx="158" ry="6" fill="#0003"/>
+<path d="M20 -32H262" stroke="#2b2622" stroke-width="9"/>
+${sack(4,-82,52,-2)}${sack(54,-83,50,1)}${sack(8,-110,50,2)}${sack(56,-111,48,-2)}${sack(30,-138,52,-1)}
+${bananas}<path d="M28 -162q20 -7 42 0" stroke="#6b4a22" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M2 -84L30 -141M108 -84L82 -141" stroke="#f3e7cb" stroke-width="2"/>
+<path d="M122 -78q-3 -29 4 -32h7q4 3 2 32z" fill="#4a2a17"/><path d="M116 -80h26v7h-26z" fill="#5f371e"/>
+<path d="M0 -84H110Q116 -84 118 -76Q121 -53 134 -53H150Q159 -53 160 -64V-87H176L252 -80Q262 -79 262 -70V-36H250A34 34 0 0 0 186 -36H94A34 34 0 0 0 26 -36H0Z" fill="#c22f1c"/>
+<path d="M0 -84H110Q116 -84 118 -76L119 -72H0Z" fill="#dc4a31"/><path d="M161 -87H176L252 -80Q259 -79 261 -75L161 -80Z" fill="#dc4a31"/>
+<path d="M26 -36A34 34 0 0 1 94 -36H88A28 28 0 0 0 32 -36Z" fill="#8a1c0e"/><path d="M178 -40Q184 -68 214 -68H238Q258 -68 262 -52L255 -50Q250 -61 236 -61H216Q194 -61 187 -40Z" fill="#a32413"/>
+<path d="M94 -36H186V-29H94Z" fill="#8a1c0e"/>
+<path d="M172 -76V-44M172 -58H164" stroke="#8a1c0e" stroke-width="1.8" fill="none"/>
+<path d="M192 -77v7M199 -76v7M206 -76v6M213 -75v6" stroke="#8a1c0e" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M168 -87L159 -128" stroke="#2b2622" stroke-width="4.5" stroke-linecap="round"/><path d="M165 -91L158 -125L163 -126L170 -91Z" fill="#cfeaf2"/>
+<path d="M160 -84L143 -96" stroke="#2b2622" stroke-width="3.5"/><path d="M137 -106L149 -87" stroke="#2b2622" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M262 -76h6v40h-6z" fill="#a32413"/><path d="M264 -72v32" stroke="#5d150b" stroke-width="1.6"/><circle cx="268" cy="-63" r="7.5" fill="#f3e7cb"/><path d="M268 -70.500a7.500 7.500 0 0 1 0 15z" fill="#ffe27a"/>
+<path d="M256 -37H282V-28H256Z" fill="#2b2622"/><path d="M-10 -41H6V-32H-10Z" fill="#2b2622"/>
+<rect x="6" y="-67" width="22" height="25" rx="3" fill="#a32413"/><path d="M9 -64l16 19M25 -64l-16 19" stroke="#8a1c0e" stroke-width="3"/>
+<text x="60" y="-73.5" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#fff0d0" text-anchor="middle">WILLYS</text>
+${wheel(60)}${wheel(218)}</g>`};
+$('land').innerHTML=`<defs><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="hill"><path d="M0 425Q260 325 620 435T1240 430T1600 395V700H0Z"/></clipPath></defs>
+<circle class="sun" cx="1530" cy="70" r="62" fill="#ffd95a"/>
+<g transform="translate(-385 38)"><path d="M760 330Q900 262 1010 214Q1050 188 1100 186L1140 192L1190 184Q1240 188 1290 220Q1400 270 1560 330Z" fill="#8fb9c4"/><path d="M968 234Q1050 188 1100 186L1140 192L1190 184Q1240 188 1306 228Q1280 226 1262 244Q1236 222 1208 240Q1180 220 1150 244Q1112 218 1084 240Q1050 222 1030 246Q1000 228 968 234Z" fill="#fff"/></g>
+<path d="M0 285Q130 225 280 275Q420 320 560 280Q700 240 850 295Q1010 340 1160 300Q1330 250 1600 300V700H0Z" fill="#86b8a5"/><path d="M0 285Q130 225 280 275Q420 320 560 280Q700 240 850 295Q1010 340 1160 300Q1330 250 1600 300V390H0Z" fill="url(#m)"/>
+<path d="M0 350Q170 290 340 335T720 345Q900 290 1080 350T1600 325V700H0Z" fill="#569a72"/><path d="M0 350Q170 290 340 335T720 345Q900 290 1080 350T1600 325V430H0Z" fill="url(#m)"/>
+${palm(850,450,105,.7)}${palm(890,455,135,.75)}${palm(935,455,95,.65)}
+<path d="M0 425Q260 325 620 435T1240 430T1600 395V700H0Z" fill="#3f9150"/><g clip-path="url(#hill)">${rows}</g>
+${palm(48,480,120,.9)}${palm(104,470,80,.8)}${palm(1450,470,270,1.1)}${palm(1520,460,215)}${palm(1572,475,300,1.1)}${palm(1392,470,180,.9)}
+${town(662)}<rect y="660" width="1600" height="40" fill="#b9ab94"/><path d="M0 668H1600M0 684H1600" stroke="#9d8f78" stroke-width="3" stroke-dasharray="26 7"/>${jeep(658,694)}`;
+$('night').innerHTML=`<path d="M0 150Q200 50 480 110T1000 100T1600 70V330H0Z" fill="#569a72"/><path d="M0 190Q300 90 640 160T1200 140T1600 150V330H0Z" fill="#2a7343"/>${town(330,1)}`;
+// flower box
+let f='';const fc=['#d92e7c','#ffcf3d','#fff','#e8502c','#d92e7c'];for(let i=0;i<34;i++){const x=22+i*16.8,y=34+((i*37)%30);f+=`<ellipse cx="${x+7}" cy="${y+16}" rx="15" ry="8" fill="${i%2?'#2f7d46':'#1f5a37'}" transform="rotate(${(i*47)%90-45} ${x+7} ${y+16})"/>`}
+for(let i=0;i<27;i++){const x=26+i*21,y=24+((i*29)%34),c=fc[i%5];for(let k=0;k<5;k++){const a=k*1.257+i;f+=`<circle cx="${x+Math.cos(a)*7}" cy="${y+Math.sin(a)*7}" r="6" fill="${c}"/>`}f+=`<circle cx="${x}" cy="${y}" r="4" fill="${c=='#ffcf3d'?'#a4462a':'#ffb928'}"/>`}
+$('box').innerHTML=f+`<rect x="4" y="66" width="592" height="40" fill="#c93f1e"/><rect x="4" y="66" width="592" height="8" fill="#ffb928"/>`;
+// coffee branch
+let c=`<path d="M0 400Q240 330 520 60" stroke="#6fae5f" stroke-width="7" fill="none"/>`;
+[[70,382],[170,340],[270,280],[365,205],[450,130]].forEach(([x,y],i)=>{for(const s of [-1,1])c+=`<path transform="translate(${x} ${y}) rotate(${-38+s*62})" d="M0 0Q50 -42 130 0Q50 42 0 0" fill="${s>0?'#2f7d46':'#3d9152'}"/>`;for(let k=0;k<4;k++)c+=`<circle cx="${x+(k%2)*24-8}" cy="${y+(k>>1)*22-10}" r="13" fill="${(i+k)%4?'#e0402a':'#ffb928'}"/>`});
+$('coffee').innerHTML=c;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script>
+</body></html>

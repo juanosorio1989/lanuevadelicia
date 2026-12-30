@@ -6,6 +6,7 @@ import { MenuToolbar } from "@/components/menu/MenuToolbar";
 import { MenuCategorySection } from "@/components/menu/MenuCategorySection";
 import { categories, menuItems } from "@/data/menu";
 import { restaurant } from "@/data/restaurant";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { TrackedLink } from "@/components/layout/TrackedLink";
 import { telHref } from "@/lib/links";
 import { DishActions } from "@/components/dish/DishActions";
@@ -41,23 +42,21 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     // with its measured height.
     <div className="[--menu-header-h:3rem] [--menu-sticky-offset:calc(var(--menu-header-h)+5.75rem)] max-[22.4375rem]:[--menu-header-h:3.75rem] lg:[--menu-sticky-offset:calc(var(--menu-header-h)+4.0625rem)]">
       <JsonLd data={menuJsonLd(locale)} />
-      <div className="mx-auto max-w-6xl px-4 pt-6 pb-3 md:px-8 md:pt-8">
-        <h1 className="text-[1.75rem] md:text-4xl">{t("title")}</h1>
-        <p className="mt-1.5 text-muted-600">{t("priceNote")}</p>
-        <p className="mt-2">
+      <PageHeader title={t("title")} lead={t("priceNote")}>
+        <p className="mt-2 max-w-2xl">
           <TrackedLink
             href="/la-nueva-delicia-menu.pdf"
             event="view_menu_pdf"
             params={{ location: "menu" }}
             external
             type="application/pdf"
-            className="font-bold text-green-900 underline underline-offset-4 hover:text-terra-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
+            className="font-bold text-green-900 underline underline-offset-4 hover:text-charcoal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
           >
             {t("pdfLink")}
             <span className="sr-only"> {t("newTab")}</span>
           </TrackedLink>
         </p>
-      </div>
+      </PageHeader>
       <MenuToolbar
         chips={ordered.map((c) => ({ id: c.id, label: c.name[locale] }))}
         labels={{ chips: t("chipsLabel"), swipeHint: t("swipeHint"), search: t("searchLabel"),
@@ -70,9 +69,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         phone={{ display: restaurant.phone.display, href: telHref() }}
       />
       <div data-menu-list className="mx-auto max-w-6xl px-4 md:px-8">
-        {ordered.map((c) => (
+        {ordered.map((c, index) => (
           <MenuCategorySection
             key={c.id}
+            colorIndex={index}
             category={c}
             items={menuItems.filter((i) => i.category === c.id && i.available !== false)}
             locale={locale}

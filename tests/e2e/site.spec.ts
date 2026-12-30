@@ -12,6 +12,8 @@ test("the site has 16 URLs", () => {
 for (const url of URLS) {
   test.describe(url, () => {
     test("axe: no serious or critical violations", async ({ page }) => {
+      // The menu has far more nodes than any other page and axe can outlast the default timeout on a busy machine.
+      if (url.endsWith("/menu/")) test.slow();
       await stubTurnstile(page);
       await page.goto(url);
       const { violations } = await new AxeBuilder({ page })

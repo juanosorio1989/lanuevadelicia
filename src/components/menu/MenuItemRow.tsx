@@ -43,7 +43,7 @@ export function MenuItemRow({ item, locale, labels, heading: H = "h3" }: { item:
       className="flex justify-between gap-3 border-b border-dotted border-muted-600/40 py-2.5 text-sm"
     >
       <div className="min-w-0">
-        <H className="font-sans text-sm font-bold">
+        <H className="font-sans tracking-normal text-wrap text-sm font-bold">
           {item.name[locale]}
           {item.featured && <FavoriteTag label={labels.favorite} />}
         </H>

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import sharp from "sharp";
 import { directionsUrl, telHref } from "../../src/lib/links";
 import { restaurant } from "../../src/data/restaurant";
 
@@ -267,5 +268,94 @@ test("gallery is hidden from navigation in both languages", async ({ page }) => 
       }
       await expect(page.locator('a[href*="/gallery/"]')).toHaveCount(0);
     }
+  }
+});
+
+test.describe("redesign chrome", () => {
+  const MANGO = "rgb(255, 185, 40)";
+
+  for (const [width, height] of [[390, 844], [1280, 800]] as const) {
+    test(`${width}px: the chambrana strip sits under the header and scrolls away with the page`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/es/");
+      const strip = page.locator("header + div[aria-hidden='true']");
+      const header = (await page.getByRole("banner").boundingBox())!;
+      const box = (await strip.boundingBox())!;
+      expect(box.height).toBe(22);
+      expect(box.width).toBe(width);
+      expect(box.y).toBeCloseTo(header.y + header.height, 0);
+      await expect(strip).toHaveCSS("position", "static");
+      await expect(strip).toHaveCSS("background-image", /\/art\/chambrana\.svg/);
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
+      await expect(strip).not.toBeInViewport();
+      await expect.poll(async () => (await page.getByRole("banner").boundingBox())!.y).toBe(0);
+    });
+  }
+
+  test("directions is mango and the current nav item has a mango underline", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/es/menu/");
+    const header = page.getByRole("banner");
+    await expect(header.getByRole("link", { name: "Cómo llegar" })).toHaveCSS("background-color", MANGO);
+    const active = header.getByRole("navigation").locator('a[aria-current="page"]');
+    await expect(active).toHaveCSS("text-decoration-line", "underline");
+    await expect(active).toHaveCSS("text-decoration-color", MANGO);
+    await expect(active).toHaveCSS("text-decoration-thickness", "3px");
+    await expect(active).toHaveCSS("font-weight", "700");
+  });
+
+  test("the mobile nav has a chambrana strip under the close button", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/es/");
+    await page.getByTestId("menu-button").click();
+    const dialog = page.locator("dialog[open]");
+    const strip = dialog.locator("div[aria-hidden='true']");
+    const close = (await dialog.getByRole("button", { name: "Cerrar menú" }).boundingBox())!;
+    const box = (await strip.boundingBox())!;
+    expect(box.height).toBe(22);
+    expect(box.y).toBeGreaterThanOrEqual(close.y + close.height);
+    expect((await dialog.locator("nav").boundingBox())!.y).toBeGreaterThanOrEqual(box.y + box.height);
+  });
+
+  test("390px: night color, not cream, between the footer and the bottom bar", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/es/");
+    // Client blocks mount after load and make the page grow, so wait for them, then scroll to the very end.
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByTestId("open-status")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      return document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+    })).toBeLessThan(1);
+    const end = await page.evaluate(() => {
+      const footer = document.querySelector("footer")!.getBoundingClientRect();
+      const bar = document.querySelector("[data-testid=bottom-bar]")!.getBoundingClientRect();
+      const padding = parseFloat(getComputedStyle(document.body).paddingBottom);
+      return { footerBottom: footer.bottom, barTop: bar.top, height: window.innerHeight, padding };
+    });
+    // The paint adds no scroll height: the page still ends at the body padding.
+    expect(end.height - end.footerBottom).toBeCloseTo(end.padding, 0);
+    const shot = await page.screenshot();
+    const { data } = await sharp(shot)
+      .extract({ left: 0, top: Math.round(end.barTop) - 3, width: 1, height: 1 })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    expect([data[0], data[1], data[2]]).toEqual([0x12, 0x2b, 0x2b]);
+  });
+
+  for (const [width, height, townHeight] of [[390, 844, 190], [1280, 800, 264]] as const) {
+    test(`${width}px: the night town stands on the footer`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/es/");
+      const town = page.getByRole("contentinfo").locator("> div[aria-hidden='true']");
+      await expect(town).toHaveCSS("background-image", /\/art\/town-night\.svg/);
+      // Hydration adds today's flyer above the footer: wait for it, or it moves the footer between the two boxes.
+      await expect(page.getByTestId("today-special").locator("img")).toBeAttached();
+      const box = (await town.boundingBox())!;
+      expect(box.width).toBe(width);
+      expect(box.height).toBeCloseTo(townHeight, 0);
+      expect(box.y).toBeCloseTo((await page.getByRole("contentinfo").boundingBox())!.y, 0);
+    });
   }
 });

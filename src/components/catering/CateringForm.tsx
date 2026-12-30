@@ -73,7 +73,7 @@ const subscribeNever = () => () => {};
 /** False on the server and during hydration, true afterwards: no setState in an effect, no hydration mismatch. */
 const useMounted = () => useSyncExternalStore(subscribeNever, () => true, () => false);
 
-const field = "mt-1 block w-full rounded-lg border-2 border-green-900 bg-white px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900";
+const field = "mt-1 block w-full rounded-control border-2 border-green-900 bg-white aria-invalid:border-terra-700 px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900";
 const row = "flex items-baseline justify-between gap-3";
 
 export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string; locale: Locale; strings: CateringFormStrings }) {
@@ -187,7 +187,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
 
   if (done) {
     return (
-      <p role="status" className="mt-8 rounded-lg bg-sand-100 p-4 font-bold">
+      <p role="status" className="mt-8 border-l-8 border-leaf-700 bg-sand-100 p-4 font-bold">
         {t.success}
       </p>
     );
@@ -241,7 +241,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
       </label>
 
       {hasQuote && (
-        <div className="rounded-lg border-2 border-sand-100 p-4">
+        <div className="border-2 border-sand-100 bg-white p-4">
           <label className="flex min-h-11 items-center gap-3 font-bold">
             <input
               type="checkbox"
@@ -311,7 +311,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
       <button
         type="submit"
         disabled={!token || sending}
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-green-900 px-6 py-2 font-bold text-cream-50 hover:bg-terra-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
+        className="inline-flex min-h-11 items-center justify-center rounded-control bg-terra-700 px-6 py-2 font-bold text-white hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
       >
         {sending ? t.sending : t.send}
       </button>

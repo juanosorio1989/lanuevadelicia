@@ -108,7 +108,7 @@ export function CategoryChips({
                   href={`#${c.id}`}
                   aria-current={active === c.id ? "true" : undefined}
                   onClick={() => track("view_menu_category", { category: c.id })}
-                  className="flex min-h-11 items-center rounded-full border-[1.5px] border-green-900 px-3.5 text-[0.8125rem] font-medium whitespace-nowrap text-green-900 aria-[current=true]:bg-green-900 aria-[current=true]:text-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
+                  className="flex min-h-11 items-center rounded-control border-[1.5px] border-green-900 px-3.5 text-[0.8125rem] font-medium whitespace-nowrap text-green-900 aria-[current=true]:bg-green-900 aria-[current=true]:text-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
                 >
                   {c.label}
                 </a>

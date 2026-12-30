@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CateringContact } from "@/components/catering/CateringContact";
 import { CateringForm, type CateringFormStrings } from "@/components/catering/CateringForm";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { restaurant } from "@/data/restaurant";
 import type { Locale } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo";
@@ -32,21 +33,25 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   } as CateringFormStrings;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 pb-10 md:px-8 md:pt-8">
-      <h1 className="text-[1.75rem] md:text-4xl">{t("title")}</h1>
-      <p className="mt-3 text-lg">{t("intro")}</p>
-      <p className="mt-2 font-bold">{t("lead", { days: restaurant.cateringLeadDays })}</p>
-      <CateringContact label={t("contact")} />
-      {siteKey && (
-        // The form mounts on the client; the reserved height keeps the footer from jumping (layout shift budget).
-        // Without JS the form never appears, so the noscript rule drops the reserved space.
-        <div className="catering-slot min-h-[880px]">
-          <noscript>
-            <style>{".catering-slot{min-height:0}"}</style>
-          </noscript>
-          <CateringForm siteKey={siteKey} locale={raw as Locale} strings={strings} />
+    <>
+      <PageHeader title={t("title")} lead={t("intro")}>
+        <p className="mt-2 max-w-2xl font-bold">{t("lead", { days: restaurant.cateringLeadDays })}</p>
+      </PageHeader>
+      <div className="mx-auto max-w-6xl px-4 pb-10 md:px-8">
+        <div className="max-w-3xl">
+          <CateringContact label={t("contact")} />
+          {siteKey && (
+            // The form mounts on the client; the reserved height keeps the footer from jumping (layout shift budget).
+            // Without JS the form never appears, so the noscript rule drops the reserved space.
+            <div className="catering-slot min-h-[880px]">
+              <noscript>
+                <style>{".catering-slot{min-height:0}"}</style>
+              </noscript>
+              <CateringForm siteKey={siteKey} locale={raw as Locale} strings={strings} />
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </>
   );
 }

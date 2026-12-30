@@ -59,7 +59,7 @@ export async function Header() {
           event="click_directions"
           params={{ location: "header" }}
           external
-          variant="primary"
+          variant="accent"
           className="px-5! py-2! text-sm whitespace-nowrap focus-visible:outline-cream-50! max-lg:hidden!"
         >
           {cta("directions")}
