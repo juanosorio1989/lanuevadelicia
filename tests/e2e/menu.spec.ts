@@ -408,3 +408,99 @@ test("390px: mounting the search box does not shift the menu", async ({ page }) 
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.01);
 });
+
+// Section colors by category index (design-system.md), as [main, trim].
+const SECTIONS = [
+  ["rgb(23, 89, 156)", "rgb(255, 185, 40)"],
+  ["rgb(181, 55, 27)", "rgb(39, 107, 59)"],
+  ["rgb(39, 107, 59)", "rgb(255, 185, 40)"],
+  ["rgb(107, 58, 28)", "rgb(216, 67, 42)"],
+];
+
+test.describe("look", () => {
+  test("the page header holds the H1, price note and PDF link on the sky", async ({ page }) => {
+    await page.goto("/es/menu/");
+    const header = page.locator("main div:has(> [aria-hidden='true'][class*='hills'])");
+    await expect(header.getByRole("heading", { level: 1 })).toBeVisible();
+    // The hills are the largest paint on phones: fetched with the document, not when the CSS asks for them.
+    await expect(page.locator('head link[rel="preload"][href="/art/hills.svg"]')).toHaveCount(1);
+    await expect(header.getByText("Precios en el restaurante")).toBeVisible();
+    const pdf = header.getByRole("link", { name: /\(PDF\)/ });
+    await expect(pdf).toHaveCSS("color", "rgb(23, 69, 47)");
+    // terra-700 is under 4.5:1 on the top of the sky.
+    await pdf.hover();
+    await expect(pdf).toHaveCSS("color", "rgb(42, 33, 24)");
+  });
+
+  test("each category takes its section color: heading, two-tone rule and card edge", async ({ page }) => {
+    await page.goto("/es/menu/");
+    for (const [i, c] of ordered.entries()) {
+      const [main, trim] = SECTIONS[i % SECTIONS.length];
+      const h2 = page.locator(`#${c.id} h2`);
+      await expect(h2).toHaveCSS("color", main);
+      const rule = await h2.evaluate((el) => {
+        const s = getComputedStyle(el, "::after");
+        return { height: s.height, image: s.backgroundImage };
+      });
+      expect(rule.height, c.id).toBe("6px");
+      expect(rule.image, c.id).toContain(main);
+      expect(rule.image, c.id).toContain(trim);
+      const cards = page.locator(`#${c.id} [data-item='card']`);
+      if (await cards.count()) {
+        const image = await cards.first().evaluate((el) => getComputedStyle(el).backgroundImage);
+        expect(image, c.id).toContain(main);
+        expect(image, c.id).toContain(trim);
+      }
+    }
+    // Text rows stay plain.
+    await expect(page.locator("main [data-item='row']").first()).toHaveCSS("background-image", "none");
+  });
+
+  test("a focused card draws its ring white inside green, clear of the colored edge", async ({ page }) => {
+    await page.goto("/es/menu/");
+    const link = page.locator("main [data-item='card'] a[data-dish]").first();
+    await expect(page.getByRole("searchbox")).toBeVisible();
+    await link.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    const ring = await link.evaluate((el) => {
+      const s = getComputedStyle(el, "::after");
+      return [s.outlineColor, s.outlineStyle, s.boxShadow];
+    });
+    expect(ring[0]).toBe("rgb(23, 69, 47)");
+    expect(ring[1]).toBe("solid");
+    expect(ring[2]).toContain("rgb(255, 255, 255) 0px 0px 0px 4px inset");
+  });
+
+  test("toolbar controls are rounded controls, not pills", async ({ page }) => {
+    await page.goto("/es/menu/");
+    const box = page.getByRole("searchbox");
+    await expect(box).toBeVisible();
+    await expect(box.locator("xpath=../..")).toHaveCSS("border-radius", "12px");
+    await box.fill("pollo");
+    await expect(page.getByRole("button", { name: "Borrar búsqueda" })).toHaveCSS("border-radius", "12px");
+    await expect(page.getByTestId("menu-chips").getByRole("link").first()).toHaveCSS("border-radius", "12px");
+  });
+
+  test("dialogs, picker and quote panel buttons are rounded controls", async ({ page }) => {
+    await page.goto("/es/menu/");
+    await expect(page.locator("dialog[data-ready]")).toBeAttached();
+    await expect(page.locator("[data-quote-host][data-ready]")).toBeAttached();
+    await page.locator("main [data-item='card']").first().click();
+    await expect(page.locator("dialog[open]").getByRole("button", { name: "Cerrar" })).toHaveCSS("border-radius", "12px");
+    await page.keyboard.press("Escape");
+    await page.locator("[data-quote-add='jugos-naturales']").first().click();
+    const picker = page.locator("dialog[data-quote-picker][open]");
+    await expect(picker.getByRole("button", { name: "Cancelar" })).toHaveCSS("border-radius", "12px");
+    await expect(picker.getByRole("button", { name: "Agregar", exact: true })).toHaveCSS("border-radius", "12px");
+    await picker.getByRole("button", { name: "Agregar", exact: true }).click();
+    await page.locator("[data-quote-button]:visible").first().click();
+    const panel = page.locator("dialog[data-quote-panel][open]");
+    await expect(panel).toBeVisible();
+    const buttons = panel.locator("button:has(svg)"); // the underlined "Quitar" text buttons have no box
+    await expect(buttons).toHaveCount(3);
+    await expect(buttons.first()).toBeVisible();
+    for (const radius of await buttons.evaluateAll((els) => els.map((e) => getComputedStyle(e).borderRadius))) expect(radius).toBe("12px");
+  });
+});

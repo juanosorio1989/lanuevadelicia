@@ -58,8 +58,8 @@ body {
 }
 
 /* The map card before loading (MapEmbedLive): sky with the hills along the bottom. Here rather than in the client
-   component to save script bytes. The drawing is 96px tall and its ridges reach 62px up, so the padding keeps the text
-   on the sky. */
+   component to save script bytes. The drawing is 1600x240: at least 640px wide (96px tall) and never narrower than the
+   card, so it is not cut off. At 96px its ridges reach 62px up and the padding keeps the text on the sky. */
 .map-card {
   display: flex;
   height: 18rem;
@@ -71,7 +71,7 @@ body {
   text-align: center;
   color: var(--color-green-900);
   background:
-    url(/art/hills.svg) center bottom / auto 96px no-repeat,
+    url(/art/hills.svg) center bottom / max(100%, 640px) auto no-repeat,
     linear-gradient(var(--color-sky-top), var(--color-sky-bottom));
 }
 

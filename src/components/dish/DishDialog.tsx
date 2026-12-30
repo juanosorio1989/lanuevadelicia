@@ -106,7 +106,7 @@ export function DishDialog({
             type="button"
             onClick={() => ref.current?.close()}
             aria-label={closeLabel}
-            className="absolute top-2 right-2 inline-flex size-11 items-center justify-center rounded-full bg-green-900 text-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
+            className="absolute top-2 right-2 inline-flex size-11 items-center justify-center rounded-control bg-green-900 text-cream-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
           >
             <X aria-hidden="true" size={20} />
           </button>

@@ -160,14 +160,14 @@ export function MenuToolbar({
             data-testid="menu-search-placeholder"
             className="mx-auto hidden max-w-6xl px-4 pt-2 md:px-8 [@media(scripting:enabled)]:block"
           >
-            <div className="flex min-h-11 items-center rounded-full border-[1.5px] border-transparent">
+            <div className="flex min-h-11 items-center rounded-control border-[1.5px] border-transparent">
               <div className="min-h-11" />
             </div>
           </div>
         )}
         {mounted && (
           <div role="search" className="mx-auto max-w-6xl px-4 pt-2 md:px-8">
-            <div className="flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-sand-100 bg-white text-charcoal-900 focus-within:border-green-900">
+            <div className="flex min-h-11 items-center gap-2 rounded-control border-[1.5px] border-sand-100 bg-white text-charcoal-900 focus-within:border-green-900">
               {/* The label wraps only icon + input, so the clear button does not leak into the input's name. */}
               <label className="flex min-h-11 flex-1 items-center gap-2 pl-4">
                 <Search aria-hidden="true" size={18} className="shrink-0 text-green-900" />
@@ -192,7 +192,7 @@ export function MenuToolbar({
                   type="button"
                   aria-label={labels.clear}
                   onClick={clear}
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full text-green-900 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-green-900"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-control text-green-900 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-green-900"
                 >
                   <X aria-hidden="true" size={18} />
                 </button>

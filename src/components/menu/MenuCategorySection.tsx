@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
+import { sectionColor } from "@/lib/palette";
 import type { Locale, MenuCategory, MenuItem } from "@/types/content";
 import { MenuItemCard } from "./MenuItemCard";
 import { MenuItemRow, type ItemHeading, type MenuLabels } from "./MenuItemRow";
 
-type Props = { category: MenuCategory; items: MenuItem[]; locale: Locale; labels: MenuLabels; specialsLink?: { href: string; label: string } };
+type Props = { category: MenuCategory; items: MenuItem[]; colorIndex: number; locale: Locale; labels: MenuLabels; specialsLink?: { href: string; label: string } };
 
 function Group({ items, locale, labels, heading }: { items: MenuItem[]; locale: Locale; labels: MenuLabels; heading: ItemHeading }) {
   const cards = items.filter((i) => i.image);
@@ -28,8 +30,12 @@ function Group({ items, locale, labels, heading }: { items: MenuItem[]; locale: 
   );
 }
 
-/** One category: H2, optional note, photo cards first, then the text rows (grouped by subcategory when present). */
-export function MenuCategorySection({ category, items, locale, labels, specialsLink }: Props) {
+/**
+ * One category: H2, optional note, photo cards first, then the text rows (grouped by subcategory when present).
+ * The section color (`--c`, trim `--t`) marks the heading, its two-tone rule and the card edges; rows stay plain.
+ */
+export function MenuCategorySection({ category, items, colorIndex, locale, labels, specialsLink }: Props) {
+  const { main, trim } = sectionColor(colorIndex);
   const groups: { title?: string; items: MenuItem[] }[] = [];
   for (const item of items) {
     const title = item.subcategory?.[locale];
@@ -41,9 +47,10 @@ export function MenuCategorySection({ category, items, locale, labels, specialsL
     <section
       id={category.id}
       aria-labelledby={`${category.id}-title`}
+      style={{ "--c": main, "--t": trim } as CSSProperties}
       className="scroll-mt-[var(--menu-sticky-offset)] py-5 md:py-7"
     >
-      <h2 id={`${category.id}-title`} className="text-[1.375rem] md:text-[1.75rem]">
+      <h2 id={`${category.id}-title`} className="text-[1.375rem] text-(--c) after:mt-1.5 after:block after:h-1.5 after:bg-[linear-gradient(var(--c)_4px,var(--t)_4px)] after:content-[''] md:text-[1.75rem]">
         {category.name[locale]}
       </h2>
       {category.note && <p className="mt-1 text-[0.8125rem] font-bold text-terra-700">{category.note[locale]}</p>}

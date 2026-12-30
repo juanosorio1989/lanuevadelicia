@@ -36,7 +36,7 @@ async function main() {
     console.log(`${e.id}  ${info.width}x${info.height}`);
   }
 
-  // Favicon and app icons: the white logo on green-900.
+  // Favicon and app icons: the white logo on green-900 (the token in src/app/globals.css).
   const logo = path.join(inbox, "logo.png");
   const logoPng = (size: number) =>
     sharp(logo)
@@ -44,14 +44,14 @@ async function main() {
       .png()
       .toBuffer();
   const makeIcon = async (size: number, file: string) =>
-    sharp({ create: { width: size, height: size, channels: 3, background: "#253D30" } })
+    sharp({ create: { width: size, height: size, channels: 3, background: "#17452F" } })
       .composite([{ input: await logoPng(size), gravity: "center" }])
       .png()
       .toFile(file);
   await makeIcon(512, path.join(root, "src/app/icon.png"));
   await makeIcon(180, path.join(root, "src/app/apple-icon.png"));
   // favicon.ico: a PNG-encoded single-size ICO (32x32).
-  const png32 = await sharp({ create: { width: 32, height: 32, channels: 3, background: "#253D30" } })
+  const png32 = await sharp({ create: { width: 32, height: 32, channels: 3, background: "#17452F" } })
     .composite([{ input: await logoPng(32), gravity: "center" }])
     .png()
     .toBuffer();

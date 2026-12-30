@@ -264,7 +264,7 @@ test.describe("redesign home", () => {
     expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.01);
   });
 
-  for (const width of [320, 390, 768, 1366]) {
+  for (const width of [320, 390, 760, 768, 1366]) {
     test(`${width}px: the map card is sky and hills, with its text above the ridges`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       for (const [path, view] of [["/es/", "Ver mapa"], ["/en/", "View map"], ["/es/visit/", "Ver mapa"], ["/en/visit/", "View map"]]) {
@@ -273,6 +273,8 @@ test.describe("redesign home", () => {
         const card = button.locator("..");
         await expect(card).toHaveCSS("background-image", /hills\.svg.*linear-gradient/);
         await expect(card).toHaveCSS("color", "rgb(23, 69, 47)");
+        // Never narrower than the card (no cut-off hills between 672 and 767px) nor than the drawing at 96px high.
+        await expect(card).toHaveCSS("background-size", /^max\(100%, 640px\)/);
         const fits = await card.evaluate((el) => {
           const box = el.getBoundingClientRect();
           const parts = [...el.children].map((c) => c.getBoundingClientRect());

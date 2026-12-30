@@ -7,7 +7,8 @@ its color also fills the body padding behind the bottom bar (a shadow, no extra 
 
 **Interior page header** (`PageHeader`): sky gradient (#A9DCEE to #FFF0BD), H1, lead, `hills.svg` at the bottom. Compact on
 phones (at most 230px high plus wrapped text) so content starts soon. Used by menu, specials, story, visit, catering,
-privacy and the 404.
+privacy and the 404. It preloads `hills.svg`: on phones it is the largest paint (on `/menu/` LCP 1.7 s against 2.6 s
+without).
 
 **Home**, in order (same as today):
 1. Hero: greeting, H1, lead, buttons (from `lg`), open status and rating; the window with shutters, photo and flowers;
@@ -24,8 +25,11 @@ privacy and the 404.
 6. Visit: hours, happy hour panel, buttons, phone order; map card beside it. Before loading, the map card is sky with `hills.svg` along the bottom,
    green text and a terra button, on home and `/visit/`.
 
-**Menu.** Each category takes a section color: heading in the color, a 6px two-tone rule under it, photo cards with a
-colored bottom edge. Text rows stay plain. Search box, chips, sticky behavior and offsets unchanged.
+**Menu.** The page header holds the H1, the price note (as its lead) and the PDF link, which turns charcoal on hover
+(terra is under 4.5:1 on the sky). Each category takes a section color: heading in the color, a 6px two-tone rule under
+it (4px main, 2px trim), photo cards with a 6px bottom edge in the same two colors. A focused card draws its ring white
+inside green, clear of the edge. Text rows, category notes and subcategory headings stay as they were. Search box,
+chips, sticky behavior and offsets unchanged; only their corners (`rounded-control`).
 
 **Specials.** Framed flyers; today's card in mango with its badge.
 

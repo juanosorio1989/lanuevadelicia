@@ -38,7 +38,7 @@ export type QuotePanelStrings = {
 export type QuotePanelProps = { open: boolean; strings: QuotePanelStrings; locale: Locale; onClosed: () => void };
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900";
-const stepBtn = `inline-flex size-11 items-center justify-center rounded-full border-2 border-green-900 text-green-900 hover:bg-green-900 hover:text-cream-50 ${focusRing}`;
+const stepBtn = `inline-flex size-11 items-center justify-center rounded-control border-2 border-green-900 text-green-900 hover:bg-green-900 hover:text-cream-50 ${focusRing}`;
 
 export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -91,7 +91,7 @@ export function QuotePanel({ open, strings: t, locale, onClosed }: QuotePanelPro
             type="button"
             onClick={() => ref.current?.close()}
             aria-label={t.close}
-            className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-green-900 text-cream-50 ${focusRing}`}
+            className={`inline-flex size-11 shrink-0 items-center justify-center rounded-control bg-green-900 text-cream-50 ${focusRing}`}
           >
             <X aria-hidden="true" size={20} />
           </button>

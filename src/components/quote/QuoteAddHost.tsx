@@ -199,13 +199,13 @@ export function QuoteAddHost({ items, strings }: { items: AddableItem[]; strings
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="min-h-11 rounded-full border-2 border-green-900 px-5 font-bold text-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
+                className="min-h-11 rounded-control border-2 border-green-900 px-5 font-bold text-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
               >
                 {strings.cancel}
               </button>
               <button
                 type="submit"
-                className="min-h-11 rounded-full bg-terra-700 px-5 font-bold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
+                className="min-h-11 rounded-control bg-terra-700 px-5 font-bold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
               >
                 {strings.add}
               </button>
