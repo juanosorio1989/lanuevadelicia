@@ -63,7 +63,7 @@ Updated 2026-12-30.
   Merged into `main` 2026-12-30.
 - 2026-12-30, branch `colombia-redesign` (spec `docs/superpowers/specs/2026-12-30-colombia-redesign-design/`, plan
   `docs/superpowers/plans/2026-12-30-colombia-redesign/`): built and reviewed on the branch; the final gate passed
-  and the final branch review approved it on 2026-12-30. Preview: https://colombia-redesign.lanuevadelicia.pages.dev.
+  and the final branch review approved it on 2026-12-30. Owner approved; merged into `main` 2026-12-30.
   **Not merged:** waits for the owner's yes.
 
 ## Deployed
@@ -90,7 +90,7 @@ Updated 2026-12-30.
 
 ## Next
 
-1. Colombia redesign: the owner checks the preview on a phone and says yes, then merge into `main`.
+1. Closed days (January 1): do not present a special as today's; owner approved 2026-12-30, needed before January 1.
 2. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
 3. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
