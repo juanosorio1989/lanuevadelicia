@@ -84,7 +84,8 @@
     "happyHourWindow": "{days}: {from} – {to}",
     "specialTitle": "Horario especial",
     "specialOpen": "{date}: {open} – {close}",
-    "specialClosed": "{date}: cerrado"
+    "specialClosed": "{date}: cerrado",
+    "specialHappyHour": "Happy hour: {from} – {to}"
   },
   "map": {
     "view": "Ver mapa",

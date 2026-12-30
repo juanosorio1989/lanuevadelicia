@@ -65,7 +65,13 @@ const restaurantSchema = z.object({
   happyHourCocktailPrice: price,
   deliveryRange: z.object({ freeMiles: z.number().positive(), maxMiles: z.number().positive() }),
   closedDates: z.array(z.object({ month: z.number().int().min(1).max(12), day: z.number().int().min(1).max(31) })),
-  specialHours: z.array(z.object({ date: z.iso.date(), hours: z.object({ open: hhmm, close: hhmm }).nullable() })),
+  specialHours: z.array(
+    z.object({
+      date: z.iso.date(),
+      hours: z.object({ open: hhmm, close: hhmm }).nullable(),
+      happyHour: z.object({ from: hhmm, to: hhmm }).optional(),
+    }),
+  ),
   pricing: z.object({
     salesTaxPer100k: z.number().int().min(0), cardSurchargePer100k: z.number().int().min(0),
     toGoFeeCents: z.number().int().min(0),

@@ -81,10 +81,21 @@ test("New Year hours: early close and notice on December 31", async ({ page }) =
   await expect(page.getByTestId("open-status").first()).toContainText("5:00 p.m.");
   const notice = page.locator("main").getByTestId("special-hours");
   await expect(notice).toContainText("Horario especial");
-  await expect(notice.getByRole("listitem")).toHaveText([
-    "Jueves 31 de diciembre: 9:00 a.m. – 5:00 p.m.",
-    "Viernes 1 de enero: cerrado",
-  ]);
+  await expect(notice.getByRole("listitem")).toHaveText(
+    ["Jueves 31 de diciembre: 9:00 a.m. – 5:00 p.m. Happy hour: 12:00 p.m. – 4:00 p.m.", "Viernes 1 de enero: cerrado"],
+    { useInnerText: true },
+  );
+});
+
+test("New Year hours: footer notice on every page on December 31", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-31T12:00:00-05:00"));
+  await page.goto("/es/menu/");
+  const notice = page.locator("footer").getByTestId("special-hours-footer");
+  await expect(notice).toContainText("Horario especial");
+  await expect(notice.getByRole("listitem")).toHaveText(
+    ["Jueves 31 de diciembre: 9:00 a.m. – 5:00 p.m. Happy hour: 12:00 p.m. – 4:00 p.m.", "Viernes 1 de enero: cerrado"],
+    { useInnerText: true },
+  );
 });
 
 test("New Year notice disappears after the dates pass", async ({ page }) => {
@@ -92,6 +103,10 @@ test("New Year notice disappears after the dates pass", async ({ page }) => {
   await page.goto("/es/visit/");
   await expect(page.getByTestId("open-status").first()).toBeVisible();
   await expect(page.getByTestId("special-hours")).toHaveCount(0);
+  await expect(page.getByTestId("special-hours-footer")).toHaveCount(0);
+  await page.goto("/es/menu/");
+  await expect(page.locator("footer")).toContainText("9:00 a.m.");
+  await expect(page.getByTestId("special-hours-footer")).toHaveCount(0);
 });
 
 test("visit (es): address, hours, breakfast, happy hour, delivery, events, no transit", async ({ page }) => {
