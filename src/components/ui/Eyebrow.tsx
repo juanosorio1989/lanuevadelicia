@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`text-xs font-bold uppercase tracking-[0.12em] text-terra-700 ${className}`.trim()}>
+    <p className={`font-display text-[1.05rem] font-semibold text-terra-700 ${className}`.trim()}>
       {children}
     </p>
   );

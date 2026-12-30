@@ -18,6 +18,8 @@ Files: `src/app/globals.css`, `src/lib/fonts.ts`, `src/lib/palette.ts` (new), `s
 - Tests first: the token test lists the new values and checks every pair named in design-system.md at 4.5, and mango on
   blue at 3; palette cycles; Button test covers the two new variants.
 
+- Added 2026-12-30: `MenuItemCard` dish name uses `font-sans` (design-system.md, Type), or the font swap shifts the menu.
+
 ## Task 2: drawings
 
 Files: `scripts/build-art.mjs` (new), `public/art/*.svg` (new), `public/_headers`, `package.json` script `art`,

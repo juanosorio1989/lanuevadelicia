@@ -26,6 +26,8 @@ Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/component
 - `PageHeader` holds the H1, price note and PDF link. `MenuCategorySection` gets `colorIndex`; heading, rule and card edge
   use `--c` and `--t`. Rows stay plain. Sticky offsets untouched; the toolbar tests must pass as they are.
 - Dialogs and panel: tokens and shapes only.
+- `scripts/import-photos.ts` hard-codes the old green for the generated icons: update it to `#17452F` and regenerate only the
+  icons (favicon, `icon.png`, `apple-icon.png`); photos must not change.
 
 ## Task 6: other pages
 

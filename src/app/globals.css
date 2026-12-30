@@ -1,22 +1,35 @@
 @import "tailwindcss";
 
-/* Design tokens: spec 05. Light theme only. */
+/* Design tokens: docs/superpowers/specs/2026-12-30-colombia-redesign-design/design-system.md. Light theme only. */
 @theme {
-  --color-green-900: #253D30;
-  --color-cream-50: #F4EBDD;
-  --color-sand-100: #E8DCC8;
-  --color-terra-500: #C85E36; /* decorative only; small text and buttons use terra-700 */
-  --color-terra-700: #A2471F;
-  --color-charcoal-900: #252722;
-  --color-muted-600: #555555;
-  --color-star: #E9B44C;
-  --color-status-open: #6fcf7f; /* open-now dot on the dark green header/hero */
+  --color-green-900: #17452F;
+  --color-cream-50: #FFF6E4;
+  --color-sand-100: #F6E3BA;
+  --color-terra-500: #D8432A; /* decorative only; small text and buttons use terra-700 */
+  --color-terra-700: #B5371B;
+  --color-charcoal-900: #2A2118;
+  --color-muted-600: #5A5048;
+  --color-star: #FFB928;
+  --color-mango-400: #FFB928; /* no terra-700 text on it; on blue-700 only at 24px or larger */
+  --color-blue-700: #17599C;
+  --color-leaf-700: #276B3B;
+  --color-brown-800: #6B3A1C;
+  --color-night-950: #122B2B;
+  --color-status-open: #6FCF7F; /* open-now dot on dark backgrounds */
 
-  --font-display: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
-  --radius-card: 12px;
-  --radius-band: 14px;
+  --text-hero: clamp(2.6rem, 5.7vw, 5.1rem);
+  --text-hero--line-height: 1.02;
+  --text-page: clamp(2.1rem, 4.6vw, 3.6rem);
+  --text-page--line-height: 1.05;
+  --text-section: clamp(1.75rem, 3.9vw, 3.1rem);
+  --text-section--line-height: 1.05;
+
+  --radius-control: 12px;
+  --radius-card: 0px;
+  --radius-band: 0px;
 }
 
 html {
@@ -36,6 +49,9 @@ body {
   h1, h2, h3 {
     font-family: var(--font-display);
     color: var(--color-green-900);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 }
 
