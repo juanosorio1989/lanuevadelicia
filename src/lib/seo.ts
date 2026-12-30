@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { categories, menuItems } from "@/data/menu";
 import { restaurant } from "@/data/restaurant";
-import { nextClosedDates } from "@/lib/hours";
+import { nextClosedDates, nyIsoDate } from "@/lib/hours";
 import { routing } from "@/i18n/routing";
 import type { IsoWeekday, Locale } from "@/types/content";
 
@@ -61,6 +61,19 @@ export function buildMetadata(opts: { locale: Locale; path: PagePath; title: str
   };
 }
 
+/** The next two closed dates plus every special-hours date from today on, one entry per date (special wins). */
+function specialOpeningHours(now: Date) {
+  const today = nyIsoDate(now);
+  const byDate = new Map<string, { opens: string; closes: string }>();
+  const closed = { opens: "00:00", closes: "00:00" };
+  for (const d of nextClosedDates(now, restaurant.closedDates, 2)) byDate.set(d, closed);
+  for (const s of restaurant.specialHours)
+    if (s.date >= today) byDate.set(s.date, s.hours ? { opens: s.hours.open, closes: s.hours.close } : closed);
+  return [...byDate]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, times]) => ({ "@type": "OpeningHoursSpecification", ...times, validFrom: date, validThrough: date }));
+}
+
 export function restaurantJsonLd(locale: Locale): Record<string, unknown> {
   const a = restaurant.address;
   return {
@@ -85,13 +98,7 @@ export function restaurantJsonLd(locale: Locale): Record<string, unknown> {
       opens: h.open,
       closes: h.close,
     })),
-    specialOpeningHoursSpecification: nextClosedDates(new Date(), restaurant.closedDates, 2).map((d) => ({
-      "@type": "OpeningHoursSpecification",
-      opens: "00:00",
-      closes: "00:00",
-      validFrom: d,
-      validThrough: d,
-    })),
+    specialOpeningHoursSpecification: specialOpeningHours(new Date()),
     servesCuisine: "Colombian",
     priceRange: "$$",
     hasMenu: pageUrl(locale, "menu"),

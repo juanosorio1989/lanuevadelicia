@@ -35,7 +35,7 @@
 |---|----------|------------------------|
 | Q2 | The Google Place ID (ChIJ…), for the "leave a review" link, the directions `destination_place_id` and `geo` | "Leave a review" goes to the Maps listing; no `geo` |
 | Q3 | Do they take reservations? | **Answered 2026-11-15:** yes, by phone only, no minimum party size or notice ([menu search design](../2026-11-15-menu-search-design/README.md) §5) |
-| Q4 | Holiday closures or special hours? | **Answered 2026-11-15:** regular hours on holidays; closed every January 1 (same design page, §5) |
+| Q4 | Holiday closures or special hours? | **Answered 2026-11-15:** regular hours on holidays; closed every January 1 (same design page, §5). 2026-12-30: closes 5:00 p.m. on 2026-12-31, closed 2027-01-01; shown by a temporary, self-expiring notice ([plan](../../plans/2026-12-30-new-year-hours/README.md)) |
 | Q5 | Verified transit directions (subway/bus) | Leave them out |
 | Q6 | Do reviews really highlight "sabor casero" and "atención cálida"? | Drop that line |
 | Q7 | Fix the two calentado descriptions that look swapped or incomplete? | Publish the printed text (spelling fixed) |

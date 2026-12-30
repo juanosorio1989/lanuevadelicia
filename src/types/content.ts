@@ -66,6 +66,11 @@ export interface HoursRule {
   close: string;
 }
 export type Hours = HoursRule[];
+/** One-off dated hours (ISO date, New York); `null` = closed all day. */
+export interface SpecialHours {
+  date: string;
+  hours: { open: string; close: string } | null;
+}
 export interface Restaurant {
   name: string;
   address: {
@@ -86,6 +91,8 @@ export interface Restaurant {
   deliveryRange: { freeMiles: number; maxMiles: number };
   /** Days the restaurant is closed every year (1-based month). */
   closedDates: ClosedDate[];
+  /** One-off exceptions; an entry wins over `closedDates` and the weekly `hours` on its date. */
+  specialHours: SpecialHours[];
   /**
    * Quote pricing in thousandths of a percent so cent math is exact: 8875 = 8.875%, 4000 = 4%.
    * `toGoFeeCents` feeds only the quote's to-go note; it is never added to totals.

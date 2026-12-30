@@ -25,3 +25,18 @@ export function dayRange(days: IsoWeekday[], locale: Locale): string {
 }
 
 export const capitalize = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/**
+ * Weekday, day and month of an ISO date: 'Jueves 31 de diciembre' / 'Thursday, December 31'.
+ * Formatted in UTC so the machine zone cannot shift the day.
+ */
+export function formatDayDate(iso: string, locale: Locale): string {
+  const s = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
+  return capitalize(locale === "es" ? s.replace(",", "") : s);
+}
+
+/** Fills `{name}` placeholders in a raw message; these strings use no other ICU syntax. */
+export const fill = (template: string, values: Record<string, string>): string =>
+  template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");

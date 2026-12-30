@@ -75,6 +75,25 @@ test("open status is closed on January 1", async ({ page }) => {
   await expect(page.getByTestId("open-status").first()).toHaveText("Cerrado · abre mañana a las 9:00 a.m.");
 });
 
+test("New Year hours: early close and notice on December 31", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-31T12:00:00-05:00"));
+  await page.goto("/es/visit/");
+  await expect(page.getByTestId("open-status").first()).toContainText("5:00 p.m.");
+  const notice = page.locator("main").getByTestId("special-hours");
+  await expect(notice).toContainText("Horario especial");
+  await expect(notice.getByRole("listitem")).toHaveText([
+    "Jueves 31 de diciembre: 9:00 a.m. – 5:00 p.m.",
+    "Viernes 1 de enero: cerrado",
+  ]);
+});
+
+test("New Year notice disappears after the dates pass", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-02T12:00:00-05:00"));
+  await page.goto("/es/visit/");
+  await expect(page.getByTestId("open-status").first()).toBeVisible();
+  await expect(page.getByTestId("special-hours")).toHaveCount(0);
+});
+
 test("visit (es): address, hours, breakfast, happy hour, delivery, events, no transit", async ({ page }) => {
   await page.goto("/es/visit/");
   await expect(page.locator("h1")).toHaveCount(1);

@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-12-17.
+Updated 2026-12-30.
 
 ## Done
 
@@ -54,6 +54,10 @@ Updated 2026-12-17.
   `docs/superpowers/plans/2026-12-16-quote-stepper/`): a menu, home or dish-dialog dish already in the quote shows a
   `− n +` stepper in place of "Agregar" (same size, no layout shift); "−" lowers the only line or opens the panel when
   there are two or more. Verified on the branch preview on a phone.
+- 2026-12-30, branch `new-year-hours` (plan `docs/superpowers/plans/2026-12-30-new-year-hours/`): one-off hours in
+  `restaurant.specialHours` (closes 5:00 p.m. on 2026-12-31, closed 2027-01-01) drive the open badge and the JSON-LD; a
+  notice above the hours table lists them from 7 days before and disappears by itself after each date. Must be in
+  production before December 31.
 
 ## Deployed
 
