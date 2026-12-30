@@ -26,6 +26,7 @@ if (!existsSync("out/la-nueva-delicia-menu.pdf")) errors.push("missing out/la-nu
 requireFile(
   "out/_headers",
   "/_next/static/*",
+  "/art/*",
   "/la-nueva-delicia-menu.pdf",
   "immutable",
   "X-Content-Type-Options: nosniff",
@@ -35,6 +36,9 @@ requireFile(
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
   "frame-src https://www.google.com https://maps.google.com",
 );
+for (const art of ["chambrana", "coffee", "flowers", "hills", "town-night", "town"]) {
+  if (!existsSync(`out/art/${art}.svg`)) errors.push(`missing out/art/${art}.svg`);
+}
 if (existsSync("out/fr")) errors.push("out/fr must not exist");
 
 if (errors.length) {

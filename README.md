@@ -11,7 +11,7 @@ Node 22 is the target (`.nvmrc`); Node >= 20.9 works.
 |---------|--------------|
 | `npm run dev` | Dev server |
 | `npm run build` | Validates content (`prebuild`: `tests/unit/data.test.ts`), static export to `out/`, then `next-image-export-optimizer` writes the WebP variants to `out/nextImageExportOptimizer/` (about 30 s) |
-| `npm run check:out` | Checks the shape of `out/` (redirect, locales, 404, and the content of `_headers` / `_redirects`) |
+| `npm run check:out` | Checks the shape of `out/` (redirect, locales, 404, the drawings, and the content of `_headers` / `_redirects`) |
 | `npm run check:links` | Crawls `out/**/*.html` and fails on any broken internal `href`/`src` or `#id` (including same-page `#id` links) |
 | `npm run check:ga` | Builds once with `NEXT_PUBLIC_GA_ID=G-TEST123` and checks the gtag loader is in the HTML; moves `out/` aside and restores it, so run it on its own |
 | `npm run serve:out` | Serves `out/` on http://localhost:4173 (plain `serve`) |
@@ -22,6 +22,7 @@ Node 22 is the target (`.nvmrc`); Node >= 20.9 works.
 | `npm run lhci` | Lighthouse (mobile, devtools throttling) on `/es/`, `/es/menu/`, `/en/`, `/es/catering/` against `out/`; needs Chrome (`CHROME_PATH` if it is not on the default path). Budgets in `lighthouserc.json` |
 | `npm run lhci:simulate` | Same for `/es/` only with Lighthouse's default simulated throttling (what PageSpeed Insights shows); LCP <= 2.5 s at warn level, so it never fails. CI runs it with `continue-on-error`. Config: `lighthouserc.simulate.json` |
 | `npm run photos` | Re-imports the approved photos from `assets-inbox/` (not committed) into `public/images/` (long side 2400px, JPEG q82, EXIF-oriented, no metadata), regenerates `src/data/photos.ts` and the favicon and app icons. The approved list is `scripts/photo-manifest.ts` |
+| `npm run art` | Rewrites the drawings in `public/art/` (`scripts/build-art.mjs`, ported from the redesign mockup; no dependency). Commit the result; `tests/unit/art.test.ts` fails if the files and the script differ. An SVG used as an image cannot load fonts, so lettering is drawn as paths |
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript (also checks `functions/`) |
 
 First time: `npm install && npx playwright install chromium`.

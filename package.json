@@ -13,6 +13,7 @@
     "check:out": "node scripts/check-out.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:ga": "node scripts/check-ga.mjs",
+    "art": "node scripts/build-art.mjs",
     "lhci": "lhci autorun",
     "lhci:simulate": "lhci autorun --config=lighthouserc.simulate.json",
     "ci": "npm run typecheck && npm run lint && npm test && NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build && npm run check:out && npm run check:links && npm run e2e",
