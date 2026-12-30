@@ -504,3 +504,48 @@ test.describe("look", () => {
     for (const radius of await buttons.evaluateAll((els) => els.map((e) => getComputedStyle(e).borderRadius))) expect(radius).toBe("12px");
   });
 });
+
+for (const width of [320, 390]) {
+  test(`${width}px: the menu page header is compact and its text stays on the sky`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    for (const l of ["es", "en"]) {
+      await page.goto(`/${l}/menu/`);
+      await page.evaluate(() => document.fonts.ready);
+      const m = await page.getByRole("heading", { level: 1 }).evaluate((h1) => {
+        const header = h1.parentElement!.parentElement!;
+        const box = header.getBoundingClientRect();
+        const lead = h1.nextElementSibling!;
+        const strip = header.querySelector("[aria-hidden='true']")!.getBoundingClientRect().height;
+        return {
+          height: box.height,
+          line: parseFloat(getComputedStyle(lead).lineHeight),
+          textBottom: h1.parentElement!.getBoundingClientRect().bottom,
+          // The highest ridge stands 65% of the strip above its bottom edge.
+          ridges: box.bottom - strip * 0.65,
+        };
+      });
+      expect(m.height, l).toBeLessThanOrEqual(230 + m.line);
+      expect(m.textBottom, l).toBeLessThanOrEqual(m.ridges);
+    }
+  });
+}
+
+for (const [width, height] of [[1366, 900], [1900, 1000]]) {
+  test(`${width}x${height}: a pasted term with no results leaves the message clear of the toolbar`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/es/menu/");
+    const box = page.getByRole("searchbox");
+    await expect(box).toBeVisible();
+    const message = page.getByTestId("menu-no-results");
+    const clearance = () =>
+      message.evaluate((e) => e.getBoundingClientRect().top - document.querySelector("[data-testid=menu-toolbar]")!.getBoundingClientRect().bottom);
+    await page.getByTestId("menu-chips").getByRole("link", { name: "Pescados y mariscos" }).click();
+    await box.fill("zzzz");
+    await expect.poll(clearance).toBeGreaterThanOrEqual(-1);
+    // Again from further down the short page, with the message already shown.
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await box.fill("qqqq");
+    await expect.poll(clearance).toBeGreaterThanOrEqual(-1);
+    await expect(box).toBeFocused();
+  });
+}

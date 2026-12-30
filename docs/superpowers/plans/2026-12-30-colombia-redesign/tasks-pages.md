@@ -56,6 +56,17 @@ Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/component
 - `scripts/import-photos.ts` hard-codes the old green for the generated icons: update it to `#17452F` and regenerate only the
   icons (favicon, `icon.png`, `apple-icon.png`); photos must not change.
 
+**Task 5 review decisions (2026-12-30):**
+
+- `PageHeader` on phones: bottom padding `max(88px,11vw)` and hills strip `max(88px,15vw)`, so the menu header is within
+  230px plus wrapped text. Every page with `PageHeader` inherits it.
+- The "no results" message must clear the toolbar when an unmatched term is set in one step (paste) after scrolling. The
+  taller header exposed it, so it is fixed in this task.
+- Not in this redesign (same on `main`, a behavior change): below `lg`, tapping a chip and then swiping the chip row for
+  the first time highlights the previous category. Suggested later fix: `CategoryChips.tsx:77`, `stackBottom + 36`, with
+  an e2e test.
+- The `hills.svg` preload stays (LCP 1.7 s against 2.7 s without).
+
 ## Task 6: other pages
 
 Files: `src/app/[locale]/{specials,our-story,visit,catering,privacy}/page.tsx`, `src/app/not-found.tsx`,

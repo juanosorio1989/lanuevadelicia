@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Search, X } from "lucide-react";
 import { TrackedLink } from "@/components/layout/TrackedLink";
 import { track } from "@/lib/analytics";
@@ -46,6 +46,14 @@ function applyFilter(query: string): { visibleSections: Set<string>; count: numb
   return { visibleSections, count };
 }
 
+/** Scrolls up so `el` sits right under the toolbar's stuck position, if it is above it. */
+function scrollClearOf(bar: HTMLElement, el: Element) {
+  // The toolbar's stuck position (it may have scrolled off with a page that just got short).
+  const stuckBottom = parseFloat(getComputedStyle(bar).top) + bar.getBoundingClientRect().height;
+  const gap = el.getBoundingClientRect().top - stuckBottom;
+  if (gap < 0) window.scrollTo({ top: window.scrollY + gap, behavior: "instant" });
+}
+
 /**
  * The sticky block under the header: search box (JS only), swipe hint and category chips.
  * It measures its own height and publishes `--menu-sticky-offset` on its parent, so section anchors clear it
@@ -62,6 +70,7 @@ export function MenuToolbar({
 }) {
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const noResults = useRef<HTMLParagraphElement>(null);
   const [query, setQuery] = useState("");
   const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(new Set());
   const [count, setCount] = useState(0);
@@ -99,13 +108,7 @@ export function MenuToolbar({
     setHiddenIds(new Set(chips.map((c) => c.id).filter((id) => !visibleSections.has(id))));
     // Typing deep in the page: bring the results up so they sit right under the toolbar.
     const list = document.querySelector("[data-menu-list]");
-    const bar = root.current;
-    if (list && bar) {
-      // The toolbar's stuck position (it may have scrolled off with a page that just got short).
-      const stuckBottom = parseFloat(getComputedStyle(bar).top) + bar.getBoundingClientRect().height;
-      const gap = list.getBoundingClientRect().top - stuckBottom;
-      if (gap < 0) window.scrollTo({ top: window.scrollY + gap, behavior: "instant" });
-    }
+    if (list && root.current) scrollClearOf(root.current, list);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       const term = next.trim().toLowerCase();
@@ -120,6 +123,12 @@ export function MenuToolbar({
     change("");
     input.current?.focus();
   };
+
+  // The message and the collapsed chip row exist only after React commits, when the browser has already clamped the
+  // scroll to the now-short page: check the message itself then, before paint.
+  useLayoutEffect(() => {
+    if (root.current && noResults.current) scrollClearOf(root.current, noResults.current);
+  }, [query]);
 
   const searching = query.trim() !== "";
   const status = !searching
@@ -210,7 +219,7 @@ export function MenuToolbar({
         <CategoryChips chips={chips} label={labels.chips} swipeHint={labels.swipeHint} hiddenIds={hiddenIds} />
       </div>
       {mounted && searching && count === 0 && (
-        <p data-testid="menu-no-results" className="mx-auto max-w-6xl px-4 py-8 text-center md:px-8">
+        <p ref={noResults} data-testid="menu-no-results" className="mx-auto max-w-6xl px-4 py-8 text-center md:px-8">
           {labels.noResults} {labels.noResultsCall}{" "}
           <TrackedLink
             href={phone.href}

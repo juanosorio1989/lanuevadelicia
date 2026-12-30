@@ -6,7 +6,7 @@ with `town-night.svg` standing on its top edge; below `lg`
 its color also fills the body padding behind the bottom bar (a shadow, no extra scroll height).
 
 **Interior page header** (`PageHeader`): sky gradient (#A9DCEE to #FFF0BD), H1, lead, `hills.svg` at the bottom. Compact on
-phones (at most 230px high plus wrapped text) so content starts soon. Used by menu, specials, story, visit, catering,
+phones (at most 230px high plus wrapped text, with an 88px strip of hills) so content starts soon. Used by menu, specials, story, visit, catering,
 privacy and the 404. It preloads `hills.svg`: on phones it is the largest paint (on `/menu/` LCP 1.7 s against 2.6 s
 without).
 
