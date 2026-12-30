@@ -16,6 +16,8 @@
   --color-brown-800: #6B3A1C;
   --color-night-950: #122B2B;
   --color-status-open: #6FCF7F; /* open-now dot on dark backgrounds */
+  --color-sky-top: #A9DCEE; /* sky gradient of the page header */
+  --color-sky-bottom: #FFF0BD;
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;

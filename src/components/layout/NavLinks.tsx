@@ -19,8 +19,8 @@ export function NavLinks({ locale, labels }: { locale: string; labels: NavLabels
             key={item.key}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`${xlOnly ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center rounded-full px-2 text-sm whitespace-nowrap xl:px-3 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 ${
-              active ? "font-bold" : ""
+            className={`${xlOnly ? "hidden xl:inline-flex" : "inline-flex"} min-h-11 items-center rounded-control px-2 text-sm whitespace-nowrap xl:px-3 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50 ${
+              active ? "font-bold underline decoration-mango-400 decoration-[3px] underline-offset-[6px]" : ""
             }`}
           >
             {labels[item.key]}

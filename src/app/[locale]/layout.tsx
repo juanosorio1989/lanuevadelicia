@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { Chambrana } from "@/components/layout/Chambrana";
 import { FocusReveal } from "@/components/layout/FocusReveal";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -38,6 +39,7 @@ export default async function LocaleLayout({
       <body className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <SkipLink />
         <Header />
+        <Chambrana />
         <main id="main" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>

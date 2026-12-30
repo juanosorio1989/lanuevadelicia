@@ -64,3 +64,44 @@ describe("drawings", () => {
     });
   });
 });
+
+describe("hills.svg palms and ridge", () => {
+  const svg = () => readFileSync(join(artDir, "hills.svg"), "utf8");
+  // A trunk is a vertical stroke in the trunk color: M{x} {base}V{crown}.
+  const trunks = () =>
+    [...svg().matchAll(/<path d="M([\d.]+) ([\d.]+)V(-?[\d.]+)" stroke="#efe9d6"/g)].map((m) => ({
+      x: Number(m[1]),
+      base: Number(m[2]),
+      crown: Number(m[3]),
+    }));
+
+  it("runs every trunk past the bottom edge", () => {
+    expect(trunks()).toHaveLength(9);
+    for (const t of trunks()) expect(t.base, `palm at x=${t.x}`).toBeGreaterThanOrEqual(240);
+  });
+
+  it("keeps the crowns where they were, with a taller palm at x=104", () => {
+    expect(Object.fromEntries(trunks().map((t) => [t.x, t.crown]))).toEqual({
+      850: 146.5, 890: 130.5, 935: 158.5, 48: 166, 104: 160, 1450: 51, 1520: 79.5, 1572: 35, 1392: 114,
+    });
+  });
+
+  it("cuts no crown at the top", () => {
+    // Fronds are two quadratic curves: "M{x} {y0}Q{cx} {c1} {X} {Y}Q{cx} {c2} {x} {y0}".
+    const fronds = [
+      ...svg().matchAll(/<path d="M[\d.]+ (-?[\d.]+)Q[\d.]+ (-?[\d.]+) [\d.]+ (-?[\d.]+)Q[\d.]+ (-?[\d.]+) [\d.]+ -?[\d.]+" fill=/g),
+    ];
+    expect(fronds).toHaveLength(90);
+    // The lowest y a quadratic curve reaches (not its control point).
+    const top = (a: number, c: number, b: number) => (c < a && c < b ? (a * b - c * c) / (a - 2 * c + b) : Math.min(a, b));
+    for (const [, ...ys] of fronds) {
+      const [y0, c1, y1, c2] = ys.map(Number);
+      expect(Math.min(top(y0, c1, y1), top(y1, c2, y0))).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it("has no corner in the far ridge at x=720", () => {
+    expect(svg()).toContain("T720 345Q900 315 1080 350");
+    expect(readFileSync(join(artDir, "town.svg"), "utf8")).toContain("T720 345Q900 290 1080 350");
+  });
+});

@@ -10,7 +10,7 @@ import { TrackedLink } from "./TrackedLink";
 
 const linkClass =
   "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50";
-const labelClass = "mb-1 text-xs font-bold uppercase tracking-[0.12em] text-sand-100";
+const labelClass = "mb-1 text-xs font-bold uppercase tracking-[0.12em] text-mango-400";
 
 function dayRange(days: number[], locale: Locale): string {
   // 2024-01-01 is a Monday, so ISO weekday n maps to day n of that month.
@@ -25,10 +25,15 @@ export async function Footer() {
   const locale = (await getLocale()) as Locale;
 
   return (
-    <footer className="bg-charcoal-900 text-cream-50">
+    <footer className="bg-night-950 text-cream-50">
+      {/* The town at night stands on the footer, over the page background; drawn 1px low to avoid a hairline. */}
+      <div
+        aria-hidden="true"
+        className="aspect-[1600/330] min-h-[190px] w-full bg-cream-50 bg-[url(/art/town-night.svg)] bg-[length:max(100%,1100px)_auto] bg-[position:center_bottom_-1px] bg-no-repeat"
+      />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2 md:px-8 lg:grid-cols-4">
         <div>
-          <p className="font-display text-xl font-bold">{restaurant.name}</p>
+          <p className="font-display text-xl font-extrabold text-mango-400">{restaurant.name}</p>
           <p className={`${labelClass} mt-4`}>{t("address")}</p>
           <TrackedLink
             href={directionsUrl()}

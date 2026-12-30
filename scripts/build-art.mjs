@@ -116,7 +116,7 @@ const NEAR_RIDGE = "M0 425Q260 325 620 435T1240 430T1600 395";
 const mist = (id) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
 
-const middleRidge = `<path d="${MIDDLE_RIDGE}V700H0Z" fill="#569a72"/><path d="${MIDDLE_RIDGE}V430H0Z" fill="url(#mist)"/>`;
+const ridge = (d) => `<path d="${d}V700H0Z" fill="#569a72"/><path d="${d}V430H0Z" fill="url(#mist)"/>`;
 
 function nearRidge() {
   let rows = "";
@@ -180,7 +180,7 @@ function landscape() {
     // Nevado del Ruiz
     `<g transform="translate(-385 38)"><path d="M760 330Q900 262 1010 214Q1050 188 1100 186L1140 192L1190 184Q1240 188 1290 220Q1400 270 1560 330Z" fill="#8fb9c4"/><path d="M968 234Q1050 188 1100 186L1140 192L1190 184Q1240 188 1306 228Q1280 226 1262 244Q1236 222 1208 240Q1180 220 1150 244Q1112 218 1084 240Q1050 222 1030 246Q1000 228 968 234Z" fill="#fff"/></g>` +
     `<path d="M0 285Q130 225 280 275Q420 320 560 280Q700 240 850 295Q1010 340 1160 300Q1330 250 1600 300V700H0Z" fill="#86b8a5"/><path d="M0 285Q130 225 280 275Q420 320 560 280Q700 240 850 295Q1010 340 1160 300Q1330 250 1600 300V390H0Z" fill="url(#mist)"/>` +
-    middleRidge + palm(850, 450, 105, 0.7) + palm(890, 455, 135, 0.75) + palm(935, 455, 95, 0.65) +
+    ridge(MIDDLE_RIDGE) + palm(850, 450, 105, 0.7) + palm(890, 455, 135, 0.75) + palm(935, 455, 95, 0.65) +
     nearRidge() + palms +
     town(662) +
     `<rect y="660" width="1600" height="40" fill="#b9ab94"/><path d="M0 668H1600M0 684H1600" stroke="#9d8f78" stroke-width="3" stroke-dasharray="26 7"/>` +
@@ -191,15 +191,17 @@ function nightTown() {
   return `<path d="M0 150Q200 50 480 110T1000 100T1600 70V330H0Z" fill="#569a72"/><path d="M0 190Q300 90 640 160T1200 140T1600 150V330H0Z" fill="#2a7343"/>${town(330, true)}`;
 }
 
-// The landscape's two nearer ridges, raised by 230 to fit a 240px strip. Palms keep their places but are 0.7 as
-// tall, so that no crown is cut.
+// The landscape's two nearer ridges, raised by 230 to fit a 240px strip. Palm crowns sit where they would be with
+// palms 0.7 as tall (the one at x=104 is taller, to clear the near ridge), so no crown is cut at the top; every trunk
+// runs past the bottom edge. The far ridge has its own control point at x=900, which removes a corner at x=720.
 function hills() {
-  const palms = (list) => list.map(([x, y, h, s = 1]) => palm(x, y - 230, h * 0.7, s)).join("");
+  const palms = (list) =>
+    list.map(([x, y, h, s = 1, tall = 0.7]) => palm(x, 250, 250 - (y - 230 - h * tall), s)).join("");
   return `<defs>${mist("mist")}${HILL_CLIP}</defs>` +
-    `<g transform="translate(0 -230)">${middleRidge}</g>` +
+    `<g transform="translate(0 -230)">${ridge(MIDDLE_RIDGE.replace("Q900 290", "Q900 315"))}</g>` +
     palms([[850, 450, 105, 0.7], [890, 455, 135, 0.75], [935, 455, 95, 0.65]]) +
     `<g transform="translate(0 -230)">${nearRidge()}</g>` +
-    palms([[48, 480, 120, 0.9], [104, 470, 80, 0.8], [1450, 470, 270, 1.1], [1520, 460, 215], [1572, 475, 300, 1.1], [1392, 470, 180, 0.9]]);
+    palms([[48, 480, 120, 0.9], [104, 470, 80, 0.8, 1], [1450, 470, 270, 1.1], [1520, 460, 215], [1572, 475, 300, 1.1], [1392, 470, 180, 0.9]]);
 }
 
 // The turned-wood balcony rail of the Eje Cafetero.

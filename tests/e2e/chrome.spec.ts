@@ -269,3 +269,60 @@ test("gallery is hidden from navigation in both languages", async ({ page }) => 
     }
   }
 });
+
+test.describe("redesign chrome", () => {
+  const MANGO = "rgb(255, 185, 40)";
+
+  for (const [width, height] of [[390, 844], [1280, 800]] as const) {
+    test(`${width}px: the chambrana strip sits under the header and scrolls away with the page`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/es/");
+      const strip = page.locator("header + div[aria-hidden='true']");
+      const header = (await page.getByRole("banner").boundingBox())!;
+      const box = (await strip.boundingBox())!;
+      expect(box.height).toBe(22);
+      expect(box.width).toBe(width);
+      expect(box.y).toBeCloseTo(header.y + header.height, 0);
+      await expect(strip).toHaveCSS("position", "static");
+      await expect(strip).toHaveCSS("background-image", /\/art\/chambrana\.svg/);
+    });
+  }
+
+  test("directions is mango and the current nav item has a mango underline", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/es/menu/");
+    const header = page.getByRole("banner");
+    await expect(header.getByRole("link", { name: "Cómo llegar" })).toHaveCSS("background-color", MANGO);
+    const active = header.getByRole("navigation").locator('a[aria-current="page"]');
+    await expect(active).toHaveCSS("text-decoration-line", "underline");
+    await expect(active).toHaveCSS("text-decoration-color", MANGO);
+    await expect(active).toHaveCSS("text-decoration-thickness", "3px");
+    await expect(active).toHaveCSS("font-weight", "700");
+  });
+
+  test("the mobile nav has a chambrana strip under the close button", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/es/");
+    await page.getByTestId("menu-button").click();
+    const dialog = page.locator("dialog[open]");
+    const strip = dialog.locator("div[aria-hidden='true']");
+    const close = (await dialog.getByRole("button", { name: "Cerrar menú" }).boundingBox())!;
+    const box = (await strip.boundingBox())!;
+    expect(box.height).toBe(22);
+    expect(box.y).toBeGreaterThanOrEqual(close.y + close.height);
+    expect((await dialog.locator("nav").boundingBox())!.y).toBeGreaterThanOrEqual(box.y + box.height);
+  });
+
+  for (const [width, height, townHeight] of [[390, 844, 190], [1280, 800, 264]] as const) {
+    test(`${width}px: the night town stands on the footer`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/es/");
+      const town = page.getByRole("contentinfo").locator("> div[aria-hidden='true']");
+      await expect(town).toHaveCSS("background-image", /\/art\/town-night\.svg/);
+      const box = (await town.boundingBox())!;
+      expect(box.width).toBe(width);
+      expect(box.height).toBeCloseTo(townHeight, 0);
+      expect(box.y).toBeCloseTo((await page.getByRole("contentinfo").boundingBox())!.y, 0);
+    });
+  }
+});
