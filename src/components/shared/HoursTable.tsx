@@ -8,16 +8,17 @@ import { specialHoursLabels } from "./special-hours-labels";
 import { SpecialHoursLive } from "./SpecialHoursLive";
 
 /** Opening hours from data. The title is the table caption; pass showTitle={false} and labelledBy (the heading's id) where the page has its own heading. Server-rendered, no status badge (see OpenStatus). */
-export async function HoursTable({ locale, className = "", showTitle = true, labelledBy }: { locale: Locale; className?: string; showTitle?: boolean; labelledBy?: string }) {
+export async function HoursTable({ locale, className = "", showTitle = true, labelledBy, noticeAfter = false }: { locale: Locale; className?: string; showTitle?: boolean; labelledBy?: string; noticeAfter?: boolean }) {
   const t = await getTranslations({ locale, namespace: "hours" });
   const label = (days: IsoWeekday[]) => capitalize(dayRange(days, locale));
   const cell = "border-b-2 border-sand-100 py-2.5 align-top";
   const head = `${cell} pr-4 text-left font-normal`;
   const value = `${cell} text-right`;
+  const notice = <SpecialHoursLive locale={locale} labels={await specialHoursLabels(locale)} />;
 
   return (
     <div className={className || undefined}>
-      <SpecialHoursLive locale={locale} labels={await specialHoursLabels(locale)} />
+      {!noticeAfter && notice}
       <table className="w-full text-sm sm:text-base" aria-labelledby={labelledBy}>
         {showTitle && (
           <caption className="mb-1 text-left text-xs font-bold uppercase tracking-wider text-muted-600">{t("title")}</caption>
@@ -63,6 +64,8 @@ export async function HoursTable({ locale, className = "", showTitle = true, lab
           ))}
         </ul>
       </div>
+      {/* /visit/: the notice only appears after mount, so it goes last, where it moves little of what is on screen. */}
+      {noticeAfter && <div className="*:mt-3 *:mb-0">{notice}</div>}
     </div>
   );
 }

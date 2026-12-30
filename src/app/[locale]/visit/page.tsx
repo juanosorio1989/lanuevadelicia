@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata, restaurantJsonLd } from "@/lib/seo";
 import { MapPin, Phone } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { TrackedLink } from "@/components/layout/TrackedLink";
 import { PhoneOrder } from "@/components/shared/PhoneOrder";
 import { HoursTable } from "@/components/shared/HoursTable";
@@ -30,14 +31,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const cta = await getTranslations({ locale, namespace: "cta" });
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-6 pb-10 md:grid-cols-[1fr_1.3fr] md:px-8 md:pt-8">
+    <>
       <JsonLd data={restaurantJsonLd(locale)} />
+      <PageHeader title={t("title")}>
+        <p className="mt-2 max-w-2xl text-lg font-bold text-charcoal-900">{restaurant.address.oneLine}</p>
+        {/* The status appears after mount: its line is reserved so nothing below moves. */}
+        <div className="mt-2 min-h-7">
+          <OpenStatus locale={locale} tone="light" className="text-green-900" />
+        </div>
+      </PageHeader>
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-12 md:grid-cols-[1fr_1.3fr] md:px-8">
       <div>
-        <h1 className="text-[1.75rem] md:text-4xl">{t("title")}</h1>
-        <p className="mt-2 text-lg font-bold">{restaurant.address.oneLine}</p>
-        <OpenStatus locale={locale} tone="light" className="mt-2 text-green-900" />
-        <h2 id="hours-title" className="mt-5 text-xl">{t("hoursTitle")}</h2>
-        <HoursTable locale={locale} className="my-2" showTitle={false} labelledBy="hours-title" />
+        <h2 id="hours-title" className="text-[1.5rem] text-blue-700">{t("hoursTitle")}</h2>
+        <HoursTable locale={locale} className="my-2" showTitle={false} labelledBy="hours-title" noticeAfter />
         <div className="mt-4 flex flex-wrap gap-3">
           <TrackedLink href={directionsUrl()} event="click_directions" params={{ location: "visit" }} external variant="primary">
             <MapPin aria-hidden="true" size={18} />
@@ -67,15 +73,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </TrackedLink>
         </p>
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         <Img
           photo={getPhoto("restaurant/fachada-dia")}
           locale={locale}
           sizes="(min-width: 768px) 56vw, 100vw"
-          className="h-auto w-full rounded-card"
+          className="h-auto w-full border-10 border-white outline-7 outline-blue-700 outline-solid"
         />
         <MapEmbed locale={locale} location="visit" />
       </div>
     </div>
+    </>
   );
 }

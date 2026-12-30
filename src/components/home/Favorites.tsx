@@ -54,7 +54,7 @@ export async function Favorites({ locale }: { locale: Locale }) {
           {featured.map((item, index) => (
             <li
               key={item.id}
-              className="relative w-[max(78%,16rem)] shrink-0 snap-center pt-[26px] before:absolute before:inset-x-[-6px] before:top-0 before:h-[26px] before:rounded-t-[5px] before:bg-[repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-terra-700)_65%,var(--color-brown-800))_0_15px,var(--color-brown-800)_15px_20px)] before:content-[''] md:w-auto"
+              className="house-roof w-[max(78%,16rem)] shrink-0 snap-center md:w-auto"
             >
               <DishCard
                 item={item}

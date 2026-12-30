@@ -31,12 +31,16 @@ it (4px main, 2px trim), photo cards with a 6px bottom edge in the same two colo
 inside green, clear of the edge. Text rows, category notes and subcategory headings stay as they were. Search box,
 chips, sticky behavior and offsets unchanged; only their corners (`rounded-control`).
 
-**Specials.** Framed flyers; today's card in mango with its badge.
+**Specials.** Framed flyers, each in its weekday's section color; today's card in mango with its badge, its text only
+green or charcoal.
 
-**Story.** The town landscape under the header, then the text and photo, then the three "what to expect" cards as house
+**Story.** The town landscape under the header (a chambrana rail parts it from the header's hills), then the text and photo, then the three "what to expect" cards as house
 fronts, then the green call to action.
 
-**Visit, catering, privacy, 404.** `PageHeader` and the new tokens; same content and form.
+**Visit, catering, privacy, 404.** `PageHeader` and the new tokens; same content and form. On `/visit/` the address and
+open status sit in the header (the status line is reserved), and the temporary special-hours notice goes after the happy
+hour card instead of above the table: it appears only after mount, and there it keeps layout shift under 0.05 without
+leaving a gap on the days it is absent. The 404 has no site header; its chambrana strip sits above the `PageHeader`.
 
 **Quote panel, choice picker, dish dialog.** New tokens and shapes, same layout. The quote control has a white background
 so it reads on colored plinths, and the stepper keeps the exact size of the button.

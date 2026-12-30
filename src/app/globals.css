@@ -82,6 +82,32 @@ body {
   }
 }
 
+/* The town landscape under the story page's header. The drawing is 1600x700 with a transparent sky; it is at least
+   1000px wide, and the band is tall enough to keep the Nevado. */
+.town-band {
+  height: clamp(20.625rem, 36vw, 44rem);
+  background:
+    url(/art/town.svg) center bottom -1px / max(100%, 1000px) auto no-repeat,
+    linear-gradient(var(--color-sky-top), var(--color-sky-bottom) 66%);
+}
+
+/* House front (home favorites, story cards): a tiled roof that sits over the card's top edge. */
+@utility house-roof {
+  position: relative;
+  padding-top: 26px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -6px;
+    left: -6px;
+    height: 26px;
+    border-radius: 5px 5px 0 0;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-terra-700) 65%, var(--color-brown-800)) 0 15px, var(--color-brown-800) 15px 20px);
+  }
+}
+
 /* Home hero window (HeroWindow). The resting transform is the open shutter, so without animation support, or with
    reduced motion, they are simply open; the animation only plays from closed (`none`) to that. */
 .shutter {

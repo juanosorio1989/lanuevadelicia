@@ -350,6 +350,8 @@ test.describe("redesign chrome", () => {
       await page.goto("/es/");
       const town = page.getByRole("contentinfo").locator("> div[aria-hidden='true']");
       await expect(town).toHaveCSS("background-image", /\/art\/town-night\.svg/);
+      // Hydration adds today's flyer above the footer: wait for it, or it moves the footer between the two boxes.
+      await expect(page.getByTestId("today-special").locator("img")).toBeAttached();
       const box = (await town.boundingBox())!;
       expect(box.width).toBe(width);
       expect(box.height).toBeCloseTo(townHeight, 0);

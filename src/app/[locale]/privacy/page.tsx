@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { restaurant } from "@/data/restaurant";
 import type { Locale } from "@/types/content";
 
@@ -33,9 +34,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-6 pb-10 md:px-8 md:pt-8">
-      <h1 className="text-[1.75rem] md:text-4xl">{t("title")}</h1>
-      <p className="mt-1.5 text-muted-600">{t("lead")}</p>
+    <>
+      <PageHeader title={t("title")} lead={t("lead")} />
+      <div className="mx-auto max-w-6xl px-4 pt-2 pb-12 md:px-8">
+      <div className="max-w-3xl">
       {sections.map(([title, body]) => (
         <section key={title} className="mt-6">
           <h2 className="text-xl">{t(title)}</h2>
@@ -58,6 +60,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           })}
         </p>
       </section>
-    </div>
+      </div>
+      </div>
+    </>
   );
 }
