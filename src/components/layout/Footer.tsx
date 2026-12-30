@@ -1,4 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { specialHoursLabels } from "@/components/shared/special-hours-labels";
+import { SpecialHoursLive } from "@/components/shared/SpecialHoursLive";
 import { restaurant } from "@/data/restaurant";
 import type { Locale } from "@/i18n/routing";
 import { formatTime } from "@/lib/hours";
@@ -44,6 +46,7 @@ export async function Footer() {
         </div>
         <div>
           <p className={labelClass}>{t("hours")}</p>
+          <SpecialHoursLive locale={locale} labels={await specialHoursLabels(locale)} tone="dark" />
           <ul className="text-sm">
             {restaurant.hours.map((h) => (
               <li key={h.days.join()}>

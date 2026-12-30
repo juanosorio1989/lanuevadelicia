@@ -4,6 +4,7 @@ import { restaurant } from "@/data/restaurant";
 import { capitalize, dayRange, formatPrice } from "@/lib/format";
 import { formatTime } from "@/lib/hours";
 import type { IsoWeekday, Locale } from "@/types/content";
+import { specialHoursLabels } from "./special-hours-labels";
 import { SpecialHoursLive } from "./SpecialHoursLive";
 
 /** Opening hours from data. The title is the table caption; pass showTitle={false} and labelledBy (the heading's id) where the page has its own heading. Server-rendered, no status badge (see OpenStatus). */
@@ -14,14 +15,7 @@ export async function HoursTable({ locale, className = "", showTitle = true, lab
 
   return (
     <div className={className || undefined}>
-      <SpecialHoursLive
-        locale={locale}
-        labels={{
-          title: t("specialTitle"),
-          open: t.raw("specialOpen") as string,
-          closed: t.raw("specialClosed") as string,
-        }}
-      />
+      <SpecialHoursLive locale={locale} labels={await specialHoursLabels(locale)} />
       <table className="text-sm" aria-labelledby={labelledBy}>
         {showTitle && (
           <caption className="mb-1 text-left text-xs font-bold uppercase tracking-wider text-muted-600">{t("title")}</caption>

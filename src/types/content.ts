@@ -70,6 +70,8 @@ export type Hours = HoursRule[];
 export interface SpecialHours {
   date: string;
   hours: { open: string; close: string } | null;
+  /** Replaces the usual happy hour on that date. */
+  happyHour?: { from: string; to: string };
 }
 export interface Restaurant {
   name: string;

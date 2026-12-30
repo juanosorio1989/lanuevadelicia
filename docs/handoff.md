@@ -57,7 +57,10 @@ Updated 2026-12-30.
 - 2026-12-30, branch `new-year-hours` (plan `docs/superpowers/plans/2026-12-30-new-year-hours/`): one-off hours in
   `restaurant.specialHours` (closes 5:00 p.m. on 2026-12-31, closed 2027-01-01) drive the open badge and the JSON-LD; a
   notice above the hours table lists them from 7 days before and disappears by itself after each date. Must be in
-  production before December 31.
+  production before December 31. Task 1 merged into `main` 2026-12-30.
+- 2026-12-30, branch `new-year-hours-2` (Task 2 of the same plan): happy hour ends at 4:00 p.m. on 2026-12-31
+  (`specialHours[].happyHour`, start assumed 12:00 p.m.) and the same notice shows above the footer hours on every page.
+  Merged into `main` 2026-12-30.
 
 ## Deployed
 
