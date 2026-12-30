@@ -57,6 +57,31 @@ body {
   }
 }
 
+/* The map card before loading (MapEmbedLive): sky with the hills along the bottom. Here rather than in the client
+   component to save script bytes. The drawing is 96px tall and its ridges reach 62px up, so the padding keeps the text
+   on the sky. */
+.map-card {
+  display: flex;
+  height: 18rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem 4rem;
+  text-align: center;
+  color: var(--color-green-900);
+  background:
+    url(/art/hills.svg) center bottom / auto 96px no-repeat,
+    linear-gradient(var(--color-sky-top), var(--color-sky-bottom));
+}
+
+@media (min-width: 48rem) {
+  .map-card {
+    height: 100%;
+    min-height: 18rem;
+  }
+}
+
 /* Home hero window (HeroWindow). The resting transform is the open shutter, so without animation support, or with
    reduced motion, they are simply open; the animation only plays from closed (`none`) to that. */
 .shutter {

@@ -43,30 +43,33 @@ export async function Favorites({ locale }: { locale: Locale }) {
         </Button>
       </div>
       {/* A street of four houses under one roof: a sideways scroll on phones, two by two, then four across. */}
-      <ul
-        id="favorites"
-        tabIndex={0}
-        aria-label={t("listLabel")}
-        className="rise-in -mx-4 flex snap-x overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900 md:mx-0 md:grid md:grid-cols-2 md:gap-y-9 md:overflow-visible md:px-0 min-[68.75rem]:grid-cols-4"
-      >
-        {featured.map((item, index) => (
-          <li
-            key={item.id}
-            className="relative w-[max(78%,16rem)] shrink-0 snap-center pt-[26px] before:absolute before:inset-x-[-6px] before:top-0 before:h-[26px] before:rounded-t-[5px] before:bg-[repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-terra-700)_65%,var(--color-brown-800))_0_15px,var(--color-brown-800)_15px_20px)] before:content-[''] md:w-auto"
-          >
-            <DishCard
-              item={item}
-              photo={getPhoto(item.image!)}
-              locale={locale}
-              note={notes[item.id]}
-              colors={sectionColor(index)}
-              sizes="(min-width: 1100px) 25vw, (min-width: 768px) 50vw, 78vw"
-              openLabel={td.raw("open") as string}
-              addLabels={{ add: tq("add"), addAria, increase: tq.raw("increase") as string, decrease: tq.raw("decrease") as string }}
-            />
-          </li>
-        ))}
-      </ul>
+      {/* The cards would paint over the list's own ring, so the wrapper draws it above them: white inside green. */}
+      <div className="rise-in relative -mx-4 after:pointer-events-none after:absolute after:inset-0 after:z-20 md:mx-0 has-[#favorites:focus-visible]:after:shadow-[inset_0_0_0_3px_var(--color-green-900)] has-[#favorites:focus-visible]:after:outline-[3px] has-[#favorites:focus-visible]:after:-outline-offset-6 has-[#favorites:focus-visible]:after:outline-white has-[#favorites:focus-visible]:after:outline-solid has-[#favorites:focus-visible]:after:content-['']">
+        <ul
+          id="favorites"
+          tabIndex={0}
+          aria-label={t("listLabel")}
+          className="flex snap-x overflow-x-auto px-4 pb-2 focus-visible:outline-none md:grid md:grid-cols-2 md:gap-y-9 md:overflow-visible md:px-0 min-[68.75rem]:grid-cols-4"
+        >
+          {featured.map((item, index) => (
+            <li
+              key={item.id}
+              className="relative w-[max(78%,16rem)] shrink-0 snap-center pt-[26px] before:absolute before:inset-x-[-6px] before:top-0 before:h-[26px] before:rounded-t-[5px] before:bg-[repeating-linear-gradient(90deg,color-mix(in_srgb,var(--color-terra-700)_65%,var(--color-brown-800))_0_15px,var(--color-brown-800)_15px_20px)] before:content-[''] md:w-auto"
+            >
+              <DishCard
+                item={item}
+                photo={getPhoto(item.image!)}
+                locale={locale}
+                note={notes[item.id]}
+                colors={sectionColor(index)}
+                sizes="(min-width: 1100px) 25vw, (min-width: 768px) 50vw, 62vw"
+                openLabel={td.raw("open") as string}
+                addLabels={{ add: tq("add"), addAria, increase: tq.raw("increase") as string, decrease: tq.raw("decrease") as string }}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
       <DishDialog dishes={featured.map((i) => toDishDisplay(i, locale))} closeLabel={td("close")} actions={<DishActions locale={locale} />} addLabel={tq("add")} addAria={addAria} increase={tq.raw("increase") as string} decrease={tq.raw("decrease") as string} inQuote={tq.raw("inQuote") as string} />
       <QuoteAddHost
         items={featured.filter(isAddable).map((i) => toAddable(i, locale))}

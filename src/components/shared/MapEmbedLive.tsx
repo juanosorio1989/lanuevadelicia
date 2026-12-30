@@ -24,8 +24,8 @@ export function MapEmbedLive({ labels: t, location: page = "home" }: { labels: M
     );
   }
   return (
-    <div className="flex h-72 flex-col items-center justify-center gap-3 rounded-card bg-green-900 p-6 text-center text-cream-50 md:h-full md:min-h-72">
-      <MapPin aria-hidden="true" size={32} className="text-cream-50" />
+    <div className="map-card rounded-card">
+      <MapPin aria-hidden="true" size={32} />
       <p className="font-bold">{restaurant.address.oneLine}</p>
       <button
         type="button"
@@ -33,11 +33,11 @@ export function MapEmbedLive({ labels: t, location: page = "home" }: { labels: M
           setLoaded(true);
           track("load_map", { page });
         }}
-        className="inline-flex min-h-11 items-center justify-center rounded-control bg-terra-700 px-6 py-2 font-bold text-white hover:bg-cream-50 hover:text-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
+        className="inline-flex min-h-11 items-center justify-center rounded-control bg-terra-700 px-6 py-2 font-bold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900"
       >
         {t.view}
       </button>
-      <p className="text-sm text-sand-100">{t.hint}</p>
+      <p className="text-sm">{t.hint}</p>
     </div>
   );
 }

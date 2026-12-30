@@ -25,8 +25,9 @@ export async function Hero({ locale }: { locale: Locale }) {
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 md:grid-cols-[1fr_1.1fr] md:px-8">
         <div>
           <p className="font-display text-[1.2rem] font-semibold text-green-900">{t("greeting")}</p>
-          {/* The English title is half again as long: at the full size it breaks into six short lines beside the window. */}
-          <h1 className="mt-2 text-hero md:[&:lang(en)]:text-[clamp(2.4rem,4.4vw,4rem)]">{t("title")}</h1>
+          {/* The English title is half again as long: at the full size it breaks into six short lines beside the window,
+              and on phones the late display font would change its line count and shift the page. */}
+          <h1 className="mt-2 text-hero max-md:[&:lang(en)]:text-[2.25rem] md:[&:lang(en)]:text-[clamp(2.4rem,4.4vw,4rem)]">{t("title")}</h1>
           <p className="mt-4 max-w-[31rem] md:text-[1.125rem]">{t("lead")}</p>
           <div className="mt-6 hidden flex-wrap gap-3 lg:flex">
             <TrackedLink href={directionsUrl()} event="click_directions" params={{ location: "hero" }} external variant="primary">

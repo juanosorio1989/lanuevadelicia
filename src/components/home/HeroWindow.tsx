@@ -4,7 +4,8 @@ import type { Locale } from "@/types/content";
 
 /**
  * The bandeja photo in a window of the coffee town: white frame, two painted shutters that open once on load (CSS
- * only, in globals.css) and a flower box. The photo is the LCP image; everything else here is decoration.
+ * only, in globals.css) and a flower box. The photo keeps `priority`, though the town drawing behind it is the
+ * larger paint (the LCP element). Everything else here is decoration.
  */
 export function HeroWindow({ locale }: { locale: Locale }) {
   return (
@@ -13,7 +14,7 @@ export function HeroWindow({ locale }: { locale: Locale }) {
         <Img
           photo={getPhoto("dishes/bandeja-paisa")}
           locale={locale}
-          sizes="(min-width: 768px) 33vw, 70vw"
+          sizes="(min-width: 1152px) 333px, (min-width: 768px) 33vw, 70vw"
           priority
           className="absolute inset-0 h-full w-full object-cover object-[46%_50%]"
         />

@@ -336,7 +336,7 @@ test.describe("redesign chrome", () => {
     });
     // The paint adds no scroll height: the page still ends at the body padding.
     expect(end.height - end.footerBottom).toBeCloseTo(end.padding, 0);
-    const shot = await page.screenshot({ path: "test-results/gap.png" });
+    const shot = await page.screenshot();
     const { data } = await sharp(shot)
       .extract({ left: 0, top: Math.round(end.barTop) - 3, width: 1, height: 1 })
       .raw()

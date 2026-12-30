@@ -30,6 +30,17 @@ Files: `src/components/home/*`, `src/components/shared/{DishCard,HoursTable,Phon
   - `tests/e2e/chrome.spec.ts`, strip test: really scroll to 600 and expect the strip out of view and the header at top 0.
   - `globals.css` comment on the mango limit: add `leaf-700`.
 
+- From the Task 4 review and the main session's look (2026-12-30):
+  - Favorites focus ring drawn above the cards (wrapper overlay, white inside green); status dot in the light tone gets a
+    `ring-2 ring-cream-50` halo; English H1 on phones 2.25rem so the font swap does not change its line count.
+  - Reviews: the big number is part of the H2, so "4.4 en Google · 450+ reseñas" reads once. Same message, no new copy.
+  - Map card before loading: sky and `hills.svg` instead of a flat green block, green text, terra button. Styles in
+    `globals.css`, not in the client component.
+- Preloading `town.svg` is accepted: it is the LCP element (1.6 s against 2.3 s without).
+
+**Script budget, Tasks 5 and 6:** `/es/` has about 300 bytes left of 174080. Measure it in each task; put new styling in
+`globals.css` or server components. The budget is not raised.
+
 ## Task 5: menu, dish dialog, quote
 
 Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/components/dish/*`, `src/components/quote/*`.
@@ -52,6 +63,8 @@ Files: `src/app/[locale]/{specials,our-story,visit,catering,privacy}/page.tsx`, 
   `rounded-control`, error text still 4.5:1. The 404 has no layout: it renders `PageHeader` without the site header.
 
 - The 404 also gets the chambrana strip above its `PageHeader`.
+- `/visit/` shifts when the open status and special hours appear (CLS 0.11 at 390px, 0.14 at 320px, older than this
+  work): reserve space so it stays under 0.05. Adjoining `relative` cards hide a parent's focus ring; check it.
 - Replace the pills left in `not-found.tsx` and the `CateringForm` submit button, and the old uppercase 404 label.
 
 ## Task 7: release gate (main session)

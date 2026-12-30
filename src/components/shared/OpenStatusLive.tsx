@@ -17,7 +17,8 @@ const getSnapshot = () =>
   );
 const getServerSnapshot = () => null;
 
-// Each dot keeps 3:1 against its background: "dark" for dark surfaces, "light" for the sky and the cream page.
+// "dark" is for dark surfaces. "light" is for the sky, the cream page and the hero's far ridge, where no dot color
+// alone reaches 3:1: there the dot carries a cream halo, and contrasts with that.
 const dotColors = {
   dark: { open: "bg-status-open", "closing-soon": "bg-star", closed: "bg-muted-600" },
   light: { open: "bg-leaf-700", "closing-soon": "bg-terra-700", closed: "bg-muted-600" },
@@ -59,7 +60,7 @@ export function OpenStatusLive({
 
   return (
     <p data-testid="open-status" className={`inline-flex items-center gap-2 ${className}`.trim()}>
-      <span aria-hidden="true" className={`inline-block size-2 rounded-full ${dotColors[tone][status.state]}`} />
+      <span aria-hidden="true" className={`inline-block size-2 rounded-full ${dotColors[tone][status.state]}${tone === "light" ? " ring-2 ring-cream-50" : ""}`} />
       {text}
     </p>
   );

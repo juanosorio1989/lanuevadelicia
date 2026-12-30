@@ -12,15 +12,17 @@ privacy and the 404.
 **Home**, in order (same as today):
 1. Hero: greeting, H1, lead, buttons (from `lg`), open status and rating; the window with shutters, photo and flowers;
    `town.svg` across the bottom. Phone: text, then window, then town. The Willys is fully visible at 390px.
-   The English H1 is half again as long, so from `md` it is capped at 4rem. The town is often the largest paint, so
+   The English H1 is half again as long: 2.25rem below `md` (the late display font then keeps its line count) and
+   capped at 4rem from `md`. The town is often the largest paint, so
    `Hero` preloads it. The open-status dot uses the light tone (also on `/visit/`): leaf when open, terra when closing
-   soon.
+   soon, with a cream halo because the dot can sit on the far ridge.
 2. Favorites: four house fronts under one tiled roof: framed photo, name, line, then a painted plinth with price and the
    quote control. Phone: horizontal scroll, one card and a bit visible.
 3. Today: full-width mango band, flyer in a white frame tilted -3 degrees, price large in green.
 4. Story: green band, mango title, coffee branch behind, storefront photo in a white and mango frame, uncropped.
-5. Reviews: blue band, the rating very large in mango, buttons `accent` and `light`.
-6. Visit: hours, happy hour panel, buttons, phone order; map card beside it.
+5. Reviews: blue band, the rating very large in mango as the start of the heading, buttons `accent` and `light`.
+6. Visit: hours, happy hour panel, buttons, phone order; map card beside it. Before loading, the map card is sky with `hills.svg` along the bottom,
+   green text and a terra button, on home and `/visit/`.
 
 **Menu.** Each category takes a section color: heading in the color, a 6px two-tone rule under it, photo cards with a
 colored bottom edge. Text rows stay plain. Search box, chips, sticky behavior and offsets unchanged.
