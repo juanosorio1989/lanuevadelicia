@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { nyNow } from "@/lib/hours";
+import { restaurant } from "@/data/restaurant";
+import { specialWeekday } from "@/lib/hours";
 
 function subscribe(onChange: () => void) {
   const id = setInterval(onChange, 60_000);
   return () => clearInterval(id);
 }
-const getSnapshot = () => nyNow(new Date()).weekday;
+const getSnapshot = () => specialWeekday(new Date(), restaurant.closedDates, restaurant.specialHours);
 const getServerSnapshot = () => null;
 
-/** Renders nothing. After hydration it marks today's card (New York time) and, with no hash, scrolls to it once. */
+/** Renders nothing. After hydration it marks today's card (New York time) and, with no hash, scrolls to it once. On a closed day it does neither. */
 export function TodayHighlighter() {
   const weekday = useSyncExternalStore(
     subscribe,
@@ -18,8 +19,8 @@ export function TodayHighlighter() {
     getServerSnapshot,
   );
 
+  // null (closed day, or still hydrating) unmarks every card.
   useEffect(() => {
-    if (weekday === null) return;
     const cards = document.querySelectorAll<HTMLElement>(
       "[id^='day-'][aria-labelledby]",
     );
@@ -32,14 +33,13 @@ export function TodayHighlighter() {
     });
   }, [weekday]);
 
+  // Only the first load, so later weekday changes never move the page. It reads the clock itself: during hydration
+  // `weekday` is still the server's null.
   useEffect(() => {
-    if (weekday === null || window.location.hash) return;
-    document
-      .getElementById(`day-${weekday}`)
-      ?.scrollIntoView({ block: "start" });
-    // Only the first load: later weekday changes must not move the page.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weekday === null]);
+    const today = getSnapshot();
+    if (today === null || window.location.hash) return;
+    document.getElementById(`day-${today}`)?.scrollIntoView({ block: "start" });
+  }, []);
 
   return null;
 }

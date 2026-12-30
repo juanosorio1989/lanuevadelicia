@@ -56,6 +56,24 @@ const isoDate = (d: { year: number; month: number; day: number }) =>
 const isClosed = (closedDates: ClosedDate[], month: number, day: number) =>
   closedDates.some((c) => c.month === month && c.day === day);
 
+/** A date's exception to the weekly hours: a special entry wins over closed dates. null = closed, undefined = none. */
+function exceptionOn(
+  d: ReturnType<typeof dayInfo>,
+  closedDates: ClosedDate[],
+  specialHours: SpecialHours[],
+): SpecialHours['hours'] | undefined {
+  const special = specialHours.find((s) => s.date === isoDate(d));
+  if (special) return special.hours;
+  return isClosed(closedDates, d.month, d.day) ? null : undefined;
+}
+
+/** The weekday whose special applies now (New York calendar), or null when the restaurant is closed all day. */
+export function specialWeekday(now: Date, closedDates: ClosedDate[], specialHours: SpecialHours[]): IsoWeekday | null {
+  const { year, month, day } = nyDate(now, NY);
+  const today = dayInfo(year, month, day, 0);
+  return exceptionOn(today, closedDates, specialHours) === null ? null : today.weekday;
+}
+
 export function getOpenStatus(
   now: Date,
   hours: Hours,
@@ -66,11 +84,10 @@ export function getOpenStatus(
   const { minutes } = nyNow(now, timeZone);
   const { year, month, day } = nyDate(now, timeZone);
   const info = (i: number) => dayInfo(year, month, day, i);
-  /** The hours that apply on a day: a special entry wins, then closed dates, then the weekly rule. */
+  /** The hours that apply on a day: the date's exception, else the weekly rule. */
   const ruleOn = (d: ReturnType<typeof dayInfo>) => {
-    const special = specialHours.find((s) => s.date === isoDate(d));
-    if (special) return special.hours ?? undefined;
-    return isClosed(closedDates, d.month, d.day) ? undefined : ruleFor(hours, d.weekday);
+    const exception = exceptionOn(d, closedDates, specialHours);
+    return exception === undefined ? ruleFor(hours, d.weekday) : (exception ?? undefined);
   };
   const today = ruleOn(info(0));
   if (today) {

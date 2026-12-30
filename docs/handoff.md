@@ -65,6 +65,9 @@ Updated 2026-12-30.
   `docs/superpowers/plans/2026-12-30-colombia-redesign/`): built and reviewed on the branch; the final gate passed
   and the final branch review approved it on 2026-12-30. Owner approved; merged into `main` 2026-12-30.
   **Not merged:** waits for the owner's yes.
+- 2026-12-30, branch `closed-day-special`: on a closed day (January 1) the home shows the neutral specials teaser and
+  `/specials/` marks no card and does not scroll; open tabs follow New York midnight. **Not merged yet:** must be in
+  production before January 1.
 
 ## Deployed
 
@@ -90,7 +93,7 @@ Updated 2026-12-30.
 
 ## Next
 
-1. Closed days (January 1): do not present a special as today's; owner approved 2026-12-30, needed before January 1.
+1. Merge and push `closed-day-special` after review, before January 1.
 2. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
 3. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;
@@ -106,7 +109,6 @@ Found in the Task 5 and Task 6 reviews, not changed by the redesign; the owner d
 
 - Menu below `lg`: after tapping a chip, the first swipe of the chip row highlights the previous category. Suggested
   fix: `stackBottom + 8` to `stackBottom + 36` at `src/components/menu/CategoryChips.tsx:77`, with an e2e test.
-- Specials: on a closed day that day's special is still marked "Hoy".
 - Catering on a phone: after sending a request, the confirmation is above the visible area.
 - Menu search only matches the page's language.
 - Specials LCP: apart from the flyer `sizes` already fixed, today's card is only known after hydration.

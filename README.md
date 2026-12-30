@@ -66,7 +66,7 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 
 ## Home page
 
-- `src/components/home/`: `Hero` (sky, `town.svg`, preloaded because it is often the largest paint) with `HeroWindow` (the photo behind CSS-only shutters, `.shutter` in `globals.css`), `Favorites`, `TodaySpecial` (server wrapper) + `TodaySpecialLive` (client; swaps in today's special in New York time, static HTML shows a teaser with no dish or price), `StoryTeaser`, `ReviewsBand`, `VisitBlock`. Copy is under `home.*` in `messages/{es,en}.json`.
+- `src/components/home/`: `Hero` (sky, `town.svg`, preloaded because it is often the largest paint) with `HeroWindow` (the photo behind CSS-only shutters, `.shutter` in `globals.css`), `Favorites`, `TodaySpecial` (server wrapper) + `TodaySpecialLive` (client; swaps in today's special in New York time; static HTML, and any closed day, show a teaser with no dish or price), `StoryTeaser`, `ReviewsBand`, `VisitBlock`. Copy is under `home.*` in `messages/{es,en}.json`.
 - `src/components/shared/` (reused by Specials and Visit): `OpenStatus` (client, renders nothing until mounted), `HoursTable` (renders `SpecialHoursLive`, the client notice for one-off `specialHours`, above the table), `MapEmbed` (client, click-to-load), `DeliveryLinks`, `PhoneOrder` (phone, delivery range, apps; used by the home Visit block and Visit), `DishCard`, `PhotoPlaceholder` (dev only). Status and hours copy: `status.*`, `hours.*`, `map.*`.
 - `OpenStatus` takes `tone` (`"dark"` default, `"light"` on the sky and cream pages) so its dot keeps 3:1. The `rise-in` utility (`globals.css`) lifts blocks as they scroll into view: use it inside `overflow-clip` sections and never on a child of a sideways scroller.
 - Keep client components small: pass display strings, never the `photos` manifest or `menuItems`. `src/lib/photo.ts` (`getPhoto`) is server-only.
@@ -81,7 +81,7 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 
 ## Specials page
 
-- `src/components/specials/`: `SpecialDayCard` (server; one `<section id="day-1..7">` per weekday, Monday first, flyer + main dish + price + optional alternative with the price note) and `TodayHighlighter` (client, renders nothing; in New York time it sets `aria-current="date"` on today's card, unhides its "Hoy" badge and scrolls to it on first load when there is no URL hash). Without JS nothing is highlighted.
+- `src/components/specials/`: `SpecialDayCard` (server; one `<section id="day-1..7">` per weekday, Monday first, flyer + main dish + price + optional alternative with the price note) and `TodayHighlighter` (client, renders nothing; in New York time it sets `aria-current="date"` on today's card, unhides its "Hoy" badge and scrolls to it on first load when there is no URL hash; on a closed day, from `specialWeekday` in `src/lib/hours.ts`, it marks nothing and does not scroll). Without JS nothing is highlighted.
 - "Sopa grande adicional" is read from the `especiales` menu item, not hard-coded. Copy is under `specials.*` in `messages/{es,en}.json`. All flyers load lazily (today is only known on the client).
 
 ## Menu page

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { restaurant } from '@/data/restaurant';
-import { formatTime, getOpenStatus, nextClosedDates, nyNow, pickToday, upcomingSpecialHours } from '@/lib/hours';
+import { formatTime, getOpenStatus, nextClosedDates, nyNow, pickToday, specialWeekday, upcomingSpecialHours } from '@/lib/hours';
 
 const H = restaurant.hours;
 
@@ -104,5 +104,37 @@ describe('upcomingSpecialHours', () => {
   it('uses the New York date and sorts ascending', () => {
     const list = [{ date: '2027-01-01', hours: null }, { date: '2026-12-31', hours: null }];
     expect(upcomingSpecialHours(new Date('2027-01-01T04:00:00Z'), list).map((s) => s.date)).toEqual(['2026-12-31', '2027-01-01']);
+  });
+});
+
+describe('specialWeekday', () => {
+  const day = (iso: string, special = restaurant.specialHours) =>
+    specialWeekday(new Date(iso), restaurant.closedDates, special);
+
+  it('is the New York weekday on an open day', () => {
+    expect(day('2026-11-17T12:00:00-05:00')).toBe(2);
+    expect(day('2027-01-02T12:00:00-05:00')).toBe(6);
+  });
+  it('keeps December 31, 2026 (early close), also after it closes', () => {
+    expect(day('2026-12-31T12:00:00-05:00')).toBe(4);
+    expect(day('2026-12-31T22:00:00-05:00')).toBe(4);
+  });
+  it('is null on January 1, 2027', () => {
+    expect(day('2027-01-01T12:00:00-05:00')).toBeNull();
+  });
+  it('is null on a later January 1 with no special entry', () => {
+    expect(day('2028-01-01T12:00:00-05:00')).toBeNull();
+  });
+  it('lets a special entry with hours win over a yearly closed date', () => {
+    expect(day('2027-01-01T12:00:00-05:00', [{ date: '2027-01-01', hours: { open: '10:00', close: '14:00' } }])).toBe(5);
+  });
+  it('is null for a special entry without hours on a normal date', () => {
+    expect(day('2026-11-17T12:00:00-05:00', [{ date: '2026-11-17', hours: null }])).toBeNull();
+  });
+  it('changes at New York midnight', () => {
+    expect(day('2027-01-01T04:59:00Z')).toBe(4);
+    expect(day('2027-01-01T05:00:00Z')).toBeNull();
+    expect(day('2027-01-02T04:59:00Z')).toBeNull();
+    expect(day('2027-01-02T05:00:00Z')).toBe(6);
   });
 });

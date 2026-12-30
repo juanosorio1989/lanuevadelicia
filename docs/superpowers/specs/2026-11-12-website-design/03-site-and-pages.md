@@ -66,7 +66,9 @@ In order:
 3. **Today's special:** mango band with today's weekday flyer in a tilted white frame, its dish name as real text, the
    price and "Pregunta también por el especial alternativo", plus a button to the specials page. The weekday is computed
    in `America/New_York` on the client. The static HTML (and the no-JS view) shows a neutral teaser with **no dish and
-   no price**: "Cada día tiene su especial" plus the button. The client swaps in today's flyer, dish and price.
+   no price**: "Cada día tiene su especial" plus the button. The client swaps in today's flyer, dish and price. On a day
+   the restaurant is closed (a `specialHours` entry without hours, or a yearly `closedDates` date with no entry, as in
+   the open-now logic) the neutral teaser stays. An open tab follows New York midnight both ways.
 4. **Our story (short):** green band with the approved text (below), "Raíces en Caldas · Eje Cafetero" with a leaf icon,
    a coffee branch behind, and the storefront photo, uncropped, in a white and mango frame.
 5. **Reviews:** blue band; one heading with the rating very large and "en Google · 450+ reseñas", and the buttons "Leer
