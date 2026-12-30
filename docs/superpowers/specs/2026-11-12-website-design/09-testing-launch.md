@@ -28,8 +28,9 @@
 Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO = 100. LCP < 2.5 s, CLS < 0.1, INP < 200 ms. Module JS
 shipped on the home page (`/es/`) at most 170 KB gzipped, excluding the `noModule` polyfill (Claude's call). Reason: the
 Next 16 + React 19 baseline alone is about 122 KB gzipped, so the original 120 KB target was not reachable; the Lighthouse
-mobile performance score of 90 or more stays the binding gate. Only DM Sans is preloaded; Playfair is not, because its
-preload competed with the hero image and pushed LCP to about 2.4 s.
+mobile performance score of 90 or more stays the binding gate. Only DM Sans is preloaded; the display font, Bricolage
+Grotesque, is not, because a display font preload competes with the hero image for bandwidth (measured in November 2026
+with the earlier display font: LCP about 2.4 s).
 
 The local and CI gate (`lighthouserc.json`, 3 runs per URL) uses `throttlingMethod: devtools`: the browser applies a real
 mobile network and CPU throttle. Lighthouse's default `simulate` mode (what PageSpeed Insights reports) models the

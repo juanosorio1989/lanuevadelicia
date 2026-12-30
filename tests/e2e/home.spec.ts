@@ -177,6 +177,58 @@ test.describe("redesign home", () => {
     });
   }
 
+  // Wider than the column, the town keeps scaling: the bottom padding must too, or the ridge and roofs reach the text.
+  for (const locale of ["es", "en"]) {
+    test(`2560px /${locale}/: the status and rating lines contrast 4.5:1 with the drawing behind them`, async ({ page }) => {
+      await page.clock.setFixedTime(TUESDAY_NOON);
+      await page.setViewportSize({ width: 2560, height: 1440 });
+      await page.goto(`/${locale}/`);
+      const hero = page.locator("main > section:first-of-type");
+      const lines = [hero.getByTestId("open-status"), hero.getByText(/4\.4/)];
+      for (const line of lines) await expect(line).toBeVisible();
+
+      const texts = await Promise.all(
+        lines.map((line) =>
+          line.evaluate((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const { x, y, width, height } = range.getBoundingClientRect();
+            const canvas = document.createElement("canvas").getContext("2d")!;
+            canvas.fillStyle = getComputedStyle(el).color;
+            canvas.fillRect(0, 0, 1, 1);
+            const color = [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+            return { color, box: { x: Math.floor(x), y: Math.floor(y), width: Math.ceil(width), height: Math.ceil(height) } };
+          }),
+        ),
+      );
+      // Only what is behind the text: the lines themselves are hidden for the shot.
+      for (const line of lines) await line.evaluate((el) => ((el as HTMLElement).style.visibility = "hidden"));
+      await page.evaluate(async () => {
+        const town = new Image();
+        town.src = "/art/town.svg";
+        await town.decode();
+      });
+      const shot = await page.screenshot();
+
+      const luminance = (rgb: number[]) => {
+        const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      for (const [i, { color, box }] of texts.entries()) {
+        const { data, info } = await sharp(shot)
+          .extract({ left: box.x, top: box.y, width: box.width, height: box.height })
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        let worst = 21;
+        for (let p = 0; p < data.length; p += info.channels) {
+          const [light, dark] = [luminance([data[p], data[p + 1], data[p + 2]]), luminance(color)].sort((a, b) => b - a);
+          worst = Math.min(worst, (light + 0.05) / (dark + 0.05));
+        }
+        expect(worst, `line ${i + 1}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+
   test("the town drawing is fetched with the document, not after the CSS", async ({ page }) => {
     await page.goto("/es/");
     await expect(page.locator('head link[rel="preload"][href="/art/town.svg"]')).toHaveCount(1);

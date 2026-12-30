@@ -15,9 +15,10 @@ export async function Hero({ locale }: { locale: Locale }) {
   preload("/art/town.svg", { as: "image", fetchPriority: "high" });
 
   // The bottom padding is the town's height up to its second ridge (about 24% of the drawing's width, which is never
-  // under 1000px), so all text and the window stay on the sky and the far hills.
+  // under 1000px), so all text and the window stay on the sky and the far hills. It has no upper limit, because the
+  // drawing has none.
   return (
-    <section className="relative isolate overflow-clip bg-linear-to-b from-sky-top to-sky-bottom to-66% pt-6 pb-[clamp(15.25rem,24.5vw,29.5rem)] md:pt-[clamp(1.8rem,3.4vw,3.4rem)]">
+    <section className="relative isolate overflow-clip bg-linear-to-b from-sky-top to-sky-bottom to-66% pt-6 pb-[max(15.25rem,24.5vw)] md:pt-[clamp(1.8rem,3.4vw,3.4rem)]">
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[url(/art/town.svg)] bg-[length:max(100%,1000px)_auto] bg-[position:center_bottom_-1px] bg-no-repeat"

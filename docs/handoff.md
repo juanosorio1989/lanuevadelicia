@@ -62,9 +62,9 @@ Updated 2026-12-30.
   (`specialHours[].happyHour`, start assumed 12:00 p.m.) and the same notice shows above the footer hours on every page.
   Merged into `main` 2026-12-30.
 - 2026-12-30, branch `colombia-redesign` (spec `docs/superpowers/specs/2026-12-30-colombia-redesign-design/`, plan
-  `docs/superpowers/plans/2026-12-30-colombia-redesign/`): built and reviewed on the branch (Tasks 1 to 6); preview at
-  https://colombia-redesign.lanuevadelicia.pages.dev. **Not merged:** waits for the final gate (Task 7) and the owner's
-  yes.
+  `docs/superpowers/plans/2026-12-30-colombia-redesign/`): built and reviewed on the branch; the final gate passed
+  and the final branch review approved it on 2026-12-30. Preview: https://colombia-redesign.lanuevadelicia.pages.dev.
+  **Not merged:** waits for the owner's yes.
 
 ## Deployed
 
@@ -90,8 +90,7 @@ Updated 2026-12-30.
 
 ## Next
 
-1. Colombia redesign: finish the final gate (plan Task 7: `npm run ci`, Lighthouse, `npm run check:ga`, screenshots,
-   final branch review), then the owner checks the preview on a phone. Merge only after the owner's yes.
+1. Colombia redesign: the owner checks the preview on a phone and says yes, then merge into `main`.
 2. On https://lanuevadelicia.com: owner COPY-REVIEW (`docs/content/copy-review.md`,
    including the privacy/GA4 wording, now mentioning menu searches).
 3. Google Search Console (domain property, DNS TXT in Cloudflare) and submit `https://lanuevadelicia.com/sitemap.xml`;

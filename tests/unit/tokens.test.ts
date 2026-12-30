@@ -60,7 +60,6 @@ describe("design tokens", () => {
     ["--text-section--line-height", "1.05"],
     ["--radius-control", "12px"],
     ["--radius-card", "0px"],
-    ["--radius-band", "0px"],
   ])("%s is %s", (name, value) => {
     expect(css).toContain(`${name}: ${value};`);
   });

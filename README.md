@@ -70,7 +70,7 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 - `src/components/shared/` (reused by Specials and Visit): `OpenStatus` (client, renders nothing until mounted), `HoursTable` (renders `SpecialHoursLive`, the client notice for one-off `specialHours`, above the table), `MapEmbed` (client, click-to-load), `DeliveryLinks`, `PhoneOrder` (phone, delivery range, apps; used by the home Visit block and Visit), `DishCard`, `PhotoPlaceholder` (dev only). Status and hours copy: `status.*`, `hours.*`, `map.*`.
 - `OpenStatus` takes `tone` (`"dark"` default, `"light"` on the sky and cream pages) so its dot keeps 3:1. The `rise-in` utility (`globals.css`) lifts blocks as they scroll into view: use it inside `overflow-clip` sections and never on a child of a sideways scroller.
 - Keep client components small: pass display strings, never the `photos` manifest or `menuItems`. `src/lib/photo.ts` (`getPhoto`) is server-only.
-- The story teaser uses `dishes/picada-doble` until restaurant photos exist; the Q6 "lo que más destacan" line is intentionally absent.
+- The story teaser uses `restaurant/fachada-noche` (the storefront at night); the Q6 "lo que más destacan" line is intentionally absent.
 
 ## Story, gallery, visit, privacy and 404
 

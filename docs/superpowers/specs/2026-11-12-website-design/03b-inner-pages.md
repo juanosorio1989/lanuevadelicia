@@ -56,8 +56,8 @@ the click-to-load map. Transit info is left out until verified.
 `/es/catering/` and `/en/catering/`: page header with the title "Catering y pedidos grandes" / "Catering and large orders", an intro
 (pickup at the restaurant only, no setup or service at the event), the lead time from
 `restaurant.cateringLeadDays` (4 days) and a contact block (phone `tel:` link with `click_call`, email `mailto:`).
-The contact block is always shown. The request form is added later and only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is
-set at build time. The events line on the Visit page stays plain text, followed by a separate link "Catering y pedidos grandes" /
+The contact block is always shown. The request form renders only when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set at
+build time. The events line on the Visit page stays plain text, followed by a separate link "Catering y pedidos grandes" /
 "Catering and large orders" (`visit.cateringLink`) to this page. The privacy page says so: the quote cart is saved
 only in the browser and is sent to the restaurant only if attached to a catering inquiry. The catering form collects
 name, phone, optional email, pickup date and time, approximate number of people, message and the attached quote; it
@@ -79,4 +79,5 @@ directions button never depends on the map.
 
 The hours live in data. The client computes the status in `America/New_York` and shows one of: open (closes at X),
 closing soon (60 min or less to close), or closed (opens at X, today or tomorrow). The server and static HTML render the plain
-hours with no badge, to avoid a wrong cached status. Holidays are not modeled in the MVP (Q4).
+hours with no badge, to avoid a wrong cached status. The badge also follows the closed dates
+(`restaurant.closedDates`, January 1) and the one-off hours in `restaurant.specialHours`.

@@ -3,7 +3,8 @@
 ## Stack (from the brief, adapted for static hosting)
 
 Next.js (App Router, latest stable), React, TypeScript (strict), Tailwind CSS, shadcn/ui (only where it helps),
-Lucide icons, next-intl, Zod. No database, no backend API. React Hook Form is not needed in the MVP (no forms).
+Lucide icons, next-intl, Zod. No database. One form (catering, without React Hook Form) posting to one Cloudflare Pages
+Function (see "Hosting and deploy"); there is no other backend.
 
 ## Static export (owner decision: Cloudflare Pages now, AWS later)
 
@@ -38,10 +39,10 @@ Lucide icons, next-intl, Zod. No database, no backend API. React Hook Form is no
     for `/art/*` (and the menu PDF).
   - Security: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a CSP that
     is necessarily permissive for scripts. A static export inlines the RSC payload scripts and nonces need a server,
-    so: `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com`;
+    so: `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com`;
     `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`;
     `img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com`;
-    `frame-src https://www.google.com https://maps.google.com`; `style-src 'self' 'unsafe-inline'`;
+    `frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com` (Turnstile); `style-src 'self' 'unsafe-inline'`;
     `font-src 'self'`; `default-src 'self'`. Verify there are no CSP console errors on the preview.
 
 ## Fonts and drawings (Colombia redesign)
