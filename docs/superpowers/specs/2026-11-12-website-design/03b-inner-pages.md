@@ -25,7 +25,9 @@ Rules are in [04-menu.md](04-menu.md). Layout:
 ## Weekly specials
 
 Page header, then one framed card per weekday, Monday→Sunday, each in its section colour. Today's card is mango with a
-"Hoy" badge and the page scrolls to it on load (client side). Each day shows the flyer image (from
+"Hoy" badge and the page scrolls to it on load (client side). On a closed day (same rule as the
+[open-now logic](#open-now-logic)) no card is marked and the page does not scroll. A tab left open follows New York
+midnight: marks change, the page does not move. Each day shows the flyer image (from
 `assets-inbox/especiales de la semana/`), the main special as HTML text, the alternative special when one exists, and
 the price; the extra large soup and a menu button follow. The flyers have text baked in, so their `alt` must repeat that
 text. Data is in [04-menu.md](04-menu.md). The owner chose to launch with these flyers as they are.

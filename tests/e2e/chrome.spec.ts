@@ -347,6 +347,8 @@ test.describe("redesign chrome", () => {
   for (const [width, height, townHeight] of [[390, 844, 190], [1280, 800, 264]] as const) {
     test(`${width}px: the night town stands on the footer`, async ({ page }) => {
       await page.setViewportSize({ width, height });
+      // An open day: on a closed one the home shows no flyer.
+      await page.clock.setFixedTime(new Date("2026-11-17T12:00:00-05:00"));
       await page.goto("/es/");
       const town = page.getByRole("contentinfo").locator("> div[aria-hidden='true']");
       await expect(town).toHaveCSS("background-image", /\/art\/town-night\.svg/);

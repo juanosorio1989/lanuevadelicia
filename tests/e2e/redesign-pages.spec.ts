@@ -125,11 +125,12 @@ for (let weekday = 1; weekday <= 7; weekday++) {
   });
 }
 
-test("specials: on a closed day (January 1) that weekday is still marked, and the footer says the restaurant is closed", async ({ page }) => {
+test("specials: on a closed day (January 1) no card is marked, and the footer says the restaurant is closed", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-01T12:00:00-05:00"));
   await page.goto("/es/specials/");
-  await expect(page.locator("#day-5")).toHaveAttribute("aria-current", "date");
   await expect(page.getByTestId("special-hours-footer")).toContainText("Viernes 1 de enero: cerrado");
+  await expect(page.locator("#day-5")).not.toHaveAttribute("aria-current", /.*/);
+  await expect(page.locator("#day-5 [data-today-badge]")).toBeHidden();
 });
 
 test("specials: flyers are framed", async ({ page }) => {

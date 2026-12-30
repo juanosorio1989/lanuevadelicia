@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 import ExportedImage from "next-image-export-optimizer";
 import { Button } from "@/components/ui/Button";
-import { nyNow } from "@/lib/hours";
+import { restaurant } from "@/data/restaurant";
+import { specialWeekday } from "@/lib/hours";
 import type { Locale } from "@/types/content";
 
 export type SpecialDisplay = {
@@ -19,10 +20,10 @@ function subscribe(onChange: () => void) {
   const id = setInterval(onChange, 60_000);
   return () => clearInterval(id);
 }
-const getSnapshot = () => nyNow(new Date()).weekday;
+const getSnapshot = () => specialWeekday(new Date(), restaurant.closedDates, restaurant.specialHours);
 const getServerSnapshot = () => null;
 
-/** Static HTML and the no-JS view show a neutral teaser (no dish, no price); the client swaps in today's special in New York time. */
+/** Static HTML and the no-JS view show a neutral teaser (no dish, no price); the client swaps in today's special in New York time, except on a closed day. */
 export type TodayLabels = {
   eyebrowNeutral: string;
   eyebrow: string;
