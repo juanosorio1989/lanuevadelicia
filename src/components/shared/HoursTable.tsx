@@ -8,7 +8,7 @@ import { specialHoursLabels } from "./special-hours-labels";
 import { SpecialHoursLive } from "./SpecialHoursLive";
 
 /** Opening hours from data. The title is the table caption; pass showTitle={false} and labelledBy (the heading's id) where the page has its own heading. Server-rendered, no status badge (see OpenStatus). */
-export async function HoursTable({ locale, className = "", showTitle = true, labelledBy, noticeAfter = false }: { locale: Locale; className?: string; showTitle?: boolean; labelledBy?: string; noticeAfter?: boolean }) {
+export async function HoursTable({ locale, className = "", showTitle = true, labelledBy, noticeBelowTable = false }: { locale: Locale; className?: string; showTitle?: boolean; labelledBy?: string; noticeBelowTable?: boolean }) {
   const t = await getTranslations({ locale, namespace: "hours" });
   const label = (days: IsoWeekday[]) => capitalize(dayRange(days, locale));
   const cell = "border-b-2 border-sand-100 py-2.5 align-top";
@@ -18,7 +18,7 @@ export async function HoursTable({ locale, className = "", showTitle = true, lab
 
   return (
     <div className={className || undefined}>
-      {!noticeAfter && notice}
+      {!noticeBelowTable && notice}
       <table className="w-full text-sm sm:text-base" aria-labelledby={labelledBy}>
         {showTitle && (
           <caption className="mb-1 text-left text-xs font-bold uppercase tracking-wider text-muted-600">{t("title")}</caption>
@@ -42,6 +42,8 @@ export async function HoursTable({ locale, className = "", showTitle = true, lab
           </tr>
         </tbody>
       </table>
+      {/* /visit/: next to the hours it corrects, and it moves less than above them when it appears after mount. */}
+      {noticeBelowTable && <div className="*:mt-3 *:mb-0">{notice}</div>}
       <div data-testid="happy-hour" className="mt-4 bg-terra-700 px-5 py-4 text-cream-50">
         <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
           <span className="inline-flex items-center gap-2 font-display text-2xl font-extrabold">
@@ -64,8 +66,6 @@ export async function HoursTable({ locale, className = "", showTitle = true, lab
           ))}
         </ul>
       </div>
-      {/* /visit/: the notice only appears after mount, so it goes last, where it moves little of what is on screen. */}
-      {noticeAfter && <div className="*:mt-3 *:mb-0">{notice}</div>}
     </div>
   );
 }

@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Leaf, MapPin } from "lucide-react";
 import type { CSSProperties } from "react";
-import { preload } from "react-dom";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Chambrana } from "@/components/layout/Chambrana";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TrackedLink } from "@/components/layout/TrackedLink";
 import { Button } from "@/components/ui/Button";
@@ -31,15 +29,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const photo = getPhoto("restaurant/fachada-noche");
   const expect = [0, 1, 2].map((i) => ({ title: t(`expect.${i}.title`), body: t(`expect.${i}.body`) }));
 
-  // The town is the largest paint under the header and CSS would discover it late.
-  preload("/art/town.svg", { as: "image", fetchPriority: "high" });
-
   return (
     <>
-      <PageHeader eyebrow={t("title")} title={s("title")} />
-      {/* A balcony rail parts the header's hills from the town below them. */}
-      <Chambrana />
-      <div aria-hidden="true" className="town-band" />
+      <PageHeader eyebrow={t("title")} title={s("title")} art="town" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-[clamp(3rem,6vw,5.5rem)] md:grid-cols-2 md:gap-[clamp(2rem,6vw,5.5rem)] md:px-8">
         <div>

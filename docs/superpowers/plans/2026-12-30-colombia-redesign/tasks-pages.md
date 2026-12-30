@@ -80,6 +80,17 @@ Files: `src/app/[locale]/{specials,our-story,visit,catering,privacy}/page.tsx`, 
   work): reserve space so it stays under 0.05. Adjoining `relative` cards hide a parent's focus ring; check it.
 - Replace the pills left in `not-found.tsx` and the `CateringForm` submit button, and the old uppercase 404 label.
 
+**Task 6 review decisions (2026-12-30):**
+
+- `/visit/`: the special hours notice goes between the hours table and the happy hour card, next to the hours it corrects.
+  CLS stays under 0.05.
+- Story: one landscape, not two. `PageHeader` gets `art="town"`: the title sits on the sky of the town drawing, above the
+  Nevado. No hills strip, no second chambrana, no `.town-band`.
+- Specials flyers: phone `sizes` is `calc(60vw - 57px)`. The rest of that page's LCP is backlog (today's card is only
+  known after hydration).
+- Backlog, same on `main`, owner to decide: on a closed day the special is still marked "Hoy"; after a catering request
+  is sent on a phone, the confirmation is above the visible area; the menu search only matches the page's language.
+
 ## Task 7: release gate (main session)
 
 - `npm run ci`, `CHROME_PATH=/usr/bin/google-chrome npx lhci autorun`, then `npm run check:ga` alone. Budgets not relaxed;

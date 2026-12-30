@@ -52,7 +52,7 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 
 ## Site chrome
 
-- `src/components/layout/`: `Header`, `Chambrana` (decorative rail strip, after `Header` in the layout and inside `MobileNav`; not sticky), `PageHeader` (title, lead, optional eyebrow and hills for every interior page), `MobileNav` (native `<dialog>`), `MobileActionBar` (below `lg`; the desktop header nav, phone and directions button switch at `lg` too), `LanguageSwitch`, `Footer`, `SkipLink`, `TrackedLink` (an `<a>` that calls `track()`; use it for every CTA).
+- `src/components/layout/`: `Header`, `Chambrana` (decorative rail strip, after `Header` in the layout and inside `MobileNav`; not sticky), `PageHeader` (title, lead and optional eyebrow for every interior page, with the hills, or the town with `art="town"`), `MobileNav` (native `<dialog>`), `MobileActionBar` (below `lg`; the desktop header nav, phone and directions button switch at `lg` too), `LanguageSwitch`, `Footer`, `SkipLink`, `TrackedLink` (an `<a>` that calls `track()`; use it for every CTA).
 - `FocusReveal` (mounted once in the locale layout) keeps keyboard focus clear of sticky bars (WCAG 2.4.11). Bars carry `data-obscures="top" | "bottom"` (`"none"` exempts the skip link); cards whose focus ring covers the whole card carry `data-focus-box`, and the link that draws the ring carries `data-focus-ring`. Math in `src/lib/focus-reveal.ts`.
 - `src/app/[locale]/layout.tsx` wraps pages in `<main id="main">`. Pages must not render their own `<main>`.
 - Chrome copy lives under `nav`, `cta` and `footer` in `messages/{es,en}.json`. Chrome text must not use `h1`-`h3` (the global heading color is green and the chrome is on dark backgrounds). The heading color is in `@layer base`, so a utility such as `text-cream-50` overrides it on dark sections.
@@ -67,9 +67,9 @@ CI is `.github/workflows/ci.yml` (Node 22): `npm run ci`, `npx lhci autorun`, `n
 
 ## Story, gallery, visit, privacy and 404
 
-- Our story reuses the approved `home.story` text, with the town drawing (`.town-band`) under its header. The three cards use the `house-roof` utility, like the home favorites.
+- Our story reuses the approved `home.story` text, with the town drawing in its header (`PageHeader art="town"`). The three cards use the `house-roof` utility, like the home favorites.
 - Gallery: `GalleryGrid` (client) gets only `{src,width,height,alt}`; thumbnails are plain `<a href>` links to the image (work without JS) and open a native `<dialog>`. The "El restaurante" group appears only once `restaurant` photos exist.
-- Visit reuses `HoursTable` (with `noticeAfter`, so the client-only special-hours notice does not shift the page), `PhoneOrder` (which wraps `DeliveryLinks`) (copy now in the `delivery` namespace) and the click-to-load `MapEmbed`. No transit info.
+- Visit reuses `HoursTable` (with `noticeBelowTable`: the client-only special-hours notice sits between the table and the happy hour card), `PhoneOrder` (which wraps `DeliveryLinks`) (copy now in the `delivery` namespace) and the click-to-load `MapEmbed`. No transit info.
 - Privacy copy and the 404 copy are drafts pending owner review (COPY-REVIEW).
 
 ## Specials page

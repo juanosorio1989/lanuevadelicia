@@ -38,19 +38,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p className="mt-2 max-w-2xl font-bold">{t("lead", { days: restaurant.cateringLeadDays })}</p>
       </PageHeader>
       <div className="mx-auto max-w-6xl px-4 pb-10 md:px-8">
-      <div className="max-w-3xl">
-      <CateringContact label={t("contact")} />
-      {siteKey && (
-        // The form mounts on the client; the reserved height keeps the footer from jumping (layout shift budget).
-        // Without JS the form never appears, so the noscript rule drops the reserved space.
-        <div className="catering-slot min-h-[880px]">
-          <noscript>
-            <style>{".catering-slot{min-height:0}"}</style>
-          </noscript>
-          <CateringForm siteKey={siteKey} locale={raw as Locale} strings={strings} />
+        <div className="max-w-3xl">
+          <CateringContact label={t("contact")} />
+          {siteKey && (
+            // The form mounts on the client; the reserved height keeps the footer from jumping (layout shift budget).
+            // Without JS the form never appears, so the noscript rule drops the reserved space.
+            <div className="catering-slot min-h-[880px]">
+              <noscript>
+                <style>{".catering-slot{min-height:0}"}</style>
+              </noscript>
+              <CateringForm siteKey={siteKey} locale={raw as Locale} strings={strings} />
+            </div>
+          )}
         </div>
-      )}
-      </div>
       </div>
     </>
   );

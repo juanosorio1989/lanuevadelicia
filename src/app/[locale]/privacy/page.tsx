@@ -37,30 +37,30 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <PageHeader title={t("title")} lead={t("lead")} />
       <div className="mx-auto max-w-6xl px-4 pt-2 pb-12 md:px-8">
-      <div className="max-w-3xl">
-      {sections.map(([title, body]) => (
-        <section key={title} className="mt-6">
-          <h2 className="text-xl">{t(title)}</h2>
-          <p className="mt-1">{t(body)}</p>
-        </section>
-      ))}
-      <section className="mt-6">
-        <h2 className="text-xl">{t("formTitle")}</h2>
-        <p className="mt-1">{t.rich("form", emailLink)}</p>
-      </section>
-      <section className="mt-6">
-        <h2 className="text-xl">{t("contactTitle")}</h2>
-        <p className="mt-1">
-          {t.rich("contact", {
-            email: () => (
-              <a href={`mailto:${restaurant.email}`} className="font-bold text-green-900 underline underline-offset-4">
-                {restaurant.email}
-              </a>
-            ),
-          })}
-        </p>
-      </section>
-      </div>
+        <div className="max-w-3xl">
+          {sections.map(([title, body]) => (
+            <section key={title} className="mt-6">
+              <h2 className="text-xl">{t(title)}</h2>
+              <p className="mt-1">{t(body)}</p>
+            </section>
+          ))}
+          <section className="mt-6">
+            <h2 className="text-xl">{t("formTitle")}</h2>
+            <p className="mt-1">{t.rich("form", emailLink)}</p>
+          </section>
+          <section className="mt-6">
+            <h2 className="text-xl">{t("contactTitle")}</h2>
+            <p className="mt-1">
+              {t.rich("contact", {
+                email: () => (
+                  <a href={`mailto:${restaurant.email}`} className="font-bold text-green-900 underline underline-offset-4">
+                    {restaurant.email}
+                  </a>
+                ),
+              })}
+            </p>
+          </section>
+        </div>
       </div>
     </>
   );

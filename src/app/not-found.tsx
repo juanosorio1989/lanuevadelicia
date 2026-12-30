@@ -21,7 +21,7 @@ export default function NotFound() {
         <Chambrana />
         <main>
           <section lang="es" aria-labelledby="nf-es">
-            <PageHeader eyebrow="404" titleId="nf-es" title="Página no encontrada" lead="No encontramos lo que buscas. Prueba con estos enlaces:">
+            <PageHeader preloadArt={false} eyebrow="404" titleId="nf-es" title="Página no encontrada" lead="No encontramos lo que buscas. Prueba con estos enlaces:">
               <p className="mt-5 flex flex-wrap gap-3">
                 <Link href="/es/menu/" className={primary}>
                   Ver el menú

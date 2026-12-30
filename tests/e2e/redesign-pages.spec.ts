@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { stubTurnstile } from "./helpers";
 
 // Colombia redesign, the interior pages (docs/superpowers/specs/2026-12-30-colombia-redesign-design/pages.md).
@@ -11,10 +11,9 @@ const CHARCOAL = "rgb(42, 33, 24)";
 const PAGES = ["specials", "our-story", "visit", "catering", "privacy"].flatMap((p) => [`/es/${p}/`, `/en/${p}/`]);
 
 for (const path of [...PAGES, "/404.html"]) {
-  test(`${path}: the h1 sits in the page header, on the sky, with the hills preloaded`, async ({ page }) => {
+  test(`${path}: the h1 sits in the page header, on the sky`, async ({ page }) => {
     await stubTurnstile(page);
     await page.goto(path);
-    await expect(page.locator('head link[rel="preload"][href="/art/hills.svg"]')).toHaveCount(1);
     const sky = await page.locator("h1").evaluate((h1) => {
       for (let el: Element | null = h1; el; el = el.parentElement) {
         const image = getComputedStyle(el).backgroundImage;
@@ -23,6 +22,18 @@ for (const path of [...PAGES, "/404.html"]) {
       return "";
     });
     expect(sky).toContain("rgb(169, 220, 238)");
+  });
+}
+
+// Read from the static HTML: in the browser, prefetching the links of the header adds other pages' preloads.
+// The 404 is part of every page's tree, so a preload there would reach all of them.
+for (const path of ["/es/", "/en/", "/es/menu/", "/es/gallery/", ...PAGES, "/404.html"]) {
+  // The gallery has no page header.
+  const art = path === "/404.html" || path === "/es/gallery/" ? [] : /^\/(es|en)\/(our-story\/)?$/.test(path) ? ["town"] : ["hills"];
+  test(`${path}: preloads ${art[0] ?? "no drawing"}${art.length ? " only" : ""}`, async ({ request }) => {
+    const html = await (await request.get(path)).text();
+    const preloaded = [...html.matchAll(/<link rel="preload" href="\/art\/([a-z-]+)\.svg"/g)].map((m) => m[1]);
+    expect(preloaded).toEqual(art);
   });
 }
 
@@ -48,20 +59,41 @@ test("catering: fields and the send button are rounded controls", async ({ page 
   }
 });
 
-test("our story: the town landscape is under the header and is fetched with the document", async ({ page }) => {
-  await page.goto("/es/our-story/");
-  await expect(page.locator('head link[rel="preload"][href="/art/town.svg"]')).toHaveCount(1);
-  const order = await page.evaluate(() => {
-    const town = [...document.querySelectorAll("main div")].find((d) => getComputedStyle(d).backgroundImage.includes("town.svg"));
-    if (!town) return null;
-    const r = town.getBoundingClientRect();
-    return { h1: document.querySelector("h1")!.getBoundingClientRect().bottom, top: r.top, height: r.height, text: document.querySelector("main img")!.getBoundingClientRect().top };
+// town.svg is 1600x700, at least 1000px wide, centered and standing on the header's bottom edge: the Nevado's snow
+// starts 478 units above that edge and the sun's top is 692 units above it, 1468 to 1592 units from the left.
+for (const width of [320, 390, 768, 1366, 1900]) {
+  test(`our story ${width}px: one landscape, the header's town, with the title above the snow and the sun whole`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const locale of ["es", "en"]) {
+      await page.goto(`/${locale}/our-story/`);
+      await page.evaluate(() => document.fonts.ready);
+      const m = await page.evaluate(() => {
+        const all = [...document.querySelectorAll("main div")];
+        const art = (name: string) => all.filter((d) => getComputedStyle(d).backgroundImage.includes(name));
+        const towns = art("town.svg");
+        const box = towns[0].getBoundingClientRect();
+        return {
+          towns: towns.length,
+          hills: art("hills.svg").length,
+          rails: [...document.querySelectorAll("main div")].filter((d) => getComputedStyle(d).backgroundImage.includes("chambrana.svg")).length,
+          top: box.top,
+          bottom: box.bottom,
+          width: box.width,
+          titleTop: document.querySelector("h1")!.getBoundingClientRect().top,
+          titleBottom: document.querySelector("h1")!.getBoundingClientRect().bottom,
+          photoTop: document.querySelector("main img")!.getBoundingClientRect().top,
+        };
+      });
+      expect([m.towns, m.hills, m.rails]).toEqual([1, 0, 0]);
+      const scale = Math.max(m.width, 1000) / 1600;
+      expect(m.titleTop).toBeGreaterThan(m.top);
+      expect(m.titleBottom, locale).toBeLessThanOrEqual(m.bottom - 478 * scale);
+      const sunLeft = (m.width - 1600 * scale) / 2 + 1468 * scale;
+      if (sunLeft < m.width) expect(m.bottom - m.top, locale).toBeGreaterThanOrEqual(692 * scale);
+      expect(m.photoTop).toBeGreaterThan(m.bottom);
+    }
   });
-  expect(order).not.toBeNull();
-  expect(order!.height).toBeGreaterThan(200);
-  expect(order!.top).toBeGreaterThan(order!.h1);
-  expect(order!.text).toBeGreaterThanOrEqual(order!.top + order!.height);
-});
+}
 
 test("our story: keyboard focus on the green call to action has a cream ring", async ({ page }) => {
   await page.goto("/es/our-story/");
@@ -121,7 +153,7 @@ const layoutShift = async (page: Page) => {
 };
 
 for (const [when, notice] of [["2026-12-31", true], ["2027-01-05", false]] as const) {
-  for (const [width, height, locale] of [[320, 640, "es"], [320, 640, "en"], [390, 844, "es"], [390, 844, "en"], [430, 932, "es"]] as const) {
+  for (const [width, height, locale] of [[320, 640, "es"], [320, 640, "en"], [390, 844, "es"], [390, 844, "en"], [430, 932, "es"], [767, 1024, "es"], [767, 1024, "en"]] as const) {
     test(`visit (${locale}) ${width}px ${notice ? "with" : "without"} the special hours notice: no layout shift`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.clock.setFixedTime(new Date(`${when}T12:00:00-05:00`));
@@ -129,6 +161,15 @@ for (const [when, notice] of [["2026-12-31", true], ["2027-01-05", false]] as co
       await page.goto(`/${locale}/visit/`, { waitUntil: "networkidle" });
       await expect(page.locator("main").getByTestId("open-status")).toBeVisible();
       await expect(page.locator("main").getByTestId("special-hours")).toHaveCount(notice ? 1 : 0);
+      if (notice) {
+        // Next to the hours it corrects: after the table, before the happy hour card.
+        const box = async (l: Locator) => (await l.boundingBox())!;
+        const table = await box(page.locator("main table"));
+        const special = await box(page.locator("main").getByTestId("special-hours"));
+        const card = await box(page.locator("main").getByTestId("happy-hour"));
+        expect(special.y).toBeGreaterThanOrEqual(table.y + table.height);
+        expect(special.y + special.height).toBeLessThanOrEqual(card.y);
+      }
       await page.waitForTimeout(200);
       expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.05);
     });
@@ -139,7 +180,7 @@ test("visit: without the notice there is no gap where it would be", async ({ pag
   await page.clock.setFixedTime(new Date("2027-01-05T12:00:00-05:00"));
   await page.goto("/es/visit/");
   await expect(page.locator("main").getByTestId("open-status")).toBeVisible();
+  const table = (await page.locator("main table").boundingBox())!;
   const card = (await page.locator("main").getByTestId("happy-hour").boundingBox())!;
-  const next = (await page.locator("main").getByRole("link", { name: "Cómo llegar" }).boundingBox())!;
-  expect(next.y - (card.y + card.height)).toBeLessThanOrEqual(24);
+  expect(card.y - (table.y + table.height)).toBeLessThanOrEqual(24);
 });

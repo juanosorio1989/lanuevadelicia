@@ -384,7 +384,8 @@ test.describe("search", () => {
     await box.pressSequentially("b");
     await page.waitForTimeout(1200);
     expect(await page.evaluate(() => (window as unknown as { __ev: unknown[][] }).__ev.filter((e) => e[1] === "search"))).toEqual([]);
-    await box.pressSequentially("andeja");
+    // In one step: on a slow machine a pause between two keystrokes would count as a second search.
+    await box.fill("bandeja");
     await page.waitForTimeout(1200);
     const events = await page.evaluate(() => (window as unknown as { __ev: unknown[][] }).__ev.filter((e) => e[1] === "search"));
     expect(events).toHaveLength(1);

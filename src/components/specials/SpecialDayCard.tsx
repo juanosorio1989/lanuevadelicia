@@ -39,7 +39,7 @@ export function SpecialDayCard({
       <Img
         photo={flyer}
         locale={locale}
-        sizes="(min-width: 768px) 220px, 60vw"
+        sizes="(min-width: 768px) 220px, calc(60vw - 57px)"
         className="mx-auto mt-1 w-[60%] max-w-[15rem] border-[9px] border-(--c) outline-3 outline-(--t) outline-solid group-aria-[current=date]:border-white group-aria-[current=date]:outline-green-900 md:w-full"
       />
       <div>

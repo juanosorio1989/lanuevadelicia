@@ -82,15 +82,6 @@ body {
   }
 }
 
-/* The town landscape under the story page's header. The drawing is 1600x700 with a transparent sky; it is at least
-   1000px wide, and the band is tall enough to keep the Nevado. */
-.town-band {
-  height: clamp(20.625rem, 36vw, 44rem);
-  background:
-    url(/art/town.svg) center bottom -1px / max(100%, 1000px) auto no-repeat,
-    linear-gradient(var(--color-sky-top), var(--color-sky-bottom) 66%);
-}
-
 /* House front (home favorites, story cards): a tiled roof that sits over the card's top edge. */
 @utility house-roof {
   position: relative;

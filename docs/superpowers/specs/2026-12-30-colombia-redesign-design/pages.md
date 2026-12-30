@@ -8,7 +8,8 @@ its color also fills the body padding behind the bottom bar (a shadow, no extra 
 **Interior page header** (`PageHeader`): sky gradient (#A9DCEE to #FFF0BD), H1, lead, `hills.svg` at the bottom. Compact on
 phones (at most 230px high plus wrapped text, with an 88px strip of hills) so content starts soon. Used by menu, specials, story, visit, catering,
 privacy and the 404. It preloads `hills.svg`: on phones it is the largest paint (on `/menu/` LCP 1.7 s against 2.6 s
-without).
+without). The story page takes the town drawing instead (below). The 404 preloads nothing: the root not-found is part of
+every page's tree, so its preload would reach all of them.
 
 **Home**, in order (same as today):
 1. Hero: greeting, H1, lead, buttons (from `lg`), open status and rating; the window with shutters, photo and flowers;
@@ -34,13 +35,15 @@ chips, sticky behavior and offsets unchanged; only their corners (`rounded-contr
 **Specials.** Framed flyers, each in its weekday's section color; today's card in mango with its badge, its text only
 green or charcoal.
 
-**Story.** The town landscape under the header (a chambrana rail parts it from the header's hills), then the text and photo, then the three "what to expect" cards as house
-fronts, then the green call to action.
+**Story.** The header carries the town landscape instead of the hills (`PageHeader art="town"`): eyebrow and title on
+its sky, above the Nevado's snow, with the sun whole on wide screens. Then the text and photo, then the three "what to
+expect" cards as house fronts, then the green call to action.
 
 **Visit, catering, privacy, 404.** `PageHeader` and the new tokens; same content and form. On `/visit/` the address and
-open status sit in the header (the status line is reserved), and the temporary special-hours notice goes after the happy
-hour card instead of above the table: it appears only after mount, and there it keeps layout shift under 0.05 without
-leaving a gap on the days it is absent. The 404 has no site header; its chambrana strip sits above the `PageHeader`.
+open status sit in the header (the status line is reserved), and the temporary special-hours notice goes between the
+hours table and the happy hour card, next to the hours it corrects: it appears only after mount, layout shift stays
+under 0.05, and there is no gap on the days it is absent. The 404 has no site header; its chambrana strip sits above the
+`PageHeader`.
 
 **Quote panel, choice picker, dish dialog.** New tokens and shapes, same layout. The quote control has a white background
 so it reads on colored plinths, and the stepper keeps the exact size of the button.
