@@ -51,3 +51,11 @@ Files: `src/components/layout/*`, `src/app/[locale]/layout.tsx`, `src/components
 - Keep `focus-visible:outline-cream-50` on the `accent` header button (charcoal on green is 1.45:1). Replace the pills left in
   `NavLinks`, `MobileNav` and `SkipLink` with `rounded-control`.
 - Mobile nav: green with a chambrana strip under the close row; mobile bar: same layout, new tokens.
+- From the Task 2 review:
+  - `hills.svg` only (`hills()` in `scripts/build-art.mjs`, then `npm run art`; `town.svg` must not change): every palm
+    trunk runs past the bottom edge (y=240) with its crown where it is; the palm at x=104 uses a taller factor (about 1.0)
+    so its crown clears the near ridge; the far ridge has a slight corner at x=720, so use control point (900, 315) in
+    place of (900, 290). In the spec and the comment say "no crown is cut at the top".
+  - `PageHeader` on phones: `background-position: right bottom`, so the tall palm group shows. Reserve space for the strip.
+  - `Chambrana`: `background-size: auto 22px`; check for hairline seams at 1x and 2x.
+  - Footer: overlap `town-night.svg` 1px onto the footer, as in the mockup, to avoid a hairline.
