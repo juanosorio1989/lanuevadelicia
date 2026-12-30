@@ -1,0 +1,46 @@
+# Tasks 4 to 7: pages
+
+## Task 4: home
+
+Files: `src/components/home/*`, `src/components/shared/{DishCard,HoursTable,PhoneOrder,DeliveryLinks,MapEmbedLive,OpenStatusLive}.tsx`,
+`src/app/globals.css` (window, reveal), `messages/*.json` (`home.hero.greeting`), `tests/e2e/home.spec.ts`.
+
+- `HeroWindow` (new, server): white frame with a blue outline, the bandeja photo (`priority`, right `sizes`: about 33vw from
+  `md`, 70vw below), two `aria-hidden` shutters, `flowers.svg`. Shutter end state `scaleX(-.4) skewY(±9deg)`, keyframes from
+  `none`, as in the mockup. Without animation support or with reduced motion they are simply open.
+- Hero: mockup layout and sky; `town.svg` at the bottom, `width: max(100%, 1000px)`, centered. Bottom padding keeps all
+  text above the second ridge at 320, 390, 768, 1366 and 1900px. Below `lg` no hero buttons (the bottom bar has them).
+- `OpenStatus` sits on a light sky here: the open dot needs 3:1 against it, so give the component a `tone` prop
+  (`"dark"` default, `"light"` uses `leaf-700`). `/visit/` also uses the light tone.
+- Favorites, Today, Story, Reviews, Visit: pages.md and the mockup. Keep the whole-card link, the dialog, the scroll list
+  with its label and focus, and the stars' accessible name in Reviews (the big number replaces the visible stars;
+  `role="img"` with the label moves to it).
+- Reveal on scroll: one utility `rise-in` in `globals.css` as design-system.md says.
+- Tests: greeting in both languages; at 390 and 1366px the photo is visible, there is no horizontal scroll at 320px, and
+  with reduced motion the shutters do not cover the photo's center (`elementFromPoint`).
+
+## Task 5: menu, dish dialog, quote
+
+Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/components/dish/*`, `src/components/quote/*`.
+
+- `PageHeader` holds the H1, price note and PDF link. `MenuCategorySection` gets `colorIndex`; heading, rule and card edge
+  use `--c` and `--t`. Rows stay plain. Sticky offsets untouched; the toolbar tests must pass as they are.
+- Dialogs and panel: tokens and shapes only.
+
+## Task 6: other pages
+
+Files: `src/app/[locale]/{specials,our-story,visit,catering,privacy}/page.tsx`, `src/app/not-found.tsx`,
+`src/components/specials/*`, `src/components/catering/*`.
+
+- As pages.md. Today's special card: mango background, all its text green or charcoal (no terra). Form fields: white,
+  `rounded-control`, error text still 4.5:1. The 404 has no layout: it renders `PageHeader` without the site header.
+
+## Task 7: release gate (main session)
+
+- `npm run ci`, `CHROME_PATH=/usr/bin/google-chrome npx lhci autorun`, then `npm run check:ga` alone. Budgets not relaxed;
+  if mobile LCP or bytes fail, simplify the drawings first.
+- Screenshots of every page in both languages at 390 and 1366px, checked by the main session.
+- Docs: spec 05 points here, spec 03 (sections), 07 (fonts, art), README, `docs/handoff.md`, project CLAUDE.md (art script,
+  tokens).
+- Final branch review by reviewer-opus with fresh context. Push the branch; send the owner the preview link.
+  **Merge only after the owner's yes.**

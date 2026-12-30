@@ -62,6 +62,9 @@ Updated 2026-12-30.
   (`specialHours[].happyHour`, start assumed 12:00 p.m.) and the same notice shows above the footer hours on every page.
   Merged into `main` 2026-12-30.
 
+- 2026-12-30, branch `colombia-redesign` (spec `docs/superpowers/specs/2026-12-30-colombia-redesign-design/`, plan
+  `docs/superpowers/plans/2026-12-30-colombia-redesign/`): in progress. Merge only after the owner approves the preview.
+
 ## Deployed
 
 - Cloudflare Pages project `lanuevadelicia` (created 2026-11-17), Git-connected to `main`: every push to `main`

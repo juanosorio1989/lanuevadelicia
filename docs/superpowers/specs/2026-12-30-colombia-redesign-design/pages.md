@@ -1,0 +1,34 @@
+# Pages
+
+**All pages.** Green header; the chambrana strip (22px high) sits just below it, not sticky, so sticky offsets do not
+change. "Directions" in the header is `accent`. The current nav item has a mango underline. The footer is `night-950`
+with `town-night.svg` standing on its top edge.
+
+**Interior page header** (`PageHeader`): sky gradient (#A9DCEE to #FFF0BD), H1, lead, `hills.svg` at the bottom. Compact on
+phones (at most 230px high plus wrapped text) so content starts soon. Used by menu, specials, story, visit, catering,
+privacy and the 404.
+
+**Home**, in order (same as today):
+1. Hero: greeting, H1, lead, buttons (from `lg`), open status and rating; the window with shutters, photo and flowers;
+   `town.svg` across the bottom. Phone: text, then window, then town. The Willys is fully visible at 390px.
+2. Favorites: four house fronts under one tiled roof: framed photo, name, line, then a painted plinth with price and the
+   quote control. Phone: horizontal scroll, one card and a bit visible.
+3. Today: full-width mango band, flyer in a white frame tilted -3 degrees, price large in green.
+4. Story: green band, mango title, coffee branch behind, storefront photo in a white and mango frame, uncropped.
+5. Reviews: blue band, the rating very large in mango, buttons `accent` and `light`.
+6. Visit: hours, happy hour panel, buttons, phone order; map card beside it.
+
+**Menu.** Each category takes a section color: heading in the color, a 6px two-tone rule under it, photo cards with a
+colored bottom edge. Text rows stay plain. Search box, chips, sticky behavior and offsets unchanged.
+
+**Specials.** Framed flyers; today's card in mango with its badge.
+
+**Story.** The town landscape under the header, then the text and photo, then the three "what to expect" cards as house
+fronts, then the green call to action.
+
+**Visit, catering, privacy, 404.** `PageHeader` and the new tokens; same content and form.
+
+**Quote panel, choice picker, dish dialog.** New tokens and shapes, same layout. The quote control has a white background
+so it reads on colored plinths, and the stepper keeps the exact size of the button.
+
+**Gallery** (hidden): inherits tokens only.

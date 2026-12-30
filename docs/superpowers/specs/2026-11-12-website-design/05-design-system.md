@@ -1,5 +1,7 @@
 # 05. Design system
 
+> Superseded 2026-12-30 by the [Colombia redesign](../2026-12-30-colombia-redesign-design/README.md) once branch `colombia-redesign` merges.
+
 ## Direction (owner decision)
 
 **B, contemporary editorial, with light touches of C (rustic heritage).** It is calm, warm, and has generous white
