@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { mapsEmbedUrl, reviewsUrl, writeReviewUrl } from "../../src/lib/links";
 
 const TUESDAY_NOON = new Date("2026-11-17T12:00:00-05:00");
@@ -136,4 +136,82 @@ test("390px: happy hour card is separated from the directions button", async ({ 
   const n = (await card.boundingBox())!;
   const l = (await link.boundingBox())!;
   expect(l.y - (n.y + n.height)).toBeGreaterThanOrEqual(8);
+});
+
+test.describe("redesign home", () => {
+  const LEAF = "rgb(39, 107, 59)";
+  const CREAM = "rgb(255, 246, 228)";
+  const photo = "main > section:first-of-type img";
+
+  // True when the point at the photo's center hits the photo itself, so nothing covers it.
+  const centerIsPhoto = (page: Page) =>
+    page.locator(photo).evaluate((img) => {
+      const r = img.getBoundingClientRect();
+      return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === img;
+    });
+
+  test("greeting in both languages", async ({ page }) => {
+    await page.goto("/es/");
+    await expect(page.getByText("Sigue, estás en tu casa.", { exact: true })).toBeVisible();
+    await page.goto("/en/");
+    await expect(page.getByText("Come in, you're home.", { exact: true })).toBeVisible();
+  });
+
+  for (const [width, height] of [[390, 844], [1366, 768]] as const) {
+    test(`${width}px: the hero photo is visible and the shutters open off it`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/es/");
+      await expect(page.locator(photo)).toBeVisible();
+      await expect(page.locator(photo)).toBeInViewport({ ratio: 0.5 });
+      await expect.poll(() => centerIsPhoto(page)).toBe(true);
+    });
+
+    test(`${width}px: with reduced motion the shutters are open from the start`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width, height });
+      await page.goto("/es/");
+      await expect(page.locator(photo)).toBeVisible();
+      // No polling: they must not be closed even during the animation's delay.
+      expect(await centerIsPhoto(page)).toBe(true);
+    });
+  }
+
+  test("the town drawing is fetched with the document, not after the CSS", async ({ page }) => {
+    await page.goto("/es/");
+    await expect(page.locator('head link[rel="preload"][href="/art/town.svg"]')).toHaveCount(1);
+  });
+
+  test("320px: no horizontal scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const locale of ["es", "en"]) {
+      await page.goto(`/${locale}/`);
+      await expect(page.getByTestId("open-status")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
+  });
+
+  test("the open dot is leaf green on the light backgrounds of home and visit", async ({ page }) => {
+    await page.clock.setFixedTime(TUESDAY_NOON);
+    for (const path of ["/es/", "/es/visit/"]) {
+      await page.goto(path);
+      const dot = page.getByTestId("open-status").first().locator("span");
+      await expect(dot).toHaveCSS("background-color", LEAF);
+    }
+  });
+
+  test("the big rating number carries the stars' accessible name", async ({ page }) => {
+    await page.goto("/es/");
+    const rating = page.getByTestId("reviews-band").getByRole("img", { name: "4.4 de 5 estrellas" });
+    await expect(rating).toHaveText("4.4");
+  });
+
+  test("keyboard focus on a card's quote button has a cream ring on the colored plinth", async ({ page }) => {
+    await page.goto("/es/");
+    await expect(page.locator("[data-quote-host][data-ready]")).toBeAttached();
+    const add = page.locator("#favorites [data-quote-control] > button").first();
+    await page.locator("#favorites a[data-dish]").first().focus();
+    await page.keyboard.press("Tab");
+    await expect(add).toBeFocused();
+    await expect(add).toHaveCSS("outline-color", CREAM);
+  });
 });

@@ -12,6 +12,9 @@ privacy and the 404.
 **Home**, in order (same as today):
 1. Hero: greeting, H1, lead, buttons (from `lg`), open status and rating; the window with shutters, photo and flowers;
    `town.svg` across the bottom. Phone: text, then window, then town. The Willys is fully visible at 390px.
+   The English H1 is half again as long, so from `md` it is capped at 4rem. The town is often the largest paint, so
+   `Hero` preloads it. The open-status dot uses the light tone (also on `/visit/`): leaf when open, terra when closing
+   soon.
 2. Favorites: four house fronts under one tiled roof: framed photo, name, line, then a painted plinth with price and the
    quote control. Phone: horizontal scroll, one card and a bit visible.
 3. Today: full-width mango band, flyer in a white frame tilted -3 degrees, price large in green.

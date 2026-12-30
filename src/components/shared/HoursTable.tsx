@@ -11,45 +11,47 @@ import { SpecialHoursLive } from "./SpecialHoursLive";
 export async function HoursTable({ locale, className = "", showTitle = true, labelledBy }: { locale: Locale; className?: string; showTitle?: boolean; labelledBy?: string }) {
   const t = await getTranslations({ locale, namespace: "hours" });
   const label = (days: IsoWeekday[]) => capitalize(dayRange(days, locale));
-  const cell = "py-1 pr-5 text-left align-top";
+  const cell = "border-b-2 border-sand-100 py-2.5 align-top";
+  const head = `${cell} pr-4 text-left font-normal`;
+  const value = `${cell} text-right`;
 
   return (
     <div className={className || undefined}>
       <SpecialHoursLive locale={locale} labels={await specialHoursLabels(locale)} />
-      <table className="text-sm" aria-labelledby={labelledBy}>
+      <table className="w-full text-sm sm:text-base" aria-labelledby={labelledBy}>
         {showTitle && (
           <caption className="mb-1 text-left text-xs font-bold uppercase tracking-wider text-muted-600">{t("title")}</caption>
         )}
         <tbody>
           {restaurant.hours.map((h) => (
             <tr key={h.days.join()}>
-              <th scope="row" className={`${cell} font-normal`}>
+              <th scope="row" className={head}>
                 {label(h.days)}
               </th>
-              <td className={`${cell} font-bold`}>
+              <td className={`${value} font-bold`}>
                 {formatTime(h.open, locale)} – {formatTime(h.close, locale)}
               </td>
             </tr>
           ))}
           <tr>
-            <th scope="row" className={`${cell} font-normal`}>
+            <th scope="row" className={head}>
               {t("breakfast")}
             </th>
-            <td className={cell}>{t("breakfastUntil", { time: formatTime(restaurant.breakfastUntil, locale) })}</td>
+            <td className={value}>{t("breakfastUntil", { time: formatTime(restaurant.breakfastUntil, locale) })}</td>
           </tr>
         </tbody>
       </table>
-      <div data-testid="happy-hour" className="mt-3 rounded-lg bg-terra-700 px-3.5 py-3 text-sm text-cream-50">
+      <div data-testid="happy-hour" className="mt-4 bg-terra-700 px-5 py-4 text-cream-50">
         <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
-          <span className="inline-flex items-center gap-1.5">
-            <Martini aria-hidden="true" size={18} />
+          <span className="inline-flex items-center gap-2 font-display text-2xl font-extrabold">
+            <Martini aria-hidden="true" size={22} />
             {t("happyHour")}
           </span>
           <span className="rounded-full bg-cream-50 px-2.5 py-0.5 text-[0.8125rem] text-terra-700">
             {t("happyHourValue", { price: formatPrice(restaurant.happyHourCocktailPrice) })}
           </span>
         </div>
-        <ul className="mt-1.5">
+        <ul className="mt-2 text-sm">
           {restaurant.happyHour.map((hh) => (
             <li key={hh.days.join()}>
               {t("happyHourWindow", {

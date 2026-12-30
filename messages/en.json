@@ -32,6 +32,7 @@
   },
   "home": {
     "hero": {
+      "greeting": "Come in, you're home.",
       "title": "The authentic taste of Colombia, close to home.",
       "lead": "Fresh, home-style food cooked just right, with 30+ years in Jackson Heights. Come feel at home.",
       "rating": "★ {value} on Google ({count} reviews)"

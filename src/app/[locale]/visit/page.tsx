@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div>
         <h1 className="text-[1.75rem] md:text-4xl">{t("title")}</h1>
         <p className="mt-2 text-lg font-bold">{restaurant.address.oneLine}</p>
-        <OpenStatus locale={locale} className="mt-2 text-green-900" />
+        <OpenStatus locale={locale} tone="light" className="mt-2 text-green-900" />
         <h2 id="hours-title" className="mt-5 text-xl">{t("hoursTitle")}</h2>
         <HoursTable locale={locale} className="my-2" showTitle={false} labelledBy="hours-title" />
         <div className="mt-4 flex flex-wrap gap-3">

@@ -33,7 +33,7 @@ export function MapEmbedLive({ labels: t, location: page = "home" }: { labels: M
           setLoaded(true);
           track("load_map", { page });
         }}
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-terra-700 px-6 py-2 font-bold text-white hover:bg-cream-50 hover:text-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
+        className="inline-flex min-h-11 items-center justify-center rounded-control bg-terra-700 px-6 py-2 font-bold text-white hover:bg-cream-50 hover:text-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cream-50"
       >
         {t.view}
       </button>

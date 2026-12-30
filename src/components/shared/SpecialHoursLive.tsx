@@ -35,8 +35,8 @@ export function SpecialHoursLive({
   return (
     <div
       data-testid={tone === "dark" ? "special-hours-footer" : "special-hours"}
-      className={`mb-3 rounded-lg px-3.5 py-3 text-sm ${
-        tone === "dark" ? "border border-cream-50 bg-transparent text-cream-50" : "bg-sand-100 text-charcoal-900"
+      className={`mb-3 px-3.5 py-3 text-sm ${
+        tone === "dark" ? "rounded-lg border border-cream-50 bg-transparent text-cream-50" : "bg-sand-100 text-charcoal-900"
       }`}
     >
       <p className="font-bold">{labels.title}</p>

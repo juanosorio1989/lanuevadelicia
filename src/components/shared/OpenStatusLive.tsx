@@ -17,7 +17,11 @@ const getSnapshot = () =>
   );
 const getServerSnapshot = () => null;
 
-const dotColor = { open: "bg-status-open", "closing-soon": "bg-star", closed: "bg-muted-600" } as const;
+// Each dot keeps 3:1 against its background: "dark" for dark surfaces, "light" for the sky and the cream page.
+const dotColors = {
+  dark: { open: "bg-status-open", "closing-soon": "bg-star", closed: "bg-muted-600" },
+  light: { open: "bg-leaf-700", "closing-soon": "bg-terra-700", closed: "bg-muted-600" },
+} as const;
 
 /** Open/closed badge in New York time. Renders nothing on the server and in the no-JS view (a cached badge could be wrong). */
 export type StatusLabels = {
@@ -32,10 +36,12 @@ export function OpenStatusLive({
   locale,
   labels,
   className = "",
+  tone = "dark",
 }: {
   locale: Locale;
   labels: StatusLabels;
   className?: string;
+  tone?: keyof typeof dotColors;
 }) {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   if (!snapshot) return null;
@@ -53,7 +59,7 @@ export function OpenStatusLive({
 
   return (
     <p data-testid="open-status" className={`inline-flex items-center gap-2 ${className}`.trim()}>
-      <span aria-hidden="true" className={`inline-block size-2 rounded-full ${dotColor[status.state]}`} />
+      <span aria-hidden="true" className={`inline-block size-2 rounded-full ${dotColors[tone][status.state]}`} />
       {text}
     </p>
   );

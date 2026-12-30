@@ -3,7 +3,7 @@ import type { Locale } from "@/types/content";
 import { OpenStatusLive } from "./OpenStatusLive";
 
 /** Server wrapper: hands the client badge its strings as props (no intl provider on the client). */
-export async function OpenStatus({ locale, className }: { locale: Locale; className?: string }) {
+export async function OpenStatus({ locale, className, tone }: { locale: Locale; className?: string; tone?: "dark" | "light" }) {
   const t = await getTranslations({ locale, namespace: "status" });
   const labels = {
     open: t.raw("open") as string,
@@ -12,5 +12,5 @@ export async function OpenStatus({ locale, className }: { locale: Locale; classN
     closedTomorrow: t.raw("closedTomorrow") as string,
     closedDay: t.raw("closedDay") as string,
   };
-  return <OpenStatusLive locale={locale} labels={labels} className={className} />;
+  return <OpenStatusLive locale={locale} labels={labels} className={className} tone={tone} />;
 }
