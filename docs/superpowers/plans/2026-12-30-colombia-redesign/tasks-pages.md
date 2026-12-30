@@ -22,12 +22,22 @@ Files: `src/components/home/*`, `src/components/shared/{DishCard,HoursTable,Phon
 - Tests: greeting in both languages; at 390 and 1366px the photo is visible, there is no horizontal scroll at 320px, and
   with reduced motion the shutters do not cover the photo's center (`elementFromPoint`).
 
+- From the Task 3 review, in a separate first commit:
+  - Below `lg` a cream band shows between the night footer and the bottom bar (body padding is taller than the bar). Paint
+    it `night-950`, for example with a footer `box-shadow` downwards; keep the body padding and add no scroll height.
+  - `tests/e2e/menu.spec.ts:125`: after `page.goto("/en/menu/#cocteles")` wait for the search box to be visible (hydration)
+    before the existing 500 ms. No assertion changes.
+  - `tests/e2e/chrome.spec.ts`, strip test: really scroll to 600 and expect the strip out of view and the header at top 0.
+  - `globals.css` comment on the mango limit: add `leaf-700`.
+
 ## Task 5: menu, dish dialog, quote
 
 Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/components/dish/*`, `src/components/quote/*`.
 
 - `PageHeader` holds the H1, price note and PDF link. `MenuCategorySection` gets `colorIndex`; heading, rule and card edge
   use `--c` and `--t`. Rows stay plain. Sticky offsets untouched; the toolbar tests must pass as they are.
+- `PageHeader` children stay left-aligned and at most `max-w-2xl` wide: from 1100px up the tall palms fill the right 15%.
+  Check the PDF link's contrast and focus ring on the sky. The search box and its placeholder change shape together.
 - Replace the pills left in `QuotePanel`, `QuoteAddHost`, `CategoryChips`, `MenuToolbar` and the `DishDialog` close button.
 - Dialogs and panel: tokens and shapes only.
 - `scripts/import-photos.ts` hard-codes the old green for the generated icons: update it to `#17452F` and regenerate only the
@@ -41,6 +51,7 @@ Files: `src/app/[locale]/{specials,our-story,visit,catering,privacy}/page.tsx`, 
 - As pages.md. Today's special card: mango background, all its text green or charcoal (no terra). Form fields: white,
   `rounded-control`, error text still 4.5:1. The 404 has no layout: it renders `PageHeader` without the site header.
 
+- The 404 also gets the chambrana strip above its `PageHeader`.
 - Replace the pills left in `not-found.tsx` and the `CateringForm` submit button, and the old uppercase 404 label.
 
 ## Task 7: release gate (main session)
