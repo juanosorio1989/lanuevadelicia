@@ -2,7 +2,8 @@
 
 **All pages.** Green header; the chambrana strip (22px high) sits just below it, not sticky, so sticky offsets do not
 change. "Directions" in the header is `accent`. The current nav item has a mango underline. The footer is `night-950`
-with `town-night.svg` standing on its top edge.
+with `town-night.svg` standing on its top edge; below `lg`
+its color also fills the body padding behind the bottom bar (a shadow, no extra scroll height).
 
 **Interior page header** (`PageHeader`): sky gradient (#A9DCEE to #FFF0BD), H1, lead, `hills.svg` at the bottom. Compact on
 phones (at most 230px high plus wrapped text) so content starts soon. Used by menu, specials, story, visit, catering,

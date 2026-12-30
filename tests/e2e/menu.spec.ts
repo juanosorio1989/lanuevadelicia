@@ -123,6 +123,7 @@ for (const [name, setup, after] of setups) {
       await after(page);
     } else {
       await page.goto("/en/menu/#cocteles");
+      await expect(page.getByRole("searchbox")).toBeVisible(); // hydrated
     }
     await page.waitForTimeout(500);
     const s = await sticky(page);

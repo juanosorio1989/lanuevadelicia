@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import sharp from "sharp";
 import { directionsUrl, telHref } from "../../src/lib/links";
 import { restaurant } from "../../src/data/restaurant";
 
@@ -285,6 +286,10 @@ test.describe("redesign chrome", () => {
       expect(box.y).toBeCloseTo(header.y + header.height, 0);
       await expect(strip).toHaveCSS("position", "static");
       await expect(strip).toHaveCSS("background-image", /\/art\/chambrana\.svg/);
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(600);
+      await expect(strip).not.toBeInViewport();
+      await expect.poll(async () => (await page.getByRole("banner").boundingBox())!.y).toBe(0);
     });
   }
 
@@ -311,6 +316,32 @@ test.describe("redesign chrome", () => {
     expect(box.height).toBe(22);
     expect(box.y).toBeGreaterThanOrEqual(close.y + close.height);
     expect((await dialog.locator("nav").boundingBox())!.y).toBeGreaterThanOrEqual(box.y + box.height);
+  });
+
+  test("390px: night color, not cream, between the footer and the bottom bar", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/es/");
+    // Client blocks mount after load and make the page grow, so wait for them, then scroll to the very end.
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByTestId("open-status")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      return document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+    })).toBeLessThan(1);
+    const end = await page.evaluate(() => {
+      const footer = document.querySelector("footer")!.getBoundingClientRect();
+      const bar = document.querySelector("[data-testid=bottom-bar]")!.getBoundingClientRect();
+      const padding = parseFloat(getComputedStyle(document.body).paddingBottom);
+      return { footerBottom: footer.bottom, barTop: bar.top, height: window.innerHeight, padding };
+    });
+    // The paint adds no scroll height: the page still ends at the body padding.
+    expect(end.height - end.footerBottom).toBeCloseTo(end.padding, 0);
+    const shot = await page.screenshot({ path: "test-results/gap.png" });
+    const { data } = await sharp(shot)
+      .extract({ left: 0, top: Math.round(end.barTop) - 3, width: 1, height: 1 })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    expect([data[0], data[1], data[2]]).toEqual([0x12, 0x2b, 0x2b]);
   });
 
   for (const [width, height, townHeight] of [[390, 844, 190], [1280, 800, 264]] as const) {

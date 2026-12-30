@@ -25,7 +25,8 @@ export async function Footer() {
   const locale = (await getLocale()) as Locale;
 
   return (
-    <footer className="bg-night-950 text-cream-50">
+    // The shadow paints the body's bottom padding (kept for the bottom bar) in the footer color; it adds no scroll height.
+    <footer className="bg-night-950 text-cream-50 shadow-[0_calc(4.5rem+env(safe-area-inset-bottom))_0_var(--color-night-950)] lg:shadow-none">
       {/* The town at night stands on the footer, over the page background; drawn 1px low to avoid a hairline. */}
       <div
         aria-hidden="true"
