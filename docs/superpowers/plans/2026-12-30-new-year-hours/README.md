@@ -6,6 +6,7 @@ Must be live before December 31.
 | Task | What | Implementer | Reviewer | Why |
 |------|------|-------------|----------|-----|
 | 1 | One-off dated hours: badge, JSON-LD, self-expiring notice | implementer-sonnet | reviewer-opus | Small and fully specified |
+| 2 | Happy hour until 4 p.m. on December 31; notice in the footer | implementer-sonnet | reviewer-opus | Small and fully specified |
 
 ## Decisions
 
@@ -72,3 +73,21 @@ day keeps `00:00`/`00:00`.
 (JSON-LD line) and `docs/handoff.md` (new Done entry; say it is on branch `new-year-hours`).
 
 **Acceptance.** Every step of `npm run ci` exits 0.
+
+## Task 2 (branch `new-year-hours-2`, after Task 1 is live)
+
+Owner, 2026-12-30: on December 31 happy hour runs until 4:00 p.m. (start assumed 12:00 p.m., as on any Thursday).
+The review of Task 1 also found that the footer, on every page, still shows only the regular hours.
+
+- `SpecialHours` gets `happyHour?: { from: string; to: string }`; the 2026-12-31 entry gets
+  `{ from: "12:00", to: "16:00" }`. Validate it in `schemas.ts` (`hhmm`, optional).
+- Notice: an entry with `happyHour` adds a second line inside its `<li>`, message `hours.specialHappyHour`:
+  es "Happy hour: {from} – {to}", en "Happy hour: {from} – {to}".
+- Footer: render the same notice above the regular hours, on every page, in the footer's dark colours (cream text on
+  a transparent background with a cream border; contrast at least 4.5:1). `SpecialHoursLive` takes a `tone` prop
+  (`"light"` default, `"dark"`) and the label object is built once and shared by `HoursTable` and `Footer`.
+  Use `data-testid="special-hours-footer"` there so the existing `special-hours` locators stay unique.
+- Tests first: the schema and data; e2e at 2026-12-31 12:00 New York: `/es/visit/` shows the 4:00 p.m. happy hour and
+  `/es/menu/` shows the footer notice with both dates; at 2027-01-02 12:00 neither appears.
+- Docs in the same commit: `02-business-facts.md`, `docs/handoff.md`.
+- Acceptance: every step of `npm run ci` exits 0.
