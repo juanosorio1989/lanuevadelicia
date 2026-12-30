@@ -49,6 +49,8 @@ Files: `src/app/[locale]/menu/page.tsx`, `src/components/menu/*`, `src/component
   use `--c` and `--t`. Rows stay plain. Sticky offsets untouched; the toolbar tests must pass as they are.
 - `PageHeader` children stay left-aligned and at most `max-w-2xl` wide: from 1100px up the tall palms fill the right 15%.
   Check the PDF link's contrast and focus ring on the sky. The search box and its placeholder change shape together.
+- From the Task 4 re-review: `.map-card` in `globals.css` cuts the hills off between 672 and 767px wide. Use background size
+  `max(100%, 640px) auto`, update its comment, and add 760px to the widths in the map card test.
 - Replace the pills left in `QuotePanel`, `QuoteAddHost`, `CategoryChips`, `MenuToolbar` and the `DishDialog` close button.
 - Dialogs and panel: tokens and shapes only.
 - `scripts/import-photos.ts` hard-codes the old green for the generated icons: update it to `#17452F` and regenerate only the
