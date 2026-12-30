@@ -60,7 +60,7 @@ Updated 2026-12-30.
   production before December 31. Task 1 merged into `main` 2026-12-30.
 - 2026-12-30, branch `new-year-hours-2` (Task 2 of the same plan): happy hour ends at 4:00 p.m. on 2026-12-31
   (`specialHours[].happyHour`, start assumed 12:00 p.m.) and the same notice shows above the footer hours on every page.
-  Not merged yet; must be in production before December 31.
+  Merged into `main` 2026-12-30.
 
 ## Deployed
 
