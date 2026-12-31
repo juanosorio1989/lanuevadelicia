@@ -233,10 +233,9 @@ test("no horizontal page scroll at 320px", async ({ page }) => {
 
 test.describe("search", () => {
   type Loc = "es" | "en";
+  const text = (i: (typeof available)[number], l: Loc) => normalizeSearch(`${i.name[l]} ${i.description?.[l] ?? ""}`);
   const expected = (locale: Loc, q: string) =>
-    available.filter((i) =>
-      matchesSearch(normalizeSearch(`${i.name[locale]} ${i.description?.[locale] ?? ""}`), q),
-    ).length;
+    available.filter((i) => matchesSearch(text(i, locale), q, text(i, locale === "es" ? "en" : "es"))).length;
   const open = async (page: import("@playwright/test").Page, path = "/es/menu/") => {
     await page.goto(path);
     const box = page.getByRole("searchbox");
@@ -268,6 +267,37 @@ test.describe("search", () => {
     const n = expected("en", "beans");
     expect(n).toBeGreaterThan(0);
     await expect(visibleItems(page)).toHaveCount(n);
+  });
+
+  for (const [locale, words] of [
+    ["en", ["arepa", "pollo", "CAMARÓN", "arepa cheese"]],
+    ["es", ["chicken", "shrimp", "arepa cheese"]],
+  ] as const) {
+    test(`${locale}: finds dishes by their other-language name`, async ({ page }) => {
+      const box = await open(page, `/${locale}/menu/`);
+      for (const q of words) {
+        await box.fill(q);
+        const n = expected(locale, q);
+        expect(n).toBeGreaterThan(0);
+        await expect(visibleItems(page)).toHaveCount(n);
+      }
+    });
+  }
+
+  for (const locale of ["es", "en"] as const) {
+    test(`${locale}: a word in neither language shows no results`, async ({ page }) => {
+      const box = await open(page, `/${locale}/menu/`);
+      await box.fill("sushi");
+      await expect(page.getByTestId("menu-no-results")).toBeVisible();
+      await expect(visibleItems(page)).toHaveCount(0);
+    });
+  }
+
+  test("es: the other language only matches from the start of a word", async ({ page }) => {
+    const box = await open(page);
+    await box.fill("tea");
+    await expect(visibleItems(page)).toHaveCount(1);
+    await expect(visibleItems(page)).toContainText("Té");
   });
 
   test("every word must match", async ({ page }) => {

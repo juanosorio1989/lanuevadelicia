@@ -90,6 +90,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
   const submitting = useRef(false);
   const widgetId = useRef<string | null>(null);
   const container = useRef<HTMLDivElement>(null);
+  const success = useRef<HTMLParagraphElement>(null);
   const lines = useQuoteLines();
   const merged = useMemo(() => normalizeLines(lines), [lines]);
   const quote = useMemo(() => computeQuote(merged), [merged]);
@@ -130,6 +131,13 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
       widgetId.current = null;
     };
   }, [mounted, done, siteKey, locale]);
+
+  // The message takes the form's place at its top, while the screen is still down at the button: bring it to the middle.
+  useEffect(() => {
+    if (!done) return;
+    success.current?.focus({ preventScroll: true });
+    success.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [done]);
 
   if (!mounted) return null;
 
@@ -187,7 +195,7 @@ export function CateringForm({ siteKey, locale, strings: t }: { siteKey: string;
 
   if (done) {
     return (
-      <p role="status" className="mt-8 border-l-8 border-leaf-700 bg-sand-100 p-4 font-bold">
+      <p ref={success} tabIndex={-1} role="status" className="mt-8 border-l-8 border-leaf-700 bg-sand-100 p-4 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-green-900">
         {t.success}
       </p>
     );

@@ -64,7 +64,8 @@ build time. The events line on the Visit page stays plain text, followed by a se
 only in the browser and is sent to the restaurant only if attached to a catering inquiry. The catering form collects
 name, phone, optional email, pickup date and time, approximate number of people, message and the attached quote; it
 goes by email through Resend, Turnstile checks for bots, the site keeps no copy, and deletion requests go to
-`restaurant.email` (rendered from data).
+`restaurant.email` (rendered from data). After a successful request a short confirmation replaces the form; it takes
+the focus and is scrolled, without animation, to the middle of the screen.
 
 ## Privacy
 
