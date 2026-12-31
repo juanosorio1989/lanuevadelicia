@@ -161,3 +161,74 @@ test.describe("no JS", () => {
     await expect(page.locator("form")).toHaveCount(0);
   });
 });
+
+/** Gap between the header's bottom (or the screen top) and the bottom bar's top (or the screen bottom). */
+const clearance = (page: Page, selector: string) =>
+  page.evaluate((selector) => {
+    const header = document.querySelector("header")!.getBoundingClientRect().bottom;
+    const bar = document.querySelector('[data-obscures="bottom"]')?.getBoundingClientRect();
+    const r = document.querySelector(selector)!.getBoundingClientRect();
+    return { above: r.top - header, below: (bar && bar.height > 0 ? bar.top : window.innerHeight) - r.bottom };
+  }, selector);
+
+const views = [
+  { width: 390, height: 844 },
+  { width: 320, height: 640 },
+  { width: 1366, height: 768 },
+];
+const texts = {
+  es: { success: "Recibimos tu consulta. Te contactamos pronto.", error: "No se pudo enviar" },
+  en: { success: "We got your inquiry. We will contact you soon.", error: "It could not be sent" },
+};
+
+for (const viewport of views) {
+  for (const l of ["es", "en"] as const) {
+    test.describe(`${l} at ${viewport.width}x${viewport.height}`, () => {
+      test.use({ viewport });
+
+      test("after sending, the confirmation is in view between the bars and has the focus", async ({ page }) => {
+        await setup(page);
+        await page.goto(`/${l}/catering/`);
+        const { send } = await fill(page, l === "es");
+        await send.click();
+        const message = page.getByRole("status").filter({ hasText: texts[l].success });
+        await expect(message).toBeFocused();
+        await expect(message).toBeInViewport({ ratio: 1 });
+        // Polled: the header shrinks with a transition once the page is scrolled.
+        await expect
+          .poll(async () => {
+            const c = await clearance(page, "[role=status][tabindex]");
+            return c.above >= 0 && c.below >= 0;
+          })
+          .toBe(true);
+      });
+
+      test("on an error the page does not move and the form keeps its data", async ({ page }) => {
+        await setup(page, (r) => r.fulfill({ status: 502, contentType: "application/json", body: '{"ok":false,"error":"send"}' }));
+        await page.goto(`/${l}/catering/`);
+        const { send } = await fill(page, l === "es");
+        await expect(send).toBeEnabled();
+        await send.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(500);
+        const y = await page.evaluate(() => window.scrollY);
+        await send.click();
+        await expect(page.locator("p[role=alert]")).toContainText(texts[l].error);
+        await page.waitForTimeout(500);
+        expect(await page.evaluate(() => window.scrollY)).toBe(y);
+        await expect(page.getByLabel(l === "es" ? "Nombre" : "Name", { exact: true })).toHaveValue("Ana Pérez");
+      });
+    });
+  }
+}
+
+test("sending with the keyboard draws the focus ring on the confirmation", async ({ page }) => {
+  await setup(page);
+  await page.goto("/es/catering/");
+  const { send } = await fill(page);
+  await expect(send).toBeEnabled();
+  await send.press("Enter");
+  const message = page.getByRole("status").filter({ hasText: texts.es.success });
+  await expect(message).toBeFocused();
+  await expect(message).toHaveCSS("outline-style", "solid");
+  await expect(message).toHaveCSS("outline-width", "2px");
+});
