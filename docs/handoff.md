@@ -71,6 +71,7 @@ Updated 2026-12-30.
 - 2026-12-30, branch `search-and-catering` (plan `docs/superpowers/plans/2026-12-30-search-and-catering/`): menu search
   matches dishes in Spanish and English on both menu pages; the catering confirmation is scrolled into view and focused
   after sending.
+  Reviewed and merged into `main` 2026-12-30.
 
 ## Deployed
 
