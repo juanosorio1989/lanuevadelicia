@@ -16,6 +16,7 @@ export function MenuItemCard({ item, locale, labels, heading: H = "h3" }: { item
     <li
       data-item="card"
       data-search={searchText(item, locale)}
+      data-search-other={searchText(item, locale === "es" ? "en" : "es")}
       data-featured={item.featured ? "" : undefined}
       data-focus-box
       className="relative flex overflow-hidden rounded-card bg-[linear-gradient(to_top,var(--t)_2px,var(--c)_2px_6px,white_6px)] pb-1.5 transition-shadow hover:shadow-md md:flex-col"

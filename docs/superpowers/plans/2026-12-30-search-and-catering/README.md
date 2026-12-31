@@ -22,7 +22,7 @@ Today "arepa" finds 0 dishes on `/en/menu/` (they are "corn cake") and "chicken"
   `matchesSearch(normalizedText, query, otherText = "")` gets the other language's normalized text.
 - **Files:** `MenuItemCard.tsx` and `MenuItemRow.tsx` also render `data-search-other`; `applyFilter` in `MenuToolbar.tsx`
   passes it. Dish names, order, counts text, analytics event and layout do not change.
-- **Expected counts** (139 items): `/en/` "arepa" 8, "pollo" 5, "camaron" 5; `/es/` "chicken" 14, "shrimp" 5, "tea" 0.
+- **Expected counts** (139 items): `/en/` "arepa" 8, "pollo" 5, "camaron" 5; `/es/` "chicken" 14, "shrimp" 5, "tea" 1 (the tea itself, "Té"; no steak).
   Accents and case are ignored in both languages; a mixed query ("arepa cheese") works.
 - **Tests:** unit for the rule and the counts above; e2e on both pages, plus "no results" for a word in neither language.
   The helper in `tests/e2e/menu.spec.ts:238` follows the same rule.

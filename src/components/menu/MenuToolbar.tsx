@@ -36,7 +36,7 @@ function applyFilter(query: string): { visibleSections: Set<string>; count: numb
   const active = query.trim() !== "";
   let count = 0;
   for (const li of list.querySelectorAll<HTMLElement>("li[data-item]")) {
-    li.hidden = !matchesSearch(li.dataset.search ?? "", query);
+    li.hidden = !matchesSearch(li.dataset.search ?? "", query, li.dataset.searchOther);
     if (!li.hidden) count++;
   }
   for (const el of list.querySelectorAll<HTMLElement>("[data-search-list], [data-search-group], section[id]")) {

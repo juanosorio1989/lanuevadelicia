@@ -39,6 +39,7 @@ export function MenuItemRow({ item, locale, labels, heading: H = "h3" }: { item:
     <li
       data-item="row"
       data-search={searchText(item, locale)}
+      data-search-other={searchText(item, locale === "es" ? "en" : "es")}
       data-featured={item.featured ? "" : undefined}
       className="flex justify-between gap-3 border-b border-dotted border-muted-600/40 py-2.5 text-sm"
     >

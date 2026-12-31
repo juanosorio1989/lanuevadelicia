@@ -68,6 +68,9 @@ Updated 2026-12-30.
   `/specials/` marks no card and does not scroll; open tabs follow New York midnight. Reviewed and merged into
   `main` 2026-12-30.
 
+- 2026-12-30, branch `search-and-catering` (plan `docs/superpowers/plans/2026-12-30-search-and-catering/`): menu search
+  matches dishes in Spanish and English on both menu pages.
+
 ## Deployed
 
 - Cloudflare Pages project `lanuevadelicia` (created 2026-11-17), Git-connected to `main`: every push to `main`
@@ -108,7 +111,6 @@ Found in the Task 5 and Task 6 reviews, not changed by the redesign; the owner d
 - Menu below `lg`: after tapping a chip, the first swipe of the chip row highlights the previous category. Suggested
   fix: `stackBottom + 8` to `stackBottom + 36` at `src/components/menu/CategoryChips.tsx:77`, with an e2e test.
 - Catering on a phone: after sending a request, the confirmation is above the visible area.
-- Menu search only matches the page's language.
 - Specials LCP: apart from the flyer `sizes` already fixed, today's card is only known after hydration.
 
 ## Open questions (owner)

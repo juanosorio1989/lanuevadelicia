@@ -41,8 +41,10 @@ The owner picked the first.
 - Look (approved): a rounded search box at the top of the sticky block on `/menu/`, above the swipe hint and the
   chips; full width; magnifier icon; placeholder "Buscar en el menú…" / "Search the menu…". The block (search, hint,
   chips) stays sticky under the header on every width.
-- Matches the item name and description in the page language. Case and accents are ignored ("frijoles" finds
-  "Fríjoles"). Every word typed must match (AND), in any order.
+- Matches the item name and description in both languages (since 2026-12-30). Every word typed must match (AND), in
+  any order, each one either anywhere in the page language's text or from the start of a word in the other language's
+  ("arepa" finds "corn cake" on `/en/`, "chicken" finds "pollo" on `/es/`; "tea" does not find "steak" there). Case and
+  accents are ignored in both ("frijoles" finds "Fríjoles").
 - Filters on every keystroke. Items that do not match are hidden; a category with no visible item is hidden, and so is
   its chip. The chip bar keeps working on the visible categories.
 - A clear (✕) button empties the box and restores the full menu. Escape does the same.
